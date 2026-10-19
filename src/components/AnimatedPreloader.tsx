@@ -61,10 +61,10 @@ export const AnimatedPreloader: React.FC<AnimatedPreloaderProps> = ({ onComplete
             y: -30,
             transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } 
           }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0D1117] text-white px-6"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FBFBFB] text-neutral-900 px-6"
         >
-          {/* Subtle background glow */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(242,101,34,0.12),transparent_65%)] pointer-events-none" />
+          {/* Subtle warm background glow */}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(242,101,34,0.06),transparent_65%)] pointer-events-none" />
 
           {/* Center Brand Group */}
           <div className="relative z-10 flex flex-col items-center text-center max-w-md w-full">
@@ -75,9 +75,9 @@ export const AnimatedPreloader: React.FC<AnimatedPreloaderProps> = ({ onComplete
               className="mb-8"
             >
               <img 
-                src="/logos/Main Color 0.svg" 
+                src="/logos/Full Color 1.svg" 
                 alt="IPSO Logo" 
-                className="h-14 sm:h-16 w-auto"
+                className="h-12 sm:h-14 w-auto object-contain"
               />
             </motion.div>
 
@@ -87,33 +87,33 @@ export const AnimatedPreloader: React.FC<AnimatedPreloaderProps> = ({ onComplete
               transition={{ delay: 0.2, duration: 0.5 }}
               className="space-y-2 mb-8"
             >
-              <p className="text-xs uppercase tracking-[0.25em] text-[#F58357] font-semibold">
+              <p className="text-xs uppercase tracking-[0.22em] text-[#F26522] font-semibold font-technical">
                 INNOVATIVE PHARMACEUTICAL SERVICES ORGANISATION
               </p>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 font-sans">
                 One industry. A shared voice.
               </h2>
             </motion.div>
 
             {/* Progress bar */}
-            <div className="w-56 h-1 bg-white/10 rounded-full overflow-hidden relative">
+            <div className="w-56 h-1.5 bg-neutral-200/90 rounded-full overflow-hidden relative shadow-inner">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#F26522] via-[#F58357] to-[#72B164]"
+                className="h-full bg-gradient-to-r from-[#F26522] via-[#F58357] to-[#1E5F2F]"
                 style={{ width: `${progress}%` }}
                 transition={{ ease: "easeInOut" }}
               />
             </div>
 
-            <div className="mt-4 flex items-center justify-between w-56 text-xs text-neutral-400 font-technical">
+            <div className="mt-4 flex items-center justify-between w-56 text-xs text-neutral-500 font-technical">
               <span>CRDMO Ecosystem</span>
-              <span>{progress}%</span>
+              <span className="font-semibold text-neutral-800">{progress}%</span>
             </div>
           </div>
 
           {/* Skip button for immediate accessible entry */}
           <button
             onClick={handleSkip}
-            className="absolute bottom-8 right-8 text-xs tracking-wider uppercase text-neutral-400 hover:text-white px-3 py-1.5 rounded-md border border-neutral-700/60 hover:border-neutral-500 transition-colors focus-visible:ring-2 focus-visible:ring-[#F26522] font-technical"
+            className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 text-xs tracking-wider uppercase text-neutral-500 hover:text-neutral-900 px-3 py-1.5 rounded-md border border-neutral-300 hover:border-neutral-400 bg-white/90 shadow-2xs transition-colors focus-visible:ring-2 focus-visible:ring-[#1E5F2F] font-technical"
           >
             Skip Intro
           </button>

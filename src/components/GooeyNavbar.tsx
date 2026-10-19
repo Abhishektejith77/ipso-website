@@ -193,17 +193,17 @@ export const GooeyNavbar: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="relative mx-4 mt-4 p-6 bg-white rounded-3xl shadow-2xl border border-neutral-200/90 max-h-[90vh] overflow-y-auto"
+              className="relative mx-3 sm:mx-4 mt-3 sm:mt-4 p-5 sm:p-6 bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-neutral-200/90 max-h-[88vh] overflow-y-auto"
             >
-              <div className="flex items-center justify-between pb-6 border-b border-neutral-100">
+              <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-neutral-100">
                 <img
                   src="/logos/Full Color 1.svg"
                   alt="IPSO"
-                  className="h-8 w-auto object-contain"
+                  className="h-7 sm:h-8 w-auto object-contain"
                 />
                 <button
                   onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 rounded-full text-neutral-400 hover:text-neutral-700 hover:bg-neutral-100 transition-colors"
+                  className="p-2 rounded-xl text-neutral-500 hover:text-neutral-800 hover:bg-neutral-100 transition-colors focus-visible:ring-2 focus-visible:ring-[#1E5F2F]"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
@@ -211,7 +211,7 @@ export const GooeyNavbar: React.FC = () => {
               </div>
 
               {/* Navigation Links */}
-              <ul className="py-6 space-y-2">
+              <ul className="py-4 sm:py-6 space-y-1.5 sm:space-y-2">
                 {[...PRIMARY_NAV_ITEMS, { name: 'Contact IPSO', path: '/contact' }].map((item, index) => {
                   const isActive = location.pathname === item.path;
                   return (
@@ -223,9 +223,9 @@ export const GooeyNavbar: React.FC = () => {
                     >
                       <Link
                         to={item.path}
-                        className={`flex items-center justify-between px-4 py-3.5 rounded-2xl text-base font-semibold transition-colors ${
+                        className={`flex items-center justify-between px-3.5 sm:px-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl text-sm sm:text-base font-semibold transition-colors ${
                           isActive
-                            ? 'bg-[#1E5F2F] text-white shadow-sm'
+                            ? 'bg-[#1E5F2F] text-white shadow-xs'
                             : 'text-neutral-800 hover:bg-neutral-50 hover:text-[#1E5F2F]'
                         }`}
                       >
@@ -238,11 +238,11 @@ export const GooeyNavbar: React.FC = () => {
               </ul>
 
               {/* Bottom Quick Info */}
-              <div className="pt-6 border-t border-neutral-100 bg-[#FBFBFB] -mx-6 -mb-6 p-6 rounded-b-3xl space-y-3">
-                <p className="text-xs uppercase tracking-wider text-neutral-400 font-semibold">
+              <div className="pt-4 sm:pt-6 border-t border-neutral-100 bg-[#FBFBFB] -mx-5 -mb-5 p-5 sm:-mx-6 sm:-mb-6 sm:p-6 rounded-b-2xl sm:rounded-b-3xl space-y-2">
+                <p className="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold font-technical">
                   Indian Science. Global Impact.
                 </p>
-                <p className="text-xs text-neutral-600 font-technical">
+                <p className="text-xs text-neutral-600 font-technical leading-relaxed">
                   Innovative Pharmaceutical Services Organisation representing India's CRDMO ecosystem.
                 </p>
               </div>

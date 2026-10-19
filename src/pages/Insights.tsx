@@ -57,17 +57,19 @@ export const Insights: React.FC = () => {
   };
 
   return (
-    <div className="pt-24 sm:pt-28 md:pt-32 pb-20">
+    <div className="pt-20 sm:pt-24 md:pt-32 pb-16 md:pb-20">
       
       {/* 1. INSIGHTS LANDING HEADER */}
-      <section className="px-4 sm:px-6 lg:px-8 pt-6 pb-12 max-w-7xl mx-auto">
-        <div className="max-w-4xl space-y-6">
-          <Badge variant="green">Knowledge & Evidence</Badge>
+      <section className="px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 sm:pb-12 max-w-7xl mx-auto">
+        <div className="max-w-4xl space-y-4 sm:space-y-6 text-center md:text-left flex flex-col items-center md:items-start">
+          <div className="flex justify-center md:justify-start">
+            <Badge variant="green">Knowledge & Evidence</Badge>
+          </div>
           <motion.h1 
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl sm:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.08]"
+            className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.12] sm:leading-[1.08] font-sans max-w-2xl md:max-w-none"
           >
             Insight into India's CRDMO ecosystem.
           </motion.h1>
@@ -75,30 +77,30 @@ export const Insights: React.FC = () => {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xl sm:text-2xl text-neutral-600 leading-relaxed font-light"
+            className="text-base sm:text-xl md:text-2xl text-neutral-600 leading-relaxed font-light max-w-2xl md:max-w-none"
           >
             Explore reports, policy resources, sector explainers, and official updates published or endorsed by IPSO. Each resource makes its source, date, and purpose clear.
           </motion.p>
         </div>
 
-        {/* Search & Filter Controls (Clean surface, no gradients) */}
-        <div className="mt-12 p-4 sm:p-5 rounded-3xl bg-white border border-neutral-200/90 shadow-sm space-y-4">
-          <div className="flex flex-col md:flex-row items-center gap-4">
+        {/* Search & Filter Controls */}
+        <div className="mt-8 sm:mt-12 p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/90 shadow-xs sm:shadow-sm space-y-3 sm:space-y-4">
+          <div className="flex flex-col md:flex-row items-center gap-3 sm:gap-4">
             
             {/* Search Input */}
             <div className="relative w-full md:w-96">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
               <input
                 type="text"
                 placeholder="Search publications and policy papers..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#FBFBFB] text-sm text-neutral-900 placeholder:text-neutral-500 border border-neutral-200 focus:border-[#1E5F2F] focus:bg-white focus:outline-none transition-colors"
+                className="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-[#FBFBFB] text-xs sm:text-sm text-neutral-900 placeholder:text-neutral-500 border border-neutral-200 focus:border-[#1E5F2F] focus:bg-white focus:outline-none transition-colors"
               />
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 p-1"
                   aria-label="Clear search"
                 >
                   <X className="w-4 h-4" />
@@ -106,15 +108,15 @@ export const Insights: React.FC = () => {
               )}
             </div>
 
-            {/* Category Filter Bar (Standardised rounded-lg corner radius) */}
-            <div className="flex items-center gap-1.5 overflow-x-auto w-full pb-2 md:pb-0 scrollbar-none">
+            {/* Category Filter Bar */}
+            <div className="flex items-center gap-1.5 overflow-x-auto w-full pb-1 md:pb-0 scrollbar-none">
               {CATEGORIES.map((cat) => {
                 const isActive = selectedCategory === cat;
                 return (
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors font-technical focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] ${
+                    className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors font-technical focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] ${
                       isActive
                         ? 'bg-[#1E5F2F] text-white shadow-xs'
                         : 'bg-neutral-100/90 text-neutral-600 hover:bg-neutral-200/70 hover:text-neutral-900'
@@ -131,17 +133,17 @@ export const Insights: React.FC = () => {
       </section>
 
       {/* 2. RESOURCES GRID */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto py-6">
+      <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto py-4 sm:py-6">
         {filteredResources.length === 0 ? (
-          <div className="p-12 text-center rounded-3xl bg-white border border-neutral-200/80 space-y-3">
+          <div className="p-8 sm:p-12 text-center rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/80 space-y-3">
             <BookOpen className="w-8 h-8 text-neutral-400 mx-auto" />
-            <h3 className="text-lg font-bold text-neutral-900">No resources found</h3>
-            <p className="text-sm text-neutral-500 font-technical">
+            <h3 className="text-base sm:text-lg font-bold text-neutral-900 font-sans">No resources found</h3>
+            <p className="text-xs sm:text-sm text-neutral-500 font-technical">
               Try adjusting your search query or switching categories.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
             {filteredResources.map((resource) => (
               <article
                 key={resource.id}
@@ -149,11 +151,11 @@ export const Insights: React.FC = () => {
                   setActiveResource(resource);
                   setSearchParams({ id: resource.id });
                 }}
-                className="p-8 sm:p-10 rounded-3xl bg-white border border-neutral-200/90 hover:border-neutral-400 shadow-sm hover:shadow-card transition-all duration-300 flex flex-col justify-between cursor-pointer group"
+                className="p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/90 hover:border-neutral-400 shadow-xs sm:shadow-sm hover:shadow-card transition-all duration-300 flex flex-col justify-between cursor-pointer group text-left"
               >
-                <div className="space-y-4">
+                <div className="space-y-3 sm:space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-neutral-100 text-[#1E5F2F] border border-neutral-200 font-technical">
+                    <span className="text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-neutral-100 text-[#1E5F2F] border border-neutral-200 font-technical">
                       {resource.category}
                     </span>
                     <span className="text-xs font-technical text-neutral-400 flex items-center gap-1.5">
@@ -162,16 +164,16 @@ export const Insights: React.FC = () => {
                     </span>
                   </div>
 
-                  <h3 className="text-2xl font-bold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors leading-snug">
+                  <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors leading-snug font-sans">
                     {resource.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-technical">
+                  <p className="text-xs sm:text-sm md:text-base text-neutral-600 leading-relaxed font-technical">
                     {resource.summary}
                   </p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-neutral-100 flex items-center justify-between text-xs font-technical text-neutral-500">
+                <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-neutral-100 flex items-center justify-between text-xs font-technical text-neutral-500">
                   <span className="truncate pr-4">{resource.publisher}</span>
                   <span className="font-semibold text-neutral-900 group-hover:text-[#1E5F2F] flex items-center gap-1 shrink-0 transition-colors">
                     <span>Read Brief</span>

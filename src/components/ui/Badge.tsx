@@ -31,7 +31,7 @@ export const Badge: React.FC<BadgeProps> = ({
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase border font-technical ${variantStyles[variant]} ${className}`}
     >
-      {dot && <span className={`w-1.5 h-1.5 rounded-xs ${dotColors[variant]} shrink-0`} />}
+      {dot && <span className={`hidden sm:inline-block w-1.5 h-1.5 rounded-xs ${dotColors[variant]} shrink-0`} />}
       <span>{children}</span>
     </span>
   );
