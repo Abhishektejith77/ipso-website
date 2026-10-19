@@ -1,0 +1,15 @@
+﻿node_modules/
+dist/
+.env
+.env.*
+!.env.example
+!.env.example.*
+*.log
+.DS_Store
+Thumbs.db
+*.pdf
+*.docx
+UI Component Design Layouts Inspiration/
+*.txt
+.agents/
+*.lock

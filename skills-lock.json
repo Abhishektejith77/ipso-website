@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "amicro-design-system": {
+      "source": "Subhan-code/Amicro--Micro-transitions-",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/amicro-design-system/SKILL.md",
+      "computedHash": "e23bbebbbad37d3d6b51f25df8de10456bff2e08a94b40162bb2b0c4b197e481"
+    }
+  }
+}
