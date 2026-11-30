@@ -61,18 +61,17 @@ export const Home: React.FC = () => {
 
         <div className="max-w-7xl mx-auto relative z-10">
           
-          {/* Main Grid: 40% Left Column / 60% Right Bento Column on Desktop, TOP-ALIGNED */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Main Grid: Left Column & Single Large Hero Showcase Container, matching wireframe scale & proportion */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
             
             {/* Left Column: Authoritative Editorial Typography, Mobile-Centered & Desktop Left-Aligned */}
             <div className="lg:col-span-5 space-y-4 sm:space-y-5 lg:space-y-6 pt-0 text-center lg:text-left flex flex-col items-center lg:items-start">
-
 
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.12] sm:leading-[1.08] lg:leading-[1.06] max-w-sm sm:max-w-md lg:max-w-none mx-auto lg:mx-0 font-sans"
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.12] sm:leading-[1.08] lg:leading-[1.06] max-w-sm sm:max-w-md lg:max-w-none mx-auto lg:mx-0 font-sans"
               >
                 One industry.{' '}
                 <span className="text-neutral-900 block">
@@ -89,7 +88,7 @@ export const Home: React.FC = () => {
                 IPSO brings a collective voice to India's CRDMO ecosystem—helping strengthen its visibility, represent shared industry priorities, and support its role in the global pharmaceutical value chain.
               </motion.p>
 
-              {/* Action Buttons: Responsive height & compact mobile width */}
+              {/* Action Buttons: Side-by-side as shown in wireframe */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -130,16 +129,16 @@ export const Home: React.FC = () => {
               </motion.div>
             </div>
 
-            {/* Right Column: High-Craft Interactive Bento Stage (Cols 6-12) */}
+            {/* Right Column: Single Large Hero Showcase Container (Matching Wireframe Scale & Proportion) */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-7 space-y-4 mt-2 sm:mt-0"
+              className="lg:col-span-7 w-full mt-2 sm:mt-0"
             >
-              {/* Primary Interactive Stage Display Card */}
-              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-neutral-900 border border-neutral-200/90 shadow-xl group">
-                <div className="aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden relative">
+              {/* Primary Interactive Stage Display Card - Single wide proportion matching wireframe */}
+              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-3xl bg-neutral-900 border border-neutral-200/90 shadow-xl group flex flex-col justify-between aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[440px] xl:h-[460px]">
+                <div className="absolute inset-0 w-full h-full overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activeHeroStage.id}
@@ -148,103 +147,59 @@ export const Home: React.FC = () => {
                       initial={{ opacity: 0, scale: 1.04 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                       className="w-full h-full object-cover"
                     />
                   </AnimatePresence>
                   
                   {/* Subtle dark gradient overlay for text readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                  
-                  {/* Overlaid Card Details */}
-                  <div className="absolute bottom-4 sm:bottom-5 left-4 sm:left-5 right-4 sm:right-5 z-10 text-white space-y-1 sm:space-y-1.5 text-left">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] sm:text-[11px] font-bold font-technical uppercase tracking-wider text-[#72B164]">
-                        Stage {activeHeroStage.num}
-                      </span>
-                      <span className="text-[10px] sm:text-[11px] font-technical text-neutral-300">
-                        {activeHeroStage.focus}
-                      </span>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15" />
+                </div>
+                
+                {/* Overlaid Top Tag */}
+                <div className="relative z-10 p-4 sm:p-6 flex items-center justify-between">
+                  <span className="text-[10px] sm:text-[11px] font-bold font-technical uppercase tracking-wider text-[#72B164] bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
+                    Stage {activeHeroStage.num}
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] font-technical text-neutral-300 bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
+                    {activeHeroStage.focus}
+                  </span>
+                </div>
+
+                {/* Overlaid Card Details & Switcher Bar at Bottom */}
+                <div className="relative z-10 p-4 sm:p-6 space-y-3 sm:space-y-3.5 text-white text-left">
+                  <div className="space-y-1 sm:space-y-1.5 max-w-xl">
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white font-sans">
                       {activeHeroStage.title}
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-neutral-300 line-clamp-2 font-technical">
+                    <p className="text-xs sm:text-sm text-neutral-300 line-clamp-2 font-technical leading-relaxed">
                       {activeHeroStage.short}
                     </p>
                   </div>
+
+                  {/* Interactive Stage Switcher Bar */}
+                  <div className="p-1 sm:p-1.5 bg-neutral-950/80 backdrop-blur-md rounded-xl sm:rounded-2xl border border-white/10 flex items-center justify-between gap-1 sm:gap-1.5 shadow-lg">
+                    {HERO_STAGES.map((stg) => {
+                      const isActive = activeHeroStage.id === stg.id;
+                      return (
+                        <button
+                          key={stg.id}
+                          onClick={() => setActiveHeroStage(stg)}
+                          className={`flex-1 py-1.5 sm:py-2.5 px-2 sm:px-3 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold tracking-tight transition-all text-center ${
+                            isActive
+                              ? 'bg-white text-neutral-950 shadow-xs'
+                              : 'text-neutral-400 hover:text-white hover:bg-white/10'
+                          }`}
+                        >
+                          <span className="truncate block">
+                            <span className="opacity-60 mr-1 sm:mr-1.5">{stg.num}</span>
+                            {stg.title}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-
-                {/* Interactive Stage Switcher Bar */}
-                <div className="p-1.5 sm:p-2 bg-neutral-950/90 backdrop-blur-md border-t border-white/10 flex items-center justify-between gap-1">
-                  {HERO_STAGES.map((stg) => {
-                    const isActive = activeHeroStage.id === stg.id;
-                    return (
-                      <button
-                        key={stg.id}
-                        onClick={() => setActiveHeroStage(stg)}
-                        className={`flex-1 py-1.5 sm:py-2 px-1.5 sm:px-2.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold tracking-tight transition-all text-center ${
-                          isActive
-                            ? 'bg-white text-neutral-950 shadow-xs'
-                            : 'text-neutral-400 hover:text-white hover:bg-white/5'
-                        }`}
-                      >
-                        <span className="truncate block">{stg.title}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Sub-Bento Two-Column Grid: Authentic Brand Photography */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                
-                {/* Micro Card 1: Research Depth */}
-                <Link
-                  to="/ecosystem"
-                  className="p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/90 shadow-xs hover:border-neutral-400 transition-all flex flex-col justify-between group"
-                >
-                  <div className="aspect-[16/10] w-full rounded-xl sm:rounded-2xl overflow-hidden mb-2.5 sm:mb-3 bg-neutral-100">
-                    <img 
-                      src="/brand-images/brand-img-13.jpg" 
-                      alt="IPSO Research Campus" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                    />
-                  </div>
-                  <div className="text-left">
-                    <h4 className="text-xs font-bold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors flex items-center justify-between">
-                      <span>Scientific Campus</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F]" />
-                    </h4>
-                    <p className="text-[10px] sm:text-[11px] text-neutral-500 font-technical mt-0.5">
-                      Translational discovery & development
-                    </p>
-                  </div>
-                </Link>
-
-                {/* Micro Card 2: cGMP Infrastructure */}
-                <Link
-                  to="/about"
-                  className="p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/90 shadow-xs hover:border-neutral-400 transition-all flex flex-col justify-between group"
-                >
-                  <div className="aspect-[16/10] w-full rounded-xl sm:rounded-2xl overflow-hidden mb-2.5 sm:mb-3 bg-neutral-100">
-                    <img 
-                      src="/brand-images/brand-img-5.jpg" 
-                      alt="IPSO Cleanroom Standard" 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                    />
-                  </div>
-                  <div className="text-left">
-                    <h4 className="text-xs font-bold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors flex items-center justify-between">
-                      <span>Quality & Compliance</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F]" />
-                    </h4>
-                    <p className="text-[10px] sm:text-[11px] text-neutral-500 font-technical mt-0.5">
-                      Global health authority standards
-                    </p>
-                  </div>
-                </Link>
-
               </div>
             </motion.div>
 
