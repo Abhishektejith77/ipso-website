@@ -69,12 +69,12 @@ export const GooeyNavbar: React.FC = () => {
         
         {/* LEFT-ALIGNED: Clean Official IPSO Logo with progressive scroll-fade */}
         <div
-          className="transition-all duration-300 ease-out overflow-hidden flex items-center"
+          className="transition-opacity duration-300 ease-out flex items-center"
           style={{
             opacity: logoOpacity,
-            maxWidth: scrollProgress >= 0.99 ? '0px' : `${Math.round(240 * logoWidthScale)}px`,
+            display: logoOpacity < 0.05 ? 'none' : 'flex',
             pointerEvents: logoOpacity < 0.1 ? 'none' : 'auto',
-            transform: `scale(${0.92 + 0.08 * (1 - scrollProgress)}) translateY(${scrollProgress * -4}px)`,
+            transform: `scale(${0.94 + 0.06 * (1 - scrollProgress)}) translateY(${scrollProgress * -3}px)`,
             transformOrigin: 'left center',
           }}
           aria-hidden={logoOpacity < 0.1}
@@ -88,7 +88,7 @@ export const GooeyNavbar: React.FC = () => {
             <img
               src="/logos/Full Color 1.svg"
               alt="IPSO - Innovative Pharmaceutical Services Organisation"
-              className="h-8 sm:h-9 w-auto object-contain hidden sm:block"
+              className="h-8 sm:h-9 w-auto max-w-[280px] sm:max-w-[320px] object-contain hidden sm:block"
             />
             <img
               src="/logos/Main Color 0.svg"
