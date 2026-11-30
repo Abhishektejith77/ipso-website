@@ -13,7 +13,6 @@ import {
   Globe,
   ArrowUpRight
 } from 'lucide-react';
-import { Badge } from '../components/ui/Badge';
 import { IPSO_OFFICES } from '../data/content';
 
 interface FormData {
@@ -83,9 +82,7 @@ export const Contact: React.FC = () => {
       {/* 1. CONTACT INTRODUCTION */}
       <section className="px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 sm:pb-12 max-w-7xl mx-auto">
         <div className="max-w-4xl space-y-4 sm:space-y-6 text-center md:text-left flex flex-col items-center md:items-start">
-          <div className="flex justify-center md:justify-start">
-            <Badge variant="green">Stakeholder Engagement</Badge>
-          </div>
+
           <motion.h1 
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -115,10 +112,6 @@ export const Contact: React.FC = () => {
             {/* Secretariat Office Card */}
             <div className="p-6 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/90 shadow-xs sm:shadow-sm space-y-3 sm:space-y-4 text-left">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-[#1E5F2F]/10 text-[#1E5F2F] border border-[#1E5F2F]/20 font-technical">
-                  <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-[#1E5F2F]" />
-                  <span>Executive Headquarters</span>
-                </span>
                 <span className="text-[11px] sm:text-xs text-neutral-400 font-technical">Telangana, India</span>
               </div>
 
@@ -142,10 +135,6 @@ export const Contact: React.FC = () => {
             {/* Registered Office Card */}
             <div className="p-6 sm:p-7 md:p-8 rounded-2xl sm:rounded-3xl bg-[#FBFBFB] border border-neutral-200/90 shadow-2xs sm:shadow-xs space-y-3 sm:space-y-4 text-left">
               <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold bg-neutral-100 text-neutral-700 border border-neutral-200 font-technical">
-                  <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-neutral-500" />
-                  <span>Ecosystem Hub</span>
-                </span>
                 <span className="text-[11px] sm:text-xs text-neutral-400 font-technical">Genome Valley</span>
               </div>
 

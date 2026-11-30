@@ -16,7 +16,6 @@ import {
   Activity,
   Globe2
 } from 'lucide-react';
-import { Badge } from '../components/ui/Badge';
 import { DnaWatermark } from '../components/DnaWatermark';
 import { HeroPixelCanvas } from '../components/HeroPixelCanvas';
 import { PRIORITIES, INSIGHTS_RESOURCES } from '../data/content';
@@ -67,18 +66,7 @@ export const Home: React.FC = () => {
             
             {/* Left Column: Authoritative Editorial Typography, Mobile-Centered & Desktop Left-Aligned */}
             <div className="lg:col-span-5 space-y-4 sm:space-y-5 lg:space-y-6 pt-0 text-center lg:text-left flex flex-col items-center lg:items-start">
-              {/* Compact Rectangular Metadata Label */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="inline-flex justify-center lg:justify-start"
-              >
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[5px] text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider bg-[#1E5F2F]/10 text-[#1E5F2F] border border-[#1E5F2F]/20 font-technical text-center">
-                  <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-sm bg-[#1E5F2F] shrink-0" />
-                  <span>Innovative Pharmaceutical Services Organisation</span>
-                </span>
-              </motion.div>
+
 
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
@@ -269,9 +257,7 @@ export const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
           <div className="max-w-5xl mb-10 sm:mb-14 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-            <div className="flex justify-center md:justify-start">
-              <Badge variant="green">Institutional Purpose</Badge>
-            </div>
+
             <h2 className="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-[1.08] max-w-3xl md:max-w-none font-sans">
               Progress is stronger when the industry moves together.
             </h2>
@@ -406,9 +392,7 @@ export const Home: React.FC = () => {
         
         {/* Coherent Section Heading with Aligned Action Row */}
         <div className="max-w-4xl mb-10 sm:mb-12 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-          <div className="flex justify-center md:justify-start">
-            <Badge variant="green">Ecosystem Value Chain</Badge>
-          </div>
+
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
             From research to development to manufacturing.
           </h2>
@@ -480,9 +464,7 @@ export const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
           <div className="max-w-3xl mb-10 sm:mb-14 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-            <div className="flex justify-center md:justify-start">
-              <Badge variant="green">Advocacy & Strategic Pillars</Badge>
-            </div>
+
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 font-sans">
               Shared priorities. Collective progress.
             </h2>
@@ -534,9 +516,7 @@ export const Home: React.FC = () => {
       {/* 5. VERIFIED EVIDENCE & PUBLICATIONS */}
       <section className="py-12 sm:py-16 md:py-20 lg:py-28 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="max-w-4xl mb-10 sm:mb-12 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-          <div className="flex justify-center md:justify-start">
-            <Badge variant="green">Verified Evidence</Badge>
-          </div>
+
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
             Evidence that moves the conversation forward.
           </h2>
@@ -645,11 +625,7 @@ export const Home: React.FC = () => {
           <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-white via-white/50 to-transparent" />
 
           <div className="relative z-10 max-w-3xl space-y-4 sm:space-y-6 text-center md:text-left flex flex-col items-center md:items-start">
-            {/* Compact Metadata Label */}
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-[5px] text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider bg-white/90 text-[#F26522] border border-[#F26522]/20 shadow-xs backdrop-blur-md font-technical">
-              <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-sm bg-[#F26522]" />
-              <span>Connect with IPSO</span>
-            </div>
+
 
             <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
               Be part of the conversation.

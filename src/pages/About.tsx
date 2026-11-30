@@ -17,7 +17,6 @@ import {
   Layers,
   ArrowUpRight
 } from 'lucide-react';
-import { Badge } from '../components/ui/Badge';
 import { DnaWatermark } from '../components/DnaWatermark';
 import { MembersAccordion } from '../components/MembersAccordion';
 import { MANDATE_PILLARS, PRIORITIES } from '../data/content';
@@ -33,9 +32,7 @@ export const About: React.FC = () => {
       {/* 1. PAGE INTRODUCTION & MANDATE RIBBON */}
       <section className="px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-12 sm:pb-16 md:pb-24 max-w-7xl mx-auto">
         <div className="max-w-4xl space-y-4 sm:space-y-6 text-center md:text-left flex flex-col items-center md:items-start">
-          <div className="flex justify-center md:justify-start">
-            <Badge variant="green">About the Organisation</Badge>
-          </div>
+
           <motion.h1 
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -79,9 +76,7 @@ export const About: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
             <div className="lg:col-span-5 space-y-3 sm:space-y-4 text-center lg:text-left flex flex-col items-center lg:items-start">
-              <div className="flex justify-center lg:justify-start">
-                <Badge variant="green">Context & Need</Badge>
-              </div>
+
               <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
                 A collective voice for shared challenges.
               </h2>
@@ -127,9 +122,7 @@ export const About: React.FC = () => {
       {/* 3. CORE PILLARS (DISPLAYED SIDE BY SIDE IN 3 COLUMNS ON DESKTOP) */}
       <section className="py-12 sm:py-16 md:py-20 lg:py-28 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="max-w-4xl mb-10 sm:mb-12 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-          <div className="flex justify-center md:justify-start">
-            <Badge variant="green">Core Pillars</Badge>
-          </div>
+
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
             Represent shared interests. Strengthen sector visibility. Enable dialogue.
           </h2>
@@ -187,9 +180,7 @@ export const About: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
           <div className="max-w-4xl mb-10 sm:mb-12 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-            <div className="flex justify-center md:justify-start">
-              <Badge variant="green">Advocacy Framework</Badge>
-            </div>
+
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
               The conditions that shape a stronger ecosystem.
             </h2>
@@ -338,9 +329,7 @@ export const About: React.FC = () => {
       {/* 6. INSTITUTIONAL GOVERNANCE (EDITORIAL ARCHITECTURAL BLUEPRINT) */}
       <section className="py-12 sm:py-16 md:py-20 lg:py-28 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="max-w-4xl mb-10 sm:mb-12 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-          <div className="flex justify-center md:justify-start">
-            <Badge variant="neutral">Institutional Governance</Badge>
-          </div>
+
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
             Leadership and governance.
           </h2>
@@ -464,10 +453,7 @@ export const About: React.FC = () => {
           <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
 
           <div className="relative z-10 space-y-2.5 sm:space-y-3 max-w-xl flex flex-col items-center md:items-start">
-            <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-[5px] text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider bg-white/90 text-[#F26522] border border-[#F26522]/20 shadow-xs backdrop-blur-md font-technical">
-              <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-sm bg-[#F26522]" />
-              <span>Secretariat Engagement</span>
-            </div>
+
             <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
               Continue the conversation.
             </h3>

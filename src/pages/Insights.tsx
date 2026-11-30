@@ -10,7 +10,6 @@ import {
   BookOpen,
   X
 } from 'lucide-react';
-import { Badge } from '../components/ui/Badge';
 import { Modal } from '../components/ui/Modal';
 import { INSIGHTS_RESOURCES, InsightResource } from '../data/content';
 
@@ -62,9 +61,7 @@ export const Insights: React.FC = () => {
       {/* 1. INSIGHTS LANDING HEADER */}
       <section className="px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-8 sm:pb-12 max-w-7xl mx-auto">
         <div className="max-w-4xl space-y-4 sm:space-y-6 text-center md:text-left flex flex-col items-center md:items-start">
-          <div className="flex justify-center md:justify-start">
-            <Badge variant="green">Knowledge & Evidence</Badge>
-          </div>
+
           <motion.h1 
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}

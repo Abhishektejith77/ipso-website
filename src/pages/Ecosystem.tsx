@@ -11,7 +11,6 @@ import {
   HelpCircle,
   ChevronRight
 } from 'lucide-react';
-import { Badge } from '../components/ui/Badge';
 import { DnaWatermark } from '../components/DnaWatermark';
 import { ECOSYSTEM_STAGES } from '../data/content';
 
@@ -25,9 +24,7 @@ export const Ecosystem: React.FC = () => {
       {/* 1. INTRODUCTION */}
       <section className="px-5 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-12 sm:pb-16 md:pb-24 max-w-7xl mx-auto">
         <div className="max-w-4xl space-y-4 sm:space-y-6 text-center md:text-left flex flex-col items-center md:items-start">
-          <div className="flex justify-center md:justify-start">
-            <Badge variant="green">Ecosystem Education</Badge>
-          </div>
+
           <motion.h1 
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -90,9 +87,7 @@ export const Ecosystem: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-10 sm:space-y-16">
           
           <div className="max-w-3xl space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-            <div className="flex justify-center md:justify-start">
-              <Badge variant="green">Interactive Exploration</Badge>
-            </div>
+
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
               Explore the connected stages of development.
             </h2>
@@ -205,9 +200,7 @@ export const Ecosystem: React.FC = () => {
       {/* 3. INDIA'S PLACE IN THE ECOSYSTEM */}
       <section className="py-12 sm:py-16 md:py-20 lg:py-28 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="max-w-3xl mb-10 sm:mb-14 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-          <div className="flex justify-center md:justify-start">
-            <Badge variant="green">Global Value Chain</Badge>
-          </div>
+
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
             India's role in the global pharmaceutical value chain.
           </h2>

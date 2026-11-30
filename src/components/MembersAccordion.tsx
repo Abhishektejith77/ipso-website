@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ShieldCheck, Sparkles, Building2, MapPin } from 'lucide-react';
 import { IPSO_MEMBERS, Ipsomember } from '../data/content';
-import { Badge } from './ui/Badge';
 
 export const MembersAccordion: React.FC = () => {
   const [isPaused, setIsPaused] = useState(false);
@@ -19,9 +18,7 @@ export const MembersAccordion: React.FC = () => {
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         {/* Centred Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-8 sm:mb-12 md:mb-16 space-y-3 sm:space-y-4">
-          <div className="flex justify-center">
-            <Badge variant="green">Ecosystem Alliance</Badge>
-          </div>
+
           
           <h2 
             id="members-section-heading"
