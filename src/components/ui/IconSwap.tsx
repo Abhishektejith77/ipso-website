@@ -16,13 +16,11 @@ export const IconSwap: React.FC<IconSwapProps> = ({ children, className = '' }) 
   );
 };
 
-export const IconSwapItem: React.FC<{ children: React.ReactNode; key: string }> = ({
+export const IconSwapItem: React.FC<{ children: React.ReactNode; id?: string }> = ({
   children,
-  key,
 }) => {
   return (
     <motion.div
-      key={key}
       initial={{ opacity: 0, scale: 0.8, rotate: -10 }}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
       exit={{ opacity: 0, scale: 0.8, rotate: 10 }}

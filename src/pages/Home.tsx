@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -14,48 +14,187 @@ import {
   Factory,
   CheckCircle2,
   Activity,
-  Globe2
+  Globe2,
+  Scan,
+  X,
+  Play,
+  Pause,
+  SlidersHorizontal
 } from 'lucide-react';
 import { DnaWatermark } from '../components/DnaWatermark';
 import { HeroPixelCanvas } from '../components/HeroPixelCanvas';
 import { PRIORITIES, INSIGHTS_RESOURCES } from '../data/content';
 
-// Authentic brand imagery extracted directly from the IPSO Brand Guidelines slide
-const HERO_STAGES = [
+interface HeroHotspot {
+  id: string;
+  x: string;
+  y: string;
+  title: string;
+  detail: string;
+  tag: string;
+}
+
+interface HeroStage {
+  id: string;
+  num: string;
+  title: string;
+  tagline: string;
+  short: string;
+  image: string;
+  focus: string;
+  capabilities: string[];
+  metricValue: string;
+  metricLabel: string;
+  complianceStandard: string;
+  regulatorySummary: string;
+  hotspots: HeroHotspot[];
+}
+
+// Authentic brand imagery and verified scientific workflows
+const HERO_STAGES: HeroStage[] = [
   {
     id: 'discovery',
     num: '01',
     title: 'Research & Discovery',
-    short: 'Target identification, medicinal chemistry, and screening assays.',
-    image: '/brand-images/brand-img-3.jpg', // Lab technician with specimen dish
-    focus: 'Medicinal Chemistry · Lead Optimization'
+    tagline: 'From biological target to validated therapeutic lead',
+    short: 'Target identification, medicinal chemistry, computational biology, and high-throughput screening assays.',
+    image: '/brand-images/brand-img-3.jpg',
+    focus: 'Medicinal Chemistry · Lead Optimization',
+    capabilities: ['Target Biology Assays', 'AI Molecular Docking', 'Hit-to-Lead Optimization', 'DMPK & ADME Profiling'],
+    metricValue: '99.4%',
+    metricLabel: 'Screening Reproducibility',
+    complianceStandard: 'GLP Standardized Protocols',
+    regulatorySummary: 'Comprehensive preclinical dossiers formatted for international IND filings under ICH guidelines.',
+    hotspots: [
+      {
+        id: 'h1',
+        x: '38%',
+        y: '36%',
+        title: 'Assay Screening Suite',
+        detail: 'Cell-based kinetic assays & microplate fluorescence affinity quantification',
+        tag: 'In-Vitro Screening'
+      },
+      {
+        id: 'h2',
+        x: '68%',
+        y: '56%',
+        title: 'Analytical Spectrometry',
+        detail: 'High-resolution LC-MS/MS verification of novel synthetic lead molecules',
+        tag: 'Lead Chemistry'
+      }
+    ]
   },
   {
     id: 'development',
     num: '02',
     title: 'Development',
-    short: 'Pre-formulation, route scouting, and analytical method validation.',
-    image: '/brand-images/brand-img-1.jpg', // Scientist taking notes in cleanroom
-    focus: 'Formulation Science · Phase I-III Batches'
+    tagline: 'Translating molecules into stable, compliant drug products',
+    short: 'Pre-formulation, process chemistry route scouting, and analytical method validation for Phase I-III batches.',
+    image: '/brand-images/brand-img-1.jpg',
+    focus: 'Formulation Science · Phase I-III Batches',
+    capabilities: ['Process Route Scouting', 'Solid-State Polymorphs', 'ICH Climatic Stability', 'Sterile Pilot CTM Batches'],
+    metricValue: '100%',
+    metricLabel: 'Batch Integrity Rate',
+    complianceStandard: 'ICH Q1A–Q6A Quality Regimes',
+    regulatorySummary: 'Validated Chemistry, Manufacturing & Controls (CMC) dossiers prepared for multi-jurisdiction review.',
+    hotspots: [
+      {
+        id: 'h3',
+        x: '34%',
+        y: '40%',
+        title: 'Aseptic Formulation Line',
+        detail: 'ISO Class 5 isolator barrier systems ensuring sterile trial drug integrity',
+        tag: 'Formulation Suite'
+      },
+      {
+        id: 'h4',
+        x: '72%',
+        y: '48%',
+        title: 'Process Analytics Station',
+        detail: 'Preparative chromatography and real-time process analytical technology (PAT)',
+        tag: 'Method Controls'
+      }
+    ]
   },
   {
     id: 'manufacturing',
     num: '03',
     title: 'Commercial Manufacturing',
-    short: 'Commercial API scale-up, sterile fill-finish, and global cGMP release.',
-    image: '/brand-images/brand-img-15.jpg', // Modern pharmaceutical plant exterior
-    focus: 'Continuous Verification · cGMP Quality'
+    tagline: 'High-volume, global cGMP production supplying international health authorities',
+    short: 'Commercial API scale-up, finished dosage sterile fill-finish, and continuous global cGMP release.',
+    image: '/brand-images/brand-img-15.jpg',
+    focus: 'Continuous Verification · cGMP Quality',
+    capabilities: ['Multi-ton API Reactors', 'HPAPI Isolator Containment', 'Aseptic Vial Filling', 'Cold-Chain Serialisation'],
+    metricValue: '100%',
+    metricLabel: 'Global Inspection Track Record',
+    complianceStandard: 'US FDA, EMA, PMDA Inspected',
+    regulatorySummary: 'Continuous process verification and serialised packaging for worldwide patient distribution.',
+    hotspots: [
+      {
+        id: 'h5',
+        x: '28%',
+        y: '42%',
+        title: 'Commercial Reactor Train',
+        detail: 'Distributed Control System (DCS) automated multi-ton API synthesis reactors',
+        tag: 'cGMP Synthesis'
+      },
+      {
+        id: 'h6',
+        x: '64%',
+        y: '54%',
+        title: 'Quality Release Verification',
+        detail: 'Batch release certifying global pharmacopeia compliance (USP/Ph. Eur./IP)',
+        tag: 'Release Clearance'
+      }
+    ]
   }
 ];
 
 export const Home: React.FC = () => {
-  const [activeHeroStage, setActiveHeroStage] = useState(HERO_STAGES[0]);
+  const [activeHeroStage, setActiveHeroStage] = useState<HeroStage>(HERO_STAGES[0]);
+  const [activeHotspot, setActiveHotspot] = useState<HeroHotspot | null>(null);
+  const [viewMode, setViewMode] = useState<'workstream' | 'compliance'>('workstream');
+  const [isAutoplayPaused, setIsAutoplayPaused] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  // Auto-progress pipeline with pause on hover/interaction
+  useEffect(() => {
+    if (isAutoplayPaused || activeHotspot !== null) return;
+
+    const interval = 80; // update every 80ms
+    const step = (interval / 7000) * 100; // 7 seconds per stage
+
+    const timer = setInterval(() => {
+      setProgress((prev) => {
+        if (prev >= 100) {
+          setActiveHeroStage((curr) => {
+            const nextIdx = (HERO_STAGES.findIndex((s) => s.id === curr.id) + 1) % HERO_STAGES.length;
+            return HERO_STAGES[nextIdx];
+          });
+          return 0;
+        }
+        return prev + step;
+      });
+    }, interval);
+
+    return () => clearInterval(timer);
+  }, [isAutoplayPaused, activeHotspot]);
+
+  const handleStageSelect = (stage: HeroStage) => {
+    setActiveHeroStage(stage);
+    setActiveHotspot(null);
+    setProgress(0);
+  };
 
   return (
     <div className="pt-16 sm:pt-20 md:pt-24 pb-16 md:pb-20">
       
       {/* 1. HERO SECTION: Full-Viewport Focused Hero with Expanded Height */}
-      <section className="relative px-5 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] lg:min-h-[calc(100vh-6rem)] flex flex-col justify-center overflow-hidden bg-grid-subtle">
+      <section 
+        className="relative px-5 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] lg:min-h-[calc(100vh-6rem)] flex flex-col justify-center overflow-hidden bg-grid-subtle"
+        onMouseEnter={() => setIsAutoplayPaused(true)}
+        onMouseLeave={() => setIsAutoplayPaused(false)}
+      >
         {/* Subtle Cursor-Reactive Pixel Color Reveal Overlay (behind content) */}
         <HeroPixelCanvas />
 
@@ -65,7 +204,24 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
             
             {/* Left Column: Authoritative Editorial Typography, Mobile-Centered & Desktop Left-Aligned */}
-            <div className="lg:col-span-5 space-y-5 sm:space-y-6 lg:space-y-7 pt-0 text-center lg:text-left flex flex-col items-center lg:items-start">
+            <div className="lg:col-span-5 space-y-4 sm:space-y-5 lg:space-y-6 pt-0 text-center lg:text-left flex flex-col items-center lg:items-start">
+
+              {/* Experiential Synchronized Live Value Chain Status Pill */}
+              <motion.div
+                key={activeHeroStage.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3 }}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-neutral-100/90 border border-neutral-200/80 text-[11px] font-technical text-neutral-700 shadow-2xs backdrop-blur-sm"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#1E5F2F] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1E5F2F]"></span>
+                </span>
+                <span className="font-semibold text-neutral-900">CRDMO Value Chain</span>
+                <span className="text-neutral-300">|</span>
+                <span className="text-neutral-600">Stage {activeHeroStage.num}: {activeHeroStage.title}</span>
+              </motion.div>
 
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
@@ -83,29 +239,50 @@ export const Home: React.FC = () => {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                className="text-sm sm:text-base md:text-lg lg:text-lg text-neutral-600 leading-relaxed font-normal max-w-md sm:max-w-lg lg:max-w-none mx-auto lg:mx-0"
+                className="text-sm sm:text-base md:text-lg text-neutral-600 leading-relaxed font-normal max-w-md sm:max-w-lg lg:max-w-none mx-auto lg:mx-0"
               >
                 IPSO brings a collective voice to India's CRDMO ecosystem—helping strengthen its visibility, represent shared industry priorities, and support its role in the global pharmaceutical value chain.
               </motion.p>
+
+              {/* Experiential Interactive Telemetry HUD Grid */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.2 }}
+                className="grid grid-cols-3 gap-3 py-3 w-full max-w-md border-y border-neutral-200/80 font-technical text-left"
+              >
+                <div>
+                  <div className="text-lg sm:text-xl font-bold text-neutral-900">15+</div>
+                  <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Premier CRDMOs</div>
+                </div>
+                <div>
+                  <div className="text-lg sm:text-xl font-bold text-[#1E5F2F]">100%</div>
+                  <div className="text-[10px] text-neutral-500 uppercase tracking-wider">cGMP Audit Record</div>
+                </div>
+                <div>
+                  <div className="text-lg sm:text-xl font-bold text-[#F26522]">End-to-End</div>
+                  <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Discovery to API</div>
+                </div>
+              </motion.div>
 
               {/* Action Buttons: Side-by-side as shown in wireframe */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1 w-full sm:w-auto"
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-3.5 pt-1 w-full sm:w-auto"
               >
                 <Link
                   to="/ecosystem"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0D1117] text-white hover:bg-[#1E5F2F] shadow-xs sm:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0D1117] text-white hover:bg-[#1E5F2F] shadow-xs sm:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] group"
                 >
                   <span>Explore CRDMO Ecosystem</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
 
                 <Link
                   to="/about"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-neutral-800 hover:bg-neutral-50 border border-neutral-300 shadow-xs sm:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-neutral-800 hover:bg-neutral-50 hover:text-neutral-900 border border-neutral-300 shadow-xs sm:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                 >
                   <span>About IPSO</span>
                 </Link>
@@ -116,7 +293,7 @@ export const Home: React.FC = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.35 }}
-                className="pt-5 sm:pt-6 border-t border-neutral-200/80 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-y-2 gap-x-5 text-xs text-neutral-600 font-technical text-center w-full"
+                className="pt-4 sm:pt-5 border-t border-neutral-200/80 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-y-2 gap-x-5 text-xs text-neutral-600 font-technical text-center w-full"
               >
                 <div className="flex items-center gap-1.5 font-medium text-[#1E5F2F]">
                   <ShieldCheck className="w-4 h-4" />
@@ -137,62 +314,231 @@ export const Home: React.FC = () => {
               className="lg:col-span-7 w-full mt-2 sm:mt-0"
             >
               {/* Primary Interactive Stage Display Card - Expanded commanding height to fill viewport */}
-              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-3xl bg-neutral-900 border border-neutral-200/90 shadow-2xl group flex flex-col justify-between aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[500px] xl:h-[540px] 2xl:h-[580px]">
+              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-3xl bg-neutral-950 border border-neutral-200/90 shadow-2xl group flex flex-col justify-between aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[510px] xl:h-[550px] 2xl:h-[590px]">
+                
+                {/* Visual Canvas with Smooth Crossfade */}
                 <div className="absolute inset-0 w-full h-full overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activeHeroStage.id}
                       src={activeHeroStage.image}
                       alt={activeHeroStage.title}
-                      initial={{ opacity: 0, scale: 1.04 }}
+                      initial={{ opacity: 0, scale: 1.05 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.98 }}
-                      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                      className="w-full h-full object-cover"
+                      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102"
                     />
                   </AnimatePresence>
                   
-                  {/* Subtle dark gradient overlay for text readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15" />
+                  {/* Subtle dark gradient overlay for text readability & HUD contrast */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-black/30" />
                 </div>
                 
-                {/* Overlaid Top Tag */}
-                <div className="relative z-10 p-5 sm:p-6 lg:p-7 flex items-center justify-between">
-                  <span className="text-[10px] sm:text-[11px] font-bold font-technical uppercase tracking-wider text-[#72B164] bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
-                    Stage {activeHeroStage.num}
-                  </span>
-                  <span className="text-[10px] sm:text-[11px] font-technical text-neutral-300 bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
-                    {activeHeroStage.focus}
-                  </span>
-                </div>
+                {/* Interactive Telemetry Hotspots over the Facility Image */}
+                {viewMode === 'workstream' && activeHeroStage.hotspots.map((h) => {
+                  const isSelected = activeHotspot?.id === h.id;
+                  return (
+                    <div
+                      key={h.id}
+                      style={{ left: h.x, top: h.y }}
+                      className="absolute z-20 -translate-x-1/2 -translate-y-1/2"
+                    >
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveHotspot(isSelected ? null : h);
+                        }}
+                        onMouseEnter={() => setActiveHotspot(h)}
+                        className="relative group/pin p-2 focus:outline-none"
+                        aria-label={`Inspect ${h.title}`}
+                      >
+                        {/* Pulsing radar ring */}
+                        <span className="absolute inset-0 m-auto w-6 h-6 rounded-full bg-[#72B164]/40 animate-ping pointer-events-none" />
+                        {/* Outer glowing beacon */}
+                        <span className={`relative flex items-center justify-center w-6 h-6 rounded-full bg-black/75 border shadow-xl text-white backdrop-blur-md transition-all ${
+                          isSelected ? 'border-[#72B164] scale-125 ring-2 ring-[#72B164]/50' : 'border-white/70 group-hover/pin:scale-125'
+                        }`}>
+                          <span className={`w-2 h-2 rounded-full ${isSelected ? 'bg-[#72B164]' : 'bg-white'}`} />
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
 
-                {/* Overlaid Card Details & Switcher Bar at Bottom */}
-                <div className="relative z-10 p-5 sm:p-6 lg:p-7 space-y-4 sm:space-y-5 text-white text-left">
-                  <div className="space-y-1.5 sm:space-y-2 max-w-xl">
-                    <h3 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold tracking-tight text-white font-sans">
-                      {activeHeroStage.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-neutral-300 line-clamp-2 font-technical leading-relaxed">
-                      {activeHeroStage.short}
-                    </p>
+                {/* Floating Hotspot Inspection Card Tooltip */}
+                <AnimatePresence>
+                  {activeHotspot && viewMode === 'workstream' && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 4, scale: 0.97 }}
+                      transition={{ duration: 0.2 }}
+                      style={{
+                        left: activeHotspot.x,
+                        top: parseInt(activeHotspot.y) > 48 ? 'auto' : `calc(${activeHotspot.y} + 18px)`,
+                        bottom: parseInt(activeHotspot.y) > 48 ? `calc(100% - ${activeHotspot.y} + 18px)` : 'auto'
+                      }}
+                      className="absolute z-30 -translate-x-1/2 max-w-[220px] sm:max-w-[250px] p-3 rounded-xl bg-neutral-950/95 text-white backdrop-blur-xl border border-white/20 shadow-2xl pointer-events-auto"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#72B164] font-technical">
+                          {activeHotspot.tag}
+                        </span>
+                        <button
+                          onClick={() => setActiveHotspot(null)}
+                          className="text-neutral-400 hover:text-white p-0.5"
+                          aria-label="Close inspection"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                      <h5 className="text-xs font-bold text-white font-sans">{activeHotspot.title}</h5>
+                      <p className="text-[11px] text-neutral-300 font-technical leading-relaxed mt-1">
+                        {activeHotspot.detail}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Top Control Bar: Stage Label & Interactive View Lens Switcher */}
+                <div className="relative z-10 p-4 sm:p-5 lg:p-6 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] sm:text-[11px] font-bold font-technical uppercase tracking-wider text-[#72B164] bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 flex items-center gap-1.5 shadow-sm">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#72B164] animate-pulse" />
+                      Stage {activeHeroStage.num}
+                    </span>
+                    <span className="hidden sm:inline-block text-[10px] sm:text-[11px] font-technical text-neutral-200 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10 shadow-sm">
+                      {activeHeroStage.focus}
+                    </span>
                   </div>
 
-                  {/* Interactive Stage Switcher Bar */}
-                  <div className="p-1 sm:p-1.5 bg-neutral-950/80 backdrop-blur-md rounded-xl sm:rounded-2xl border border-white/10 flex items-center justify-between gap-1 sm:gap-1.5 shadow-lg">
+                  {/* Interactive View Lens Switcher & Autoplay Toggle */}
+                  <div className="flex items-center gap-1 bg-black/70 backdrop-blur-md p-1 rounded-lg border border-white/15 shadow-md">
+                    <button
+                      onClick={() => {
+                        setViewMode('workstream');
+                        setActiveHotspot(null);
+                      }}
+                      className={`px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-technical tracking-tight transition-all flex items-center gap-1.5 ${
+                        viewMode === 'workstream'
+                          ? 'bg-white/20 text-white font-semibold shadow-xs'
+                          : 'text-neutral-400 hover:text-white'
+                      }`}
+                      title="Inspect laboratory workstreams & telemetry hotspots"
+                    >
+                      <Scan className="w-3 h-3 text-[#72B164]" />
+                      <span>Inspect Workstream</span>
+                    </button>
+                    <button
+                      onClick={() => {
+                        setViewMode('compliance');
+                        setActiveHotspot(null);
+                      }}
+                      className={`px-2 py-1 rounded-md text-[10px] sm:text-[11px] font-technical tracking-tight transition-all flex items-center gap-1.5 ${
+                        viewMode === 'compliance'
+                          ? 'bg-white/20 text-white font-semibold shadow-xs'
+                          : 'text-neutral-400 hover:text-white'
+                      }`}
+                      title="View global health agency compliance telemetry"
+                    >
+                      <ShieldCheck className="w-3 h-3 text-[#F26522]" />
+                      <span>Quality Standards</span>
+                    </button>
+                    <button
+                      onClick={() => setIsAutoplayPaused((p) => !p)}
+                      className="p-1 text-neutral-400 hover:text-white transition-colors"
+                      title={isAutoplayPaused ? 'Resume pipeline cycle' : 'Pause pipeline cycle'}
+                      aria-label={isAutoplayPaused ? 'Resume pipeline cycle' : 'Pause pipeline cycle'}
+                    >
+                      {isAutoplayPaused ? <Play className="w-3 h-3 text-neutral-200" /> : <Pause className="w-3 h-3 text-neutral-200" />}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Overlaid Bottom Content & Integrated Stage Switcher Bar */}
+                <div className="relative z-10 p-4 sm:p-5 lg:p-6 space-y-3 sm:space-y-4 text-white text-left">
+                  
+                  {/* Mode A: Scientific Workstream & Interactive Capabilities */}
+                  {viewMode === 'workstream' ? (
+                    <motion.div
+                      key={`workstream-${activeHeroStage.id}`}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="space-y-2 max-w-xl"
+                    >
+                      <div>
+                        <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white font-sans">
+                          {activeHeroStage.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-neutral-300 line-clamp-2 font-technical leading-relaxed mt-0.5">
+                          {activeHeroStage.short}
+                        </p>
+                      </div>
+
+                      {/* Interactive Capabilities Chips */}
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                        {activeHeroStage.capabilities.map((cap) => (
+                          <span
+                            key={cap}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-technical bg-white/10 hover:bg-white/20 text-neutral-200 border border-white/10 transition-colors cursor-default"
+                          >
+                            <span className="w-1 h-1 rounded-full bg-[#72B164]" />
+                            <span>{cap}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  ) : (
+                    /* Mode B: Global Standards & Regulatory Telemetry */
+                    <motion.div
+                      key={`compliance-${activeHeroStage.id}`}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-black/60 backdrop-blur-md border border-white/15 space-y-2 max-w-xl text-left"
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <ShieldCheck className="w-4 h-4 text-[#F26522]" />
+                          <span className="text-xs font-bold text-white font-sans">{activeHeroStage.complianceStandard}</span>
+                        </div>
+                        <span className="text-[10px] font-technical uppercase text-[#72B164] bg-[#1E5F2F]/20 px-2 py-0.5 rounded border border-[#1E5F2F]/40">
+                          {activeHeroStage.metricValue} {activeHeroStage.metricLabel}
+                        </span>
+                      </div>
+                      <p className="text-[11px] sm:text-xs text-neutral-200 font-technical leading-relaxed">
+                        {activeHeroStage.regulatorySummary}
+                      </p>
+                    </motion.div>
+                  )}
+
+                  {/* Interactive Stage Switcher Bar with Auto-Cycle Progress Indicator */}
+                  <div className="p-1 sm:p-1.5 bg-neutral-950/85 backdrop-blur-md rounded-xl sm:rounded-2xl border border-white/10 flex items-center justify-between gap-1 sm:gap-1.5 shadow-xl">
                     {HERO_STAGES.map((stg) => {
                       const isActive = activeHeroStage.id === stg.id;
                       return (
                         <button
                           key={stg.id}
-                          onClick={() => setActiveHeroStage(stg)}
-                          className={`flex-1 py-2 sm:py-3 px-2 sm:px-3.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold tracking-tight transition-all text-center ${
+                          onClick={() => handleStageSelect(stg)}
+                          className={`relative flex-1 py-2 sm:py-2.5 px-2 sm:px-3 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold tracking-tight transition-all text-center overflow-hidden ${
                             isActive
-                              ? 'bg-white text-neutral-950 shadow-xs'
-                              : 'text-neutral-400 hover:text-white hover:bg-white/10'
+                              ? 'bg-white text-neutral-950 shadow-md font-bold'
+                              : 'text-neutral-200 hover:text-white bg-white/5 hover:bg-white/10'
                           }`}
                         >
+                          {/* Active stage progress line indicator */}
+                          {isActive && (
+                            <motion.div
+                              className="absolute bottom-0 left-0 h-0.5 bg-[#1E5F2F]"
+                              style={{ width: `${progress}%` }}
+                              transition={{ ease: 'linear' }}
+                            />
+                          )}
                           <span className="truncate block">
-                            <span className="opacity-60 mr-1 sm:mr-1.5">{stg.num}</span>
+                            <span className={`${isActive ? 'opacity-60 text-neutral-600' : 'text-neutral-400'} mr-1 sm:mr-1.5`}>{stg.num}</span>
                             {stg.title}
                           </span>
                         </button>
