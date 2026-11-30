@@ -52,20 +52,20 @@ export const Home: React.FC = () => {
   const [activeHeroStage, setActiveHeroStage] = useState(HERO_STAGES[0]);
 
   return (
-    <div className="pt-20 sm:pt-24 md:pt-32 pb-16 md:pb-20">
+    <div className="pt-16 sm:pt-20 md:pt-24 pb-16 md:pb-20">
       
-      {/* 1. HERO SECTION: Refined Editorial & Interactive Bento Layout */}
-      <section className="relative px-5 sm:px-6 lg:px-8 pt-2 sm:pt-6 md:pt-8 pb-12 sm:pb-16 md:pb-28 overflow-hidden bg-grid-subtle">
+      {/* 1. HERO SECTION: Full-Viewport Focused Hero with Expanded Height */}
+      <section className="relative px-5 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] lg:min-h-[calc(100vh-6rem)] flex flex-col justify-center overflow-hidden bg-grid-subtle">
         {/* Subtle Cursor-Reactive Pixel Color Reveal Overlay (behind content) */}
         <HeroPixelCanvas />
 
-        <div className="max-w-7xl mx-auto relative z-10">
+        <div className="max-w-7xl mx-auto w-full relative z-10 my-auto">
           
           {/* Main Grid: Left Column & Single Large Hero Showcase Container, matching wireframe scale & proportion */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
             
             {/* Left Column: Authoritative Editorial Typography, Mobile-Centered & Desktop Left-Aligned */}
-            <div className="lg:col-span-5 space-y-4 sm:space-y-5 lg:space-y-6 pt-0 text-center lg:text-left flex flex-col items-center lg:items-start">
+            <div className="lg:col-span-5 space-y-5 sm:space-y-6 lg:space-y-7 pt-0 text-center lg:text-left flex flex-col items-center lg:items-start">
 
               <motion.h1
                 initial={{ opacity: 0, y: 16 }}
@@ -83,7 +83,7 @@ export const Home: React.FC = () => {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                className="text-sm sm:text-base md:text-lg text-neutral-600 leading-relaxed font-normal max-w-md sm:max-w-lg lg:max-w-none mx-auto lg:mx-0"
+                className="text-sm sm:text-base md:text-lg lg:text-lg text-neutral-600 leading-relaxed font-normal max-w-md sm:max-w-lg lg:max-w-none mx-auto lg:mx-0"
               >
                 IPSO brings a collective voice to India's CRDMO ecosystem—helping strengthen its visibility, represent shared industry priorities, and support its role in the global pharmaceutical value chain.
               </motion.p>
@@ -93,11 +93,11 @@ export const Home: React.FC = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-3.5 pt-1 w-full sm:w-auto"
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1 w-full sm:w-auto"
               >
                 <Link
                   to="/ecosystem"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0D1117] text-white hover:bg-[#1E5F2F] shadow-xs sm:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0D1117] text-white hover:bg-[#1E5F2F] shadow-xs sm:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F]"
                 >
                   <span>Explore CRDMO Ecosystem</span>
                   <ArrowRight className="w-4 h-4" />
@@ -105,7 +105,7 @@ export const Home: React.FC = () => {
 
                 <Link
                   to="/about"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-neutral-800 hover:bg-neutral-50 border border-neutral-300 shadow-xs sm:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-neutral-800 hover:bg-neutral-50 border border-neutral-300 shadow-xs sm:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                 >
                   <span>About IPSO</span>
                 </Link>
@@ -116,7 +116,7 @@ export const Home: React.FC = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.35 }}
-                className="pt-4 sm:pt-5 border-t border-neutral-200/80 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-y-2 gap-x-5 text-xs text-neutral-600 font-technical text-center w-full"
+                className="pt-5 sm:pt-6 border-t border-neutral-200/80 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-y-2 gap-x-5 text-xs text-neutral-600 font-technical text-center w-full"
               >
                 <div className="flex items-center gap-1.5 font-medium text-[#1E5F2F]">
                   <ShieldCheck className="w-4 h-4" />
@@ -136,8 +136,8 @@ export const Home: React.FC = () => {
               transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-7 w-full mt-2 sm:mt-0"
             >
-              {/* Primary Interactive Stage Display Card - Single wide proportion matching wireframe */}
-              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-3xl bg-neutral-900 border border-neutral-200/90 shadow-xl group flex flex-col justify-between aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[440px] xl:h-[460px]">
+              {/* Primary Interactive Stage Display Card - Expanded commanding height to fill viewport */}
+              <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-3xl bg-neutral-900 border border-neutral-200/90 shadow-2xl group flex flex-col justify-between aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[500px] xl:h-[540px] 2xl:h-[580px]">
                 <div className="absolute inset-0 w-full h-full overflow-hidden">
                   <AnimatePresence mode="wait">
                     <motion.img
@@ -157,7 +157,7 @@ export const Home: React.FC = () => {
                 </div>
                 
                 {/* Overlaid Top Tag */}
-                <div className="relative z-10 p-4 sm:p-6 flex items-center justify-between">
+                <div className="relative z-10 p-5 sm:p-6 lg:p-7 flex items-center justify-between">
                   <span className="text-[10px] sm:text-[11px] font-bold font-technical uppercase tracking-wider text-[#72B164] bg-black/45 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
                     Stage {activeHeroStage.num}
                   </span>
@@ -167,9 +167,9 @@ export const Home: React.FC = () => {
                 </div>
 
                 {/* Overlaid Card Details & Switcher Bar at Bottom */}
-                <div className="relative z-10 p-4 sm:p-6 space-y-3 sm:space-y-3.5 text-white text-left">
-                  <div className="space-y-1 sm:space-y-1.5 max-w-xl">
-                    <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white font-sans">
+                <div className="relative z-10 p-5 sm:p-6 lg:p-7 space-y-4 sm:space-y-5 text-white text-left">
+                  <div className="space-y-1.5 sm:space-y-2 max-w-xl">
+                    <h3 className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-bold tracking-tight text-white font-sans">
                       {activeHeroStage.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-neutral-300 line-clamp-2 font-technical leading-relaxed">
@@ -185,7 +185,7 @@ export const Home: React.FC = () => {
                         <button
                           key={stg.id}
                           onClick={() => setActiveHeroStage(stg)}
-                          className={`flex-1 py-1.5 sm:py-2.5 px-2 sm:px-3 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold tracking-tight transition-all text-center ${
+                          className={`flex-1 py-2 sm:py-3 px-2 sm:px-3.5 rounded-lg sm:rounded-xl text-[10px] sm:text-xs font-semibold tracking-tight transition-all text-center ${
                             isActive
                               ? 'bg-white text-neutral-950 shadow-xs'
                               : 'text-neutral-400 hover:text-white hover:bg-white/10'
