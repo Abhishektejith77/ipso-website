@@ -5,20 +5,25 @@ import {
   ArrowRight, 
   ArrowUpRight, 
   ShieldCheck, 
-  Layers, 
-  Sparkles, 
   FileText, 
+  ExternalLink,
   ChevronRight,
   Microscope,
-  FlaskConical,
-  Factory,
-  CheckCircle2,
-  Activity,
-  Globe2
+  Award,
+  Users,
+  Globe2,
+  Building2,
+  MapPin,
+  Sparkles
 } from 'lucide-react';
-import { DnaWatermark } from '../components/DnaWatermark';
 import { HeroPixelCanvas } from '../components/HeroPixelCanvas';
-import { PRIORITIES, INSIGHTS_RESOURCES } from '../data/content';
+import { 
+  BRAND_INFO, 
+  HERO_CONTENT, 
+  FOUNDING_MEMBERS, 
+  FOCUS_AREAS, 
+  NEWS_UPDATES 
+} from '../data/content';
 
 interface HeroStage {
   id: string;
@@ -31,7 +36,6 @@ interface HeroStage {
   capabilities: string[];
 }
 
-// Authentic brand imagery and verified scientific workflows
 const HERO_STAGES: HeroStage[] = [
   {
     id: 'discovery',
@@ -41,7 +45,7 @@ const HERO_STAGES: HeroStage[] = [
     short: 'Target identification, medicinal chemistry, computational biology, and high-throughput screening assays.',
     image: '/brand-images/brand-img-3.jpg',
     focus: 'Medicinal Chemistry · Lead Optimization',
-    capabilities: ['Target Biology Assays', 'AI Molecular Docking', 'Hit-to-Lead Optimization', 'DMPK & ADME Profiling']
+    capabilities: ['Target Biology Assays', 'AI Molecular Docking', 'Hit-to-Lead Screening', 'DMPK & ADME Profiling']
   },
   {
     id: 'development',
@@ -74,7 +78,7 @@ export const Home: React.FC = () => {
   useEffect(() => {
     if (isAutoplayPaused) return;
 
-    const interval = 80; // update every 80ms
+    const interval = 80;
     const step = (interval / 7000) * 100; // 7 seconds per stage
 
     const timer = setInterval(() => {
@@ -101,7 +105,7 @@ export const Home: React.FC = () => {
   return (
     <div className="pt-16 sm:pt-20 md:pt-24 pb-16 md:pb-20">
       
-      {/* 1. HERO SECTION: Full-Viewport Focused Hero with Expanded Height */}
+      {/* 1. HERO SECTION: Full-Viewport Focused Hero matching wireframe scale */}
       <section 
         className="relative px-5 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] lg:min-h-[calc(100vh-6rem)] flex flex-col justify-center overflow-hidden bg-grid-subtle"
         onMouseEnter={() => setIsAutoplayPaused(true)}
@@ -112,10 +116,10 @@ export const Home: React.FC = () => {
 
         <div className="max-w-7xl mx-auto w-full relative z-10 my-auto">
           
-          {/* Main Grid: Left Column & Single Large Hero Showcase Container, matching wireframe scale & proportion */}
+          {/* Main Grid: Left Column & Single Large Hero Showcase Container */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
             
-            {/* Left Column: Authoritative Editorial Typography, Mobile-Centered & Desktop Left-Aligned */}
+            {/* Left Column: Authoritative Editorial Typography */}
             <div className="lg:col-span-5 space-y-4 sm:space-y-5 lg:space-y-6 pt-0 text-center lg:text-left flex flex-col items-center lg:items-start">
 
               <motion.h1
@@ -124,62 +128,47 @@ export const Home: React.FC = () => {
                 transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.12] sm:leading-[1.08] lg:leading-[1.06] max-w-sm sm:max-w-md lg:max-w-none mx-auto lg:mx-0 font-sans"
               >
-                One industry.{' '}
-                <span className="text-neutral-900 block">
-                  A shared voice.
-                </span>
+                {HERO_CONTENT.headline}
               </motion.h1>
 
               <motion.p
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-                className="text-sm sm:text-base md:text-lg text-neutral-600 leading-relaxed font-normal max-w-md sm:max-w-lg lg:max-w-none mx-auto lg:mx-0"
+                className="text-sm sm:text-base md:text-lg text-neutral-800 font-medium leading-relaxed max-w-md sm:max-w-lg lg:max-w-none mx-auto lg:mx-0 font-sans"
               >
-                IPSO brings a collective voice to India's CRDMO ecosystem—helping strengthen its visibility, represent shared industry priorities, and support its role in the global pharmaceutical value chain.
+                {HERO_CONTENT.subline}
               </motion.p>
 
-              {/* 3-Column Telemetry HUD Grid */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.2 }}
-                className="grid grid-cols-3 gap-3 py-3 w-full max-w-md border-y border-neutral-200/80 font-technical text-left"
+                transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-normal max-w-md sm:max-w-lg lg:max-w-none mx-auto lg:mx-0 font-technical"
               >
-                <div>
-                  <div className="text-lg sm:text-xl font-bold text-neutral-900">15+</div>
-                  <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Premier CRDMOs</div>
-                </div>
-                <div>
-                  <div className="text-lg sm:text-xl font-bold text-[#1E5F2F]">100%</div>
-                  <div className="text-[10px] text-neutral-500 uppercase tracking-wider">cGMP Audit Record</div>
-                </div>
-                <div>
-                  <div className="text-lg sm:text-xl font-bold text-[#F26522]">End-to-End</div>
-                  <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Discovery to API</div>
-                </div>
-              </motion.div>
+                {HERO_CONTENT.introParagraph}
+              </motion.p>
 
               {/* Action Buttons: Side-by-side as shown in wireframe */}
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-3.5 pt-1 w-full sm:w-auto"
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-3.5 pt-2 w-full sm:w-auto"
               >
                 <Link
-                  to="/ecosystem"
+                  to={HERO_CONTENT.buttons.primaryLink}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#0D1117] text-white hover:bg-[#1E5F2F] shadow-xs sm:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] group"
                 >
-                  <span>Explore CRDMO Ecosystem</span>
+                  <span>{HERO_CONTENT.buttons.primary}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
 
                 <Link
-                  to="/about"
+                  to={HERO_CONTENT.buttons.secondaryLink}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-neutral-800 hover:bg-neutral-50 hover:text-neutral-900 border border-neutral-300 shadow-xs sm:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
                 >
-                  <span>About IPSO</span>
+                  <span>{HERO_CONTENT.buttons.secondary}</span>
                 </Link>
               </motion.div>
 
@@ -208,7 +197,6 @@ export const Home: React.FC = () => {
               transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-7 w-full mt-2 sm:mt-0"
             >
-              {/* Primary Interactive Stage Display Card - Clean showcase matching user annotation */}
               <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-3xl bg-neutral-950 border border-neutral-200/90 shadow-2xl group flex flex-col justify-end aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[510px] xl:h-[550px] 2xl:h-[590px]">
                 
                 {/* Visual Canvas with Smooth Crossfade */}
@@ -292,401 +280,293 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. WHY IPSO EXISTS (INSTITUTIONAL PURPOSE & INTERACTIVE COMPARISON) */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-28 bg-white border-y border-neutral-200/80">
+      {/* 2. FOCUS AREAS: The Five Pillars as Cards */}
+      <section id="focus-areas" className="py-16 sm:py-20 md:py-24 bg-white border-y border-neutral-200/80">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
-          <div className="max-w-5xl mb-10 sm:mb-14 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-
-            <h2 className="text-2xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-[1.08] max-w-3xl md:max-w-none font-sans">
-              Progress is stronger when the industry moves together.
-            </h2>
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-neutral-600 leading-relaxed max-w-2xl md:max-w-4xl font-normal">
-              India's CRDMO ecosystem brings together organisations working across research, development, and manufacturing. IPSO provides a platform for shared industry representation, visibility, and dialogue on priorities that affect the wider ecosystem.
-            </p>
-          </div>
-
-          {/* Architectural Comparison: High-Craft Intentional Cards with Refined Hover States */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
-            
-            {/* Card 1: The Landscape Challenge */}
-            <div className="p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-[#FBFBFB] border border-neutral-200/90 hover:border-neutral-300 transition-all duration-300 flex flex-col justify-between group shadow-xs sm:shadow-sm">
-              <div className="space-y-5 sm:space-y-6">
-                <div className="space-y-2.5 sm:space-y-3 text-center md:text-left flex flex-col items-center md:items-start">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-neutral-500 font-technical">
-                    <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-neutral-400" />
-                    Macro Context · Industry Reality
-                  </span>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-neutral-900 leading-snug font-sans">
-                    Shared conditions extend beyond any single organisation.
-                  </h3>
-                  <p className="text-neutral-600 leading-relaxed text-xs sm:text-sm md:text-base font-technical">
-                    Individual CRDMOs operate with distinct technological niches and commercial relationships. However, critical structural factors—such as evolving health authority regulations, specialized cross-disciplinary talent pipelines, foundational infrastructure investments, and international supply resilience—cannot be resolved in silos.
-                  </p>
-                </div>
-
-                {/* 3 Structured Friction Points */}
-                <div className="space-y-2.5 sm:space-y-3 pt-1 sm:pt-2">
-                  <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-neutral-200/80 group-hover:border-neutral-300 transition-colors space-y-1 text-left">
-                    <span className="text-xs font-bold text-neutral-900 block font-technical">
-                      1. Regulatory Latency
-                    </span>
-                    <p className="text-xs text-neutral-600 leading-relaxed font-technical">
-                      Fragmented dialogue with health authorities creates unpredictable timelines and compliance latency.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-neutral-200/80 group-hover:border-neutral-300 transition-colors space-y-1 text-left">
-                    <span className="text-xs font-bold text-neutral-900 block font-technical">
-                      2. Capability & Training Gaps
-                    </span>
-                    <p className="text-xs text-neutral-600 leading-relaxed font-technical">
-                      Advanced synthesis and biologics demand institutional talent pipelines beyond individual corporate training.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-neutral-200/80 group-hover:border-neutral-300 transition-colors space-y-1 text-left">
-                    <span className="text-xs font-bold text-neutral-900 block font-technical">
-                      3. Global Market Visibility
-                    </span>
-                    <p className="text-xs text-neutral-600 leading-relaxed font-technical">
-                      Individual marketing cannot establish international recognition for the full scientific breadth of India's ecosystem.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 font-technical gap-2 text-center sm:text-left">
-                <span>Structural ecosystem challenge</span>
-                <span className="hidden sm:inline text-neutral-400 font-medium">Without unified representation</span>
-              </div>
-            </div>
-
-            {/* Card 2: IPSO's Collaborative Solution */}
-            <div className="p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-white border-2 border-neutral-900/10 hover:border-[#1E5F2F]/60 transition-all duration-300 flex flex-col justify-between shadow-xs sm:shadow-sm group">
-              <div className="space-y-5 sm:space-y-6">
-                <div className="space-y-2.5 sm:space-y-3 text-center md:text-left flex flex-col items-center md:items-start">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#1E5F2F] font-technical">
-                    <span className="hidden sm:inline-block w-2 h-2 rounded-full bg-[#1E5F2F]" />
-                    Institutional Mandate · The Shared Voice
-                  </span>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-neutral-900 leading-snug font-sans">
-                    A representative platform for collective progress & dialogue.
-                  </h3>
-                  <p className="text-neutral-600 leading-relaxed text-xs sm:text-sm md:text-base font-technical">
-                    IPSO provides a credible, cohesive forum where common challenges are evaluated, discussed, and articulated with one authoritative voice. By bridging industry, academia, regulators, and international partners, IPSO elevates the stature of India's CRDMOs globally.
-                  </p>
-                </div>
-
-                {/* 3 Structured Collaborative Outcomes */}
-                <div className="space-y-2.5 sm:space-y-3 pt-1 sm:pt-2">
-                  <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#FBFBFB] border border-neutral-100 group-hover:bg-[#1E5F2F]/5 group-hover:border-[#1E5F2F]/20 transition-colors space-y-1 text-left">
-                    <span className="text-xs font-bold text-neutral-900 block font-technical">
-                      1. Evidence-Backed Policy Dialogue
-                    </span>
-                    <p className="text-xs text-neutral-600 leading-relaxed font-technical">
-                      Convenes structured consultations to align regulatory frameworks with modern biopharmaceutical innovation.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#FBFBFB] border border-neutral-100 group-hover:bg-[#1E5F2F]/5 group-hover:border-[#1E5F2F]/20 transition-colors space-y-1 text-left">
-                    <span className="text-xs font-bold text-neutral-900 block font-technical">
-                      2. Standards & Quality Harmonization
-                    </span>
-                    <p className="text-xs text-neutral-600 leading-relaxed font-technical">
-                      Promotes best practices in cGMP compliance, data integrity, and international inspection readiness.
-                    </p>
-                  </div>
-
-                  <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#FBFBFB] border border-neutral-100 group-hover:bg-[#1E5F2F]/5 group-hover:border-[#1E5F2F]/20 transition-colors space-y-1 text-left">
-                    <span className="text-xs font-bold text-neutral-900 block font-technical">
-                      3. Global Ecosystem Positioning
-                    </span>
-                    <p className="text-xs text-neutral-600 leading-relaxed font-technical">
-                      Articulates the scientific maturity and reliability of India's CRDMO network to innovator biopharma worldwide.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-neutral-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-                <span className="text-xs font-semibold text-[#1E5F2F] font-technical">
-                  Non-commercial industry body
-                </span>
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#1E5F2F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-lg"
-                >
-                  <span>Explore Mandate & Pillars</span>
-                  <ChevronRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* 3. UNDERSTAND THE CRDMO ECOSYSTEM (COHERENT HEADING & ANCHORED CTA) */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-28 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        
-        {/* Coherent Section Heading with Aligned Action Row */}
-        <div className="max-w-4xl mb-10 sm:mb-12 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
-            From research to development to manufacturing.
-          </h2>
-          <p className="text-sm sm:text-base md:text-lg text-neutral-600 leading-relaxed font-normal max-w-2xl md:max-w-none">
-            Contract Research, Development and Manufacturing Organisations support pharmaceutical and biotechnology companies across parts of the journey from scientific research to product development and manufacturing. The work and capabilities vary by organisation.
-          </p>
-
-          {/* Anchored CTA Action Row */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 sm:gap-4 w-full sm:w-auto">
-            <Link
-              to="/ecosystem"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-lg text-xs sm:text-sm font-semibold text-white bg-[#0D1117] hover:bg-[#1E5F2F] transition-colors shadow-xs sm:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F]"
-            >
-              <span>Explore Full Value Chain</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <span className="hidden sm:inline text-xs text-neutral-500 font-technical">
-              Interactive 3-stage scientific capability breakdown
-            </span>
-          </div>
-        </div>
-
-        {/* 3 Numbered Value Chain Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {HERO_STAGES.map((stage) => (
-            <div
-              key={stage.id}
-              className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/90 shadow-xs sm:shadow-sm hover:shadow-card transition-all duration-300 flex flex-col justify-between group text-center md:text-left items-center md:items-start"
-            >
-              <div className="space-y-4 sm:space-y-5 w-full">
-                <div className="aspect-[16/11] rounded-xl sm:rounded-2xl overflow-hidden bg-neutral-100">
-                  <img
-                    src={stage.image}
-                    alt={stage.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-
-                <div className="space-y-1.5 sm:space-y-2">
-                  <span className="text-xs font-bold font-technical text-[#1E5F2F] uppercase tracking-wider block">
-                    Stage {stage.num}
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-bold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors font-sans">
-                    {stage.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-technical">
-                    {stage.short}
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-neutral-100 w-full flex justify-center md:justify-start">
-                <Link
-                  to="/ecosystem"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors"
-                >
-                  <span>Learn about {stage.title}</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-
-      </section>
-
-      {/* 4. SHARED INDUSTRY PRIORITIES */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-28 bg-[#F4F5F6] border-y border-neutral-200/80">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          
-          <div className="max-w-3xl mb-10 sm:mb-14 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-
+          <div className="max-w-3xl mb-12 sm:mb-16 text-center md:text-left space-y-3">
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 font-sans">
-              Shared priorities. Collective progress.
+              Our Focus Areas
             </h2>
-            <p className="text-sm sm:text-base md:text-lg text-neutral-600 leading-relaxed font-normal max-w-2xl md:max-w-none">
-              IPSO works to bring attention to issues that shape the strength and competitiveness of India's CRDMO ecosystem.
+            <p className="text-sm sm:text-base md:text-lg text-neutral-600 font-technical leading-relaxed">
+              IPSO’s five areas of work — driving policy, competitiveness, talent, infrastructure, and international trust across India’s CRDMO capability.
             </p>
           </div>
 
-          {/* 4 Pillars Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {PRIORITIES.map((priority, index) => {
-              const icons = [Microscope, Layers, Factory, FlaskConical];
-              const IconComp = icons[index % icons.length];
-
-              return (
-                <div
-                  key={priority.id}
-                  className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/80 hover:border-neutral-400 shadow-xs sm:shadow-sm hover:shadow-card transition-all duration-300 flex flex-col justify-between group text-center md:text-left items-center md:items-start"
-                >
-                  <div className="space-y-3 sm:space-y-4 w-full">
-                    <div className="w-10 h-10 rounded-xl sm:rounded-2xl bg-neutral-100 text-[#1E5F2F] flex items-center justify-center font-bold transition-transform group-hover:scale-105 mx-auto md:mx-0">
-                      <IconComp className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-base sm:text-lg font-bold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors leading-snug font-sans">
-                      {priority.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-technical">
-                      {priority.shortDesc}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 sm:pt-6 mt-4 sm:mt-6 border-t border-neutral-100 w-full flex justify-center md:justify-start">
-                    <Link
-                      to="/about"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-800 hover:text-[#1E5F2F] transition-colors"
-                    >
-                      <span>Explore priority</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 5. VERIFIED EVIDENCE & PUBLICATIONS */}
-      <section className="py-12 sm:py-16 md:py-20 lg:py-28 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="max-w-4xl mb-10 sm:mb-12 md:mb-16 space-y-3 sm:space-y-4 text-center md:text-left flex flex-col items-center md:items-start">
-
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
-            Evidence that moves the conversation forward.
-          </h2>
-          <p className="text-sm sm:text-base md:text-lg text-neutral-600 leading-relaxed font-normal max-w-2xl md:max-w-none">
-            Explore approved reports, policy submissions, sector guides, and official position updates. Each publication is verified through the IPSO Secretariat to ensure rigorous factual and scientific standards.
-          </p>
-        </div>
-
-        {/* Curated Evidence Dossiers Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {INSIGHTS_RESOURCES.slice(0, 3).map((resource, rIdx) => {
-            const refCodes = ['IPSO / REP-2024-01', 'IPSO / POL-2024-02', 'IPSO / SEC-2024-03'];
-            const docImpacts = [
-              'Detailed analysis of regulatory clearance timelines, compliance audits, and global inspection harmonization.',
-              'Strategic framework for expanding advanced bio-process infrastructure and continuous API manufacturing.',
-              'A foundational explainer detailing the distinction between discovery research, clinical formulation, and commercial scale-up.'
-            ];
-
-            return (
-              <article
-                key={resource.id}
-                className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-white border border-neutral-200/90 hover:border-neutral-400 shadow-xs sm:shadow-sm hover:shadow-card hover:-translate-y-0.5 sm:hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {FOCUS_AREAS.map((pillar, idx) => (
+              <div 
+                key={pillar.id}
+                className="p-6 sm:p-7 rounded-2xl bg-[#FBFBFB] border border-neutral-200/90 hover:border-[#1E5F2F]/40 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
               >
-                <div className="space-y-4 sm:space-y-5 text-left">
-                  {/* Top Classification Strip */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-neutral-100 text-neutral-700 font-technical border border-neutral-200">
-                      {resource.format}
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold font-technical text-[#1E5F2F] tracking-wider uppercase">
+                      Pillar 0{idx + 1}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-[#1E5F2F] font-technical">
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>{resource.verifiedStatus}</span>
-                    </span>
+                    <span className="w-2 h-2 rounded-full bg-[#1E5F2F]/30 group-hover:bg-[#1E5F2F] transition-colors" />
                   </div>
 
-                  {/* Reference Tag & Title */}
-                  <div className="space-y-1">
-                    <span className="hidden sm:block text-[11px] uppercase tracking-wider text-neutral-400 font-technical font-semibold">
-                      {refCodes[rIdx]}
-                    </span>
-                    <h3 className="text-lg sm:text-xl font-bold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors leading-snug font-sans">
-                      {resource.title}
-                    </h3>
-                  </div>
+                  <h3 className="text-xl font-bold text-neutral-900 font-sans group-hover:text-[#1E5F2F] transition-colors">
+                    {pillar.title}
+                  </h3>
 
-                  {/* Summary */}
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-technical">
-                    {resource.summary}
+                  <p className="text-xs sm:text-sm text-neutral-600 font-technical leading-relaxed">
+                    {pillar.summary}
                   </p>
-
-                  {/* Evidence Context Callout */}
-                  <div className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-[#FBFBFB] border border-neutral-100 text-xs text-neutral-600 font-technical leading-relaxed">
-                    <strong className="text-neutral-900 font-semibold block mb-0.5">
-                      Stakeholder Context:
-                    </strong>
-                    {docImpacts[rIdx]}
-                  </div>
                 </div>
 
-                {/* Footer Metadata & Action */}
-                <div className="pt-4 sm:pt-5 mt-4 sm:mt-6 border-t border-neutral-100 flex items-center justify-between text-xs font-technical">
-                  <div className="flex flex-col gap-0.5 max-w-[calc(100%-48px)]">
-                    <span className="text-neutral-700 font-semibold truncate">{resource.publisher}</span>
-                    <span className="text-neutral-400 text-[11px]">{resource.date}</span>
-                  </div>
-
-                  {/* Refined Circular Icon Button CTA (38-42px) */}
-                  <Link
-                    to={`/insights?id=${resource.id}`}
-                    aria-label={`Read brief: ${resource.title}`}
-                    className="w-9 sm:w-[42px] h-9 sm:h-[42px] rounded-full bg-neutral-100/90 text-neutral-800 hover:bg-[#1E5F2F] hover:text-white border border-neutral-200/90 hover:border-[#1E5F2F] flex items-center justify-center shrink-0 shadow-2xs hover:shadow-xs transition-all duration-200 group-hover:bg-[#1E5F2F] group-hover:text-white group-hover:border-[#1E5F2F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F]"
+                <div className="pt-6 mt-6 border-t border-neutral-200/70 flex items-center justify-between">
+                  <Link 
+                    to="/focus-areas" 
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors"
                   >
-                    <ArrowUpRight className="w-3.5 sm:w-4 h-3.5 sm:h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <span>View Initiatives</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
                 </div>
-              </article>
-            );
-          })}
-        </div>
+              </div>
+            ))}
 
-        {/* Bottom Directory Link */}
-        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center md:justify-between gap-3 sm:gap-4 pt-6 border-t border-neutral-200/80 text-center sm:text-left">
-          <span className="hidden sm:inline text-xs text-neutral-500 font-technical">
-            All publications undergo review by the IPSO Secretariat
-          </span>
-          <Link
-            to="/insights"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-neutral-900 hover:text-[#1E5F2F] transition-colors"
-          >
-            <span>Browse All Approved Insights & Publications</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+            {/* Quick Link Card to Policy Work */}
+            <div className="p-6 sm:p-7 rounded-2xl bg-gradient-to-br from-[#0D1117] to-neutral-900 text-white border border-neutral-800 shadow-md flex flex-col justify-between">
+              <div className="space-y-3">
+                <span className="text-xs font-bold font-technical text-[#72B164] tracking-wider uppercase">
+                  Policy Engagements
+                </span>
+                <h3 className="text-xl font-bold font-sans">
+                  Pragmatic proposals for sector growth.
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-300 font-technical leading-relaxed">
+                  Translating operating experience into active inter-ministerial representations on precious metals, sanitary imports, and load-based environmental consents.
+                </p>
+              </div>
+
+              <div className="pt-6 mt-6 border-t border-white/10">
+                <Link
+                  to="/insights"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-white hover:text-[#72B164] transition-colors"
+                >
+                  <span>Explore Policy Representations</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
-      {/* 6. CLOSING CALL TO ACTION: Luminous White & Orange Glassmorphic Feature */}
-      <section className="py-12 sm:py-16 md:py-20 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative overflow-hidden rounded-2xl sm:rounded-4xl bg-gradient-to-br from-white/95 via-[#FFF8F5]/90 to-[#FFF0EA]/85 backdrop-blur-xl p-6 sm:p-10 md:p-16 border border-white/80 shadow-[0_20px_50px_rgba(242,101,34,0.08),0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-300">
+      {/* 3. FOUNDING MEMBERS: Logo Strip of all 11 Member Companies */}
+      <section className="py-16 sm:py-20 md:py-24 bg-[#FBFBFB] border-b border-neutral-200/90">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
-          {/* Luminous Warm Orange & Cream Ambient Highlights */}
-          <div className="absolute top-0 right-0 w-[520px] h-[520px] bg-gradient-to-bl from-[#F26522]/15 via-[#F58357]/10 to-transparent rounded-full blur-2xl pointer-events-none -mr-28 -mt-28" />
-          <div className="absolute bottom-0 left-0 w-[420px] h-[420px] bg-gradient-to-tr from-[#FBC8B4]/25 via-[#F58357]/10 to-transparent rounded-full blur-2xl pointer-events-none -ml-24 -mb-24" />
-          
-          {/* Crisp Glass Border Highlight Sheen */}
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
-          <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-white via-white/50 to-transparent" />
-
-          <div className="relative z-10 max-w-3xl space-y-4 sm:space-y-6 text-center md:text-left flex flex-col items-center md:items-start">
-
-
-            <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans">
-              Be part of the conversation.
+          <div className="max-w-3xl mb-12 sm:mb-16 text-center md:text-left space-y-3">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 font-sans">
+              Founding Member Companies
             </h2>
-            <p className="text-sm sm:text-base md:text-lg lg:text-xl text-neutral-600 leading-relaxed font-normal max-w-xl md:max-w-none">
-              For enquiries related to IPSO and India's CRDMO ecosystem, connect with the organisation through its official contact channels.
+            <p className="text-sm sm:text-base md:text-lg text-neutral-600 font-technical leading-relaxed">
+              IPSO was founded by eleven of India’s leading CRDMO companies and launched at BioAsia 2025 in Hyderabad to give the country’s capability a collective voice.
             </p>
+          </div>
 
-            <div className="pt-2 sm:pt-3 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 sm:gap-4 w-full sm:w-auto">
-              <Link
-                to="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-lg text-xs sm:text-sm md:text-base font-semibold bg-[#0D1117] text-white hover:bg-[#F26522] shadow-xs sm:shadow-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F26522]"
+          {/* 11 Member Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            {FOUNDING_MEMBERS.map((member) => (
+              <a
+                key={member.id}
+                href={member.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-5 rounded-xl sm:rounded-2xl bg-white border border-neutral-200/90 hover:border-[#1E5F2F]/40 shadow-2xs hover:shadow-sm transition-all duration-200 flex flex-col justify-between group"
               >
-                <span>Contact IPSO</span>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#1E5F2F] font-technical">
+                      Founding Member
+                    </span>
+                    <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] transition-colors" />
+                  </div>
+                  
+                  <h4 className="text-base font-bold text-neutral-900 font-sans group-hover:text-[#1E5F2F] transition-colors">
+                    {member.name}
+                  </h4>
+
+                  <p className="text-xs text-neutral-600 font-technical leading-relaxed line-clamp-2">
+                    {member.description}
+                  </p>
+                </div>
+
+                <div className="pt-3 mt-3 border-t border-neutral-100 flex items-center gap-1.5 text-[11px] text-neutral-500 font-technical">
+                  <MapPin className="w-3 h-3 text-[#F26522] shrink-0" />
+                  <span className="truncate">{member.headquarters}</span>
+                </div>
+              </a>
+            ))}
+
+            {/* Become a Member Invitation Card */}
+            <div className="p-5 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#1E5F2F]/5 via-transparent to-[#F26522]/5 border border-dashed border-[#1E5F2F]/30 flex flex-col justify-between">
+              <div className="space-y-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#F26522] font-technical">
+                  Join the Alliance
+                </span>
+                <h4 className="text-base font-bold text-neutral-900 font-sans">
+                  Shape the Operating Environment Together
+                </h4>
+                <p className="text-xs text-neutral-600 font-technical leading-relaxed">
+                  Open to organizations working in the CRDMO sector across Core and Associate categories.
+                </p>
+              </div>
+
+              <div className="pt-3 mt-3">
+                <Link
+                  to="/membership"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E5F2F] hover:text-neutral-900 transition-colors"
+                >
+                  <span>Explore Membership</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 4. THE FLAGSHIP REPORT: BCG x IPSO White Paper Banner */}
+      <section className="py-14 sm:py-18 md:py-20 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-neutral-900 text-white p-7 sm:p-10 md:p-14 border border-neutral-800 shadow-xl">
+          {/* Subtle Ambient Glow */}
+          <div className="absolute top-0 right-0 w-[420px] h-[420px] bg-gradient-to-bl from-[#1E5F2F]/30 via-[#72B164]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-[350px] h-[350px] bg-gradient-to-tr from-[#F26522]/20 via-transparent to-transparent rounded-full blur-3xl pointer-events-none" />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <div className="lg:col-span-8 space-y-3 sm:space-y-4">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#72B164] font-technical">
+                Flagship Research & Strategy Report
+              </span>
+
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white font-sans">
+                Unleashing the Tiger: The Indian CRDMO Sector
+              </h2>
+
+              <p className="text-xs sm:text-sm md:text-base text-neutral-300 font-technical leading-relaxed max-w-2xl">
+                Produced in partnership with the Boston Consulting Group (BCG), this definitive white paper projects the Indian CRDMO industry has the potential to grow from around USD 3–3.5 billion today to <strong className="text-white font-semibold">USD 22–25 billion by 2035</strong> (~15% CAGR), positioning India as an indispensable global engine in pharmaceutical research and manufacturing.
+              </p>
+
+              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-neutral-400 font-technical">
+                <div>Source: BCG × IPSO Report (BioAsia 2025)</div>
+                <div>·</div>
+                <div>Authoritative Market Baseline</div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">
+              <Link
+                to="/insights"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-[#1E5F2F] text-white hover:bg-[#72B164] transition-colors shadow-sm text-center"
+              >
+                <span>Read & Download White Paper</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/about"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-lg text-xs sm:text-sm md:text-base font-semibold bg-white text-neutral-800 hover:bg-neutral-50 hover:text-[#F26522] border border-neutral-300/80 shadow-2xs backdrop-blur-md transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F26522]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 border border-white/15 transition-colors text-center"
               >
-                <span>Learn About Our Mandate</span>
+                <span>About the CRDMO Ecosystem</span>
+              </Link>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* 5. LATEST UPDATES: Newest Entries from News & Updates */}
+      <section className="py-12 sm:py-16 md:py-20 bg-white border-t border-neutral-200/80">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 gap-4">
+            <div className="space-y-2">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
+                Latest News & Updates
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-600 font-technical">
+                Official announcements, sector milestones, and policy engagements
+              </p>
+            </div>
+
+            <Link
+              to="/insights"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1E5F2F] hover:text-neutral-900 transition-colors"
+            >
+              <span>View All Insights & Media</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+            {NEWS_UPDATES.map((item) => (
+              <div
+                key={item.id}
+                className="p-6 sm:p-7 rounded-2xl bg-[#FBFBFB] border border-neutral-200/90 shadow-2xs hover:shadow-xs hover:border-[#1E5F2F]/30 transition-all flex flex-col justify-between"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-xs font-technical text-neutral-500">
+                    <span className="font-semibold text-[#1E5F2F]">{item.source}</span>
+                    <span>{item.date}</span>
+                  </div>
+
+                  <h3 className="text-lg sm:text-xl font-bold text-neutral-900 font-sans">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-neutral-600 font-technical leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <div className="pt-4 mt-4 border-t border-neutral-200/60">
+                  <Link
+                    to="/insights"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-900 hover:text-[#1E5F2F] transition-colors"
+                  >
+                    <span>{item.linkText || 'Read More'}</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* 6. CLOSING CALL TO ACTION: Official Engagement */}
+      <section className="py-12 sm:py-16 md:py-20 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white/95 via-[#FFF8F5]/90 to-[#FFF0EA]/85 backdrop-blur-xl p-6 sm:p-10 md:p-14 border border-white/80 shadow-[0_20px_50px_rgba(242,101,34,0.08),0_1px_3px_rgba(0,0,0,0.04)]">
+          
+          <div className="relative z-10 max-w-3xl space-y-4 sm:space-y-5 text-center md:text-left flex flex-col items-center md:items-start">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 font-sans">
+              Connect with the IPSO Secretariat
+            </h2>
+            <p className="text-sm sm:text-base md:text-lg text-neutral-600 leading-relaxed font-technical max-w-xl md:max-w-none">
+              For membership, partnership, Government or media enquiries, connect with the organisation through its official channels.
+            </p>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 sm:gap-4 w-full sm:w-auto">
+              <Link
+                to="/contact"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-xs sm:text-sm font-semibold bg-[#0D1117] text-white hover:bg-[#F26522] transition-colors"
+              >
+                <span>Contact Secretariat</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                to="/membership"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-xs sm:text-sm font-semibold bg-white text-neutral-800 hover:bg-neutral-50 border border-neutral-300 transition-colors"
+              >
+                <span>Membership Details</span>
               </Link>
             </div>
           </div>

@@ -6,8 +6,10 @@ import { FloatingScrollToTop } from './components/FloatingScrollToTop';
 import { AnimatedPreloader } from './components/AnimatedPreloader';
 import { Home } from './pages/Home';
 import { About } from './pages/About';
-import { Ecosystem } from './pages/Ecosystem';
+import { Membership } from './pages/Membership';
+import { FocusAreas } from './pages/FocusAreas';
 import { Insights } from './pages/Insights';
+import { Events } from './pages/Events';
 import { Contact } from './pages/Contact';
 
 // Scroll to top upon navigating to a new destination
@@ -44,8 +46,12 @@ export const App: React.FC = () => {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
-            <Route path="/ecosystem" element={<Ecosystem />} />
+            <Route path="/membership" element={<Membership />} />
+            <Route path="/focus-areas" element={<FocusAreas />} />
+            {/* Backward compatibility alias for /ecosystem */}
+            <Route path="/ecosystem" element={<Navigate to="/focus-areas" replace />} />
             <Route path="/insights" element={<Insights />} />
+            <Route path="/events" element={<Events />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

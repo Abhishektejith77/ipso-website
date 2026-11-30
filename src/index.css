@@ -12,38 +12,21 @@
   }
 
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: #FBFBFB;
     color: #111827;
     overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  /* Big Headings: High-Impact Helvetica Neue */
-  h1, h2, h3, h4, h5, h6, .font-heading, .font-sans {
-    font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
-    letter-spacing: -0.025em;
-  }
-
-  /* Body Copy, Spans, Paragraphs, UI: Inter */
-  p, li, input, textarea, select, .font-body, .font-technical {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
   /* Accessible focus indicators */
   *:focus-visible {
-    outline: 2px solid #1E5F2F;
+    outline: 2px solid #F26522;
     outline-offset: 3px;
   }
 }
 
 /* Custom fine-grained utilities */
-.font-heading {
-  font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-.font-technical, .font-body {
+.font-technical {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -60,15 +43,6 @@
   background-image: 
     linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-}
-
-/* Smooth card hover lift for trust and polish */
-.card-hover-subtle {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.card-hover-subtle:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.08);
 }
 
 /* Glassmorphism surfaces */

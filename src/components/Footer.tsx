@@ -81,10 +81,19 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link 
-                  to="/ecosystem" 
+                  to="/membership" 
                   className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
                 >
-                  <span className="font-medium">CRDMO Ecosystem</span>
+                  <span className="font-medium">Membership</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  to="/focus-areas" 
+                  className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
+                >
+                  <span className="font-medium">Focus Areas</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </Link>
               </li>
@@ -93,7 +102,16 @@ export const Footer: React.FC = () => {
                   to="/insights" 
                   className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
                 >
-                  <span className="font-medium">Insights & Resources</span>
+                  <span className="font-medium">Insights & Media</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  to="/events" 
+                  className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
+                >
+                  <span className="font-medium">Events</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </Link>
               </li>

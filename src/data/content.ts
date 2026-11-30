@@ -1,41 +1,56 @@
-// IPSO Approved Copy & Structured Data Repository
-// Directly mapped from IPSO_Website_Content_v1.docx & IPSO Website Strategy
+// IPSO Official Approved Content Repository
+// Mapped directly from the IPSO Website Content Pack
 
-export interface EcosystemStage {
-  id: string;
-  number: string;
-  title: string;
-  tagline: string;
-  scope: string;
-  overview: string;
-  activities: string[];
-  keyCapabilities: string[];
-  deliverables: string[];
-  image: string;
+export interface LeadershipMember {
+  name: string;
+  role: string;
+  company: string;
+  image?: string;
+  description?: string;
 }
 
-export interface PriorityItem {
+export interface FoundingMember {
   id: string;
-  title: string;
+  name: string;
   category: string;
-  shortDesc: string;
-  fullDesc: string;
-  keyAspects: string[];
-  stakeholderRelevance: string;
+  description: string;
+  headquarters: string;
+  website: string;
+  logoText?: string;
 }
 
-export interface InsightResource {
+export interface FocusArea {
   id: string;
   title: string;
-  category: 'Reports & Publications' | 'Policy Resources' | 'Sector Explainers' | 'Official Updates';
   summary: string;
-  publisher: string;
+  detail: string;
+  keyInitiatives: string[];
+}
+
+export interface PolicyRepresentation {
+  id: string;
+  title: string;
+  topic: string;
+  department: string;
+  summary: string;
+  status: string;
+}
+
+export interface NewsItem {
+  id: string;
+  title: string;
   date: string;
-  format: 'PDF Report' | 'Policy Document' | 'Sector Guide' | 'Official Brief';
-  readingTime: string;
-  verifiedStatus: 'Approved Resource' | 'Consultation Paper' | 'Official Position';
-  abstract: string;
-  keyPoints: string[];
+  source: string;
+  summary: string;
+  linkText?: string;
+}
+
+export interface MediaArticle {
+  id: string;
+  outlet: string;
+  headline: string;
+  date: string;
+  link: string;
 }
 
 export const BRAND_INFO = {
@@ -43,7 +58,8 @@ export const BRAND_INFO = {
   fullName: "Innovative Pharmaceutical Services Organisation",
   tagline: "One industry. A shared voice.",
   brandLine: "INDIAN SCIENCE. GLOBAL IMPACT.",
-  footerDescription: "IPSO brings the Indian CRDMO ecosystem together around shared priorities, stronger visibility, and constructive industry dialogue.",
+  registration: "Telangana Societies Registration Act, 2001 (Reg. No. 1138 of 2025)",
+  footerDescription: "IPSO is the industry-led national body representing India's Contract Research, Development and Manufacturing (CRDMO) ecosystem.",
   colors: {
     primaryOrange: "#F26522",
     primaryGreen: "#1E5F2F",
@@ -53,450 +69,441 @@ export const BRAND_INFO = {
   }
 };
 
-// Verified official offices and direct lines extracted from IPSO Brand Guidelines stationery artwork
+export const HERO_CONTENT = {
+  headline: "The capability is already here.",
+  subline: "IPSO is the credible collective voice of India’s Contract Research, Development and Manufacturing (CRDMO) industry — strengthening its contribution to global pharmaceutical research, development and manufacturing.",
+  introParagraph: "India’s CRDMO companies are solving harder problems for global pharmaceutical customers than they were a decade ago. IPSO was founded by eleven of the country’s leading CRDMO companies to give that capability a collective voice — engaging Government, regulators and academia to shape the conditions in which the sector grows. Launched at BioAsia 2025 in Hyderabad, IPSO works for a sector the BCG–IPSO report estimates could reach USD 22–25 billion by 2035.",
+  buttons: {
+    primary: "Explore Membership",
+    primaryLink: "/membership",
+    secondary: "Our Work on Policy",
+    secondaryLink: "/focus-areas"
+  }
+};
+
+export const ABOUT_CONTENT = {
+  opening: "IPSO — the Innovative Pharmaceutical Services Organisation — is an industry-led, not-for-profit association and the national body representing India’s Contract Research, Development and Manufacturing Organisation (CRDMO) ecosystem. Founded by eleven of India’s leading CRDMO companies and launched at BioAsia 2025 in Hyderabad, IPSO is a platform for policy advocacy, sector competitiveness, innovation, talent development and global engagement — working in partnership with Government, industry, academia and ecosystem stakeholders.",
+  registrationDetail: "IPSO is registered under the Telangana Societies Registration Act, 2001 (Reg. No. 1138 of 2025), with its registered office at Genome Valley, Shameerpet, Hyderabad.",
+  
+  objectives: [
+    {
+      title: "Develop the CRDMO Sector",
+      text: "To develop the CRDMO sector in India — addressing industry issues and working with Government, regulators, academia and other bodies to shape enabling law and governance, as a united body."
+    },
+    {
+      title: "Shared Foundation for Common Concerns",
+      text: "To provide a foundation for members to work together, under mutual consent, on common industry concerns such as strengthening the local support ecosystem for efficient, effective operations."
+    },
+    {
+      title: "Policy & Regulatory Collaboration",
+      text: "To work with Government and regulatory bodies to solve common policy, regulatory and legal challenges in the CRDMO industry, consistent with each member’s mission and ethical standards."
+    },
+    {
+      title: "Academia–Industry Partnerships",
+      text: "To nurture academia–industry collaboration in India, supporting members in developing improved solutioning capabilities."
+    }
+  ],
+
+  story: [
+    "Indian CRDMO has reached the point where capability is established. The question now is how far that capability can travel.",
+    "Across laboratories, development programmes and manufacturing plants, Indian companies are solving harder problems for global pharmaceutical customers than they were a decade ago. The sector has built scientific depth, and the operating maturity to be trusted with work that gets repeated. What is available next is larger — higher-value work, deeper innovation partnerships, and a more consequential place in global pharmaceutical development.",
+    "But the strength of a sector is also decided by the conditions around it. This is where IPSO comes in: a credible voice of its own for Indian CRDMO, formed by companies that understand the science, the investment and the operating realities, and able to take those realities into the rooms where the sector’s future is decided. A voice with consequence."
+  ],
+
+  purpose: "To provide a credible collective voice for India’s CRDMO industry and strengthen its contribution to global pharmaceutical research, development and manufacturing.",
+  vision: "A globally trusted, innovation-led Indian CRDMO industry, with the potential to reach $22–25 billion by 2035 and emerge as a national strength in science, advanced manufacturing and economic growth.",
+  mission: "To represent India’s CRDMO industry, shape enabling policy, advance scientific and operational excellence, build industry-ready talent, and foster collaboration across industry, Government and academia.",
+
+  values: [
+    {
+      title: "Earned authority",
+      desc: "Positions grounded in operating experience."
+    },
+    {
+      title: "Innovation with value",
+      desc: "Innovation that strengthens customer outcomes and competitiveness."
+    },
+    {
+      title: "Shared responsibility",
+      desc: "Collective strength for the whole sector, not any single member."
+    },
+    {
+      title: "Responsible growth",
+      desc: "Greener, resource-conscious practice."
+    }
+  ],
+
+  governance: "IPSO is governed by a two-tier structure under its Bye-Laws: an Executive Committee, drawn from the Core Members, which sets direction, approves budgets and admissions and meets at least quarterly; and a General Body working through chapter-wise working groups. The association operates under a Memorandum and Rules registered with the Registrar of Societies, supported by governance policies — including a Code of Conduct, and competition-law compliance — that protect its not-for-profit, public-interest character.",
+
+  ecosystem: "India’s CRDMO sector — Contract Research, Development and Manufacturing — provides discovery, development, analytical and manufacturing services to pharmaceutical and biotech companies worldwide. India holds an estimated 2–3% of a global CRDMO market worth USD 140–145 billion. The BCG–IPSO report sees the Indian CRDMO sector’s potential to grow from around USD 3–3.5 billion today to USD 22–25 billion by 2035 — growth of roughly 15% a year — supported by scientific depth, cost competitiveness and a maturing innovation base. Realising that potential calls for investment, talent, supply-chain strength and enabling policy — the agenda IPSO exists to advance."
+};
+
+export const LEADERSHIP: LeadershipMember[] = [
+  {
+    name: "Manni Kantipudi",
+    role: "Co-President",
+    company: "Aragen Life Sciences",
+    description: "Executive leadership guiding sector strategy and academic-industry alignment."
+  },
+  {
+    name: "Siddharth Mittal",
+    role: "Co-President",
+    company: "Syngene International",
+    description: "Leading policy dialogue and global positioning for Indian CRDMO capabilities."
+  },
+  {
+    name: "Vamshi Maddipatla",
+    role: "Secretary",
+    company: "Laxai Life Sciences",
+    description: "Overseeing institutional collaboration and member governance."
+  },
+  {
+    name: "Sivaramakrishna Chittor",
+    role: "Treasurer",
+    company: "Sai Life Sciences",
+    description: "Managing association resources, budgeting, and statutory compliance."
+  },
+  {
+    name: "Mergu Narender",
+    role: "Director, Secretariat",
+    company: "IPSO",
+    description: "Leading day-to-day operations, committee coordination, and stakeholder liaison."
+  }
+];
+
+export const FOUNDING_MEMBERS: FoundingMember[] = [
+  {
+    id: "syngene",
+    name: "Syngene International",
+    category: "Founding Core Member",
+    description: "Integrated scientific services covering discovery biology, chemistry, and large-scale manufacturing.",
+    headquarters: "Bengaluru, Karnataka",
+    website: "https://www.syngeneintl.com"
+  },
+  {
+    id: "aragen",
+    name: "Aragen Life Sciences",
+    category: "Founding Core Member",
+    description: "End-to-end R&D and manufacturing services from drug discovery to commercial supply.",
+    headquarters: "Hyderabad, Telangana",
+    website: "https://www.aragen.com"
+  },
+  {
+    id: "sai",
+    name: "Sai Life Sciences",
+    category: "Founding Core Member",
+    description: "Full-service CDMO partnering with global innovator pharma and biotech companies across NCE development.",
+    headquarters: "Hyderabad, Telangana",
+    website: "https://www.sailife.com"
+  },
+  {
+    id: "laxai",
+    name: "Laxai Life Sciences",
+    category: "Founding Core Member",
+    description: "Integrated contract research and development partner in medicinal chemistry and preclinical research.",
+    headquarters: "Hyderabad, Telangana",
+    website: "https://www.laxai.com"
+  },
+  {
+    id: "aurigene",
+    name: "Aurigene Pharmaceutical Services",
+    category: "Founding Core Member",
+    description: "Therapeutic discovery and cGMP manufacturing partner for small molecules and biologics.",
+    headquarters: "Bengaluru / Hyderabad",
+    website: "https://www.aurigeneservices.com"
+  },
+  {
+    id: "anthem",
+    name: "Anthem Biosciences",
+    category: "Founding Core Member",
+    description: "Contract research and innovation services organization with extensive fermentation and chemistry platforms.",
+    headquarters: "Bengaluru, Karnataka",
+    website: "https://www.anthembio.com"
+  },
+  {
+    id: "jubilant",
+    name: "Jubilant Biosys",
+    category: "Founding Core Member",
+    description: "Specialized integrated drug discovery and development services provider for global partners.",
+    headquarters: "Bengaluru / Noida",
+    website: "https://www.jubilantbiosys.com"
+  },
+  {
+    id: "piramal",
+    name: "Piramal Pharma Solutions",
+    category: "Founding Core Member",
+    description: "Patient-centric contract development and manufacturing organization with global network integration.",
+    headquarters: "Mumbai, Maharashtra",
+    website: "https://www.piramalpharmasolutions.com"
+  },
+  {
+    id: "tcg",
+    name: "TCG Lifesciences",
+    category: "Founding Core Member",
+    description: "Contract research services across chemistry, biology, and integrated drug discovery programmes.",
+    headquarters: "Kolkata, West Bengal",
+    website: "https://www.tcgls.com"
+  },
+  {
+    id: "neuland",
+    name: "Neuland Laboratories",
+    category: "Founding Core Member",
+    description: "Specialist pure-play CDMO providing complex API synthesis, route scouting, and commercial cGMP scale.",
+    headquarters: "Hyderabad, Telangana",
+    website: "https://www.neulandlabs.com"
+  },
+  {
+    id: "o2h",
+    name: "O2H Discovery",
+    category: "Founding Core Member",
+    description: "Collaborative medicinal chemistry, screening biology, and computational drug design services.",
+    headquarters: "Ahmedabad, Gujarat",
+    website: "https://www.o2h.com"
+  }
+];
+
+export const FOCUS_AREAS: FocusArea[] = [
+  {
+    id: "policy-advocacy",
+    title: "Policy & Advocacy",
+    summary: "Shaping policy and regulation that enable innovation, investment and growth — bringing the industry’s operating experience to Government and regulators.",
+    detail: "IPSO serves as a consultative bridge between member organisations, Union ministries, and regulatory agencies. We formulate pragmatic policy briefs grounded in day-to-day laboratory and facility operations to remove structural bottlenecks.",
+    keyInitiatives: [
+      "Facilitated import mechanisms for specialized research inputs & precious metals",
+      "Sanitary import licensing routes for biological reference materials",
+      "Mass-balance / load-based environmental consents for CRDMO facilities",
+      "Working towards a recognized national CRDMO definition and regulatory sandbox"
+    ]
+  },
+  {
+    id: "sector-competitiveness",
+    title: "Sector Competitiveness",
+    summary: "Advancing quality, technology, operational excellence and ease of doing science across India’s CRDMO capability.",
+    detail: "Supporting members to expand scientific solutioning, adopt advanced automation and green chemistry principles, and navigate international regulatory compliance regimes seamlessly.",
+    keyInitiatives: [
+      "Benchmarking quality systems against US FDA, EMA, and PMDA expectations",
+      "Process analytical technology (PAT) and continuous manufacturing adoption",
+      "Resource-efficient and green solvent chemistry adoption across pilot suites",
+      "Enhancing the turnaround speed and regulatory predictability of clinical batch releases"
+    ]
+  },
+  {
+    id: "talent-capability",
+    title: "Talent & Capability Building",
+    summary: "Deepening the talent base through industry–academia collaboration, skilling and knowledge sharing.",
+    detail: "Addressing the growing demand for specialized scientific talent in medicinal chemistry, bioprocess engineering, and regulatory analytical sciences through curriculum modernization and joint fellowships.",
+    keyInitiatives: [
+      "Industry-aligned curriculum modules with premier research universities and institutes",
+      "Specialized training pipelines in bio-analytics, process safety, and cell biology",
+      "Sponsoring doctoral and postgraduate industry-immersion research fellowships",
+      "Cross-sector knowledge forums to share best-in-class laboratory safety practices"
+    ]
+  },
+  {
+    id: "ecosystem-collaboration",
+    title: "Ecosystem Collaboration",
+    summary: "Strengthening the local support base — supply chain, infrastructure and suppliers — through shared industry action.",
+    detail: "Collaborating with local reagent manufacturers, equipment vendors, analytical standard suppliers, and cold-chain logistics providers to build resilience and reduce dependency on overseas lead-times.",
+    keyInitiatives: [
+      "Domestic capability development for specialized reagents and key starting materials (KSMs)",
+      "Cluster-level shared analytical infrastructure and specialized testing facilities",
+      "Cold-chain logistics standardization for clinical trial materials and biologics",
+      "Working group dialogues to harmonize local vendor quality qualification"
+    ]
+  },
+  {
+    id: "global-engagement",
+    title: "Global Engagement",
+    summary: "Positioning India as the world’s most trusted destination for pharmaceutical research, development and manufacturing.",
+    detail: "Representing the Indian CRDMO sector at global pharmaceutical assemblies, reinforcing its adherence to intellectual property protection, data integrity, and ethical clinical science.",
+    keyInitiatives: [
+      "Unified Indian delegation presence at global forums (BioAsia, BIO International, CPHI)",
+      "Championing India’s data integrity and rigorous IP protection track record",
+      "Publishing international benchmarking reports with global strategic knowledge partners",
+      "Fostering strategic bilateral innovation partnerships with international biotech clusters"
+    ]
+  }
+];
+
+export const POLICY_REPRESENTATIONS: PolicyRepresentation[] = [
+  {
+    id: "rep-precious-metals",
+    title: "Import policy — precious metals",
+    topic: "Precious Metals Import Facilitation (CTH 2843)",
+    department: "Department of Pharmaceuticals & DGFT",
+    summary: "Representation via the Department of Pharmaceuticals on import of precious metals (CTH 2843) used in CRDMO processes; DGFT engagement towards a facilitated import mechanism for the sector.",
+    status: "Active Inter-Ministerial Consultation"
+  },
+  {
+    id: "rep-sanitary-materials",
+    title: "Import policy — sanitary materials",
+    topic: "Sanitary Research Materials Licensing",
+    department: "Department of Animal Husbandry & Dairying",
+    summary: "Engagement with the Department of Animal Husbandry on sanitary imports of animal-derived research materials, towards a workable licensing route.",
+    status: "Technical Working Group Formulation"
+  },
+  {
+    id: "rep-environmental-clearances",
+    title: "Environmental clearances",
+    topic: "Mass-Balance & Load-Based Consent Regime",
+    department: "Pollution Control Authorities & DoP",
+    summary: "Representation to pollution-control authorities for load / mass-balance-based consent for CRDMO facilities, rather than product-specific consent (building on IPSO’s 31 Aug 2026 submission to the DoP).",
+    status: "Formal Representation Submitted"
+  },
+  {
+    id: "rep-crdmo-framework",
+    title: "CRDMO regulatory framework",
+    topic: "National Recognition & Regulatory Sandbox",
+    department: "Union Ministry of Chemicals & Fertilizers",
+    summary: "Working with Government towards recognition and a clear definition of the CRDMO sector, including a proposed regulatory sandbox.",
+    status: "Policy Draft Discussion"
+  }
+];
+
+export const NEWS_UPDATES: NewsItem[] = [
+  {
+    id: "news-1",
+    title: "IPSO launched at BioAsia 2025, Hyderabad",
+    date: "February 2025",
+    source: "BioAsia Hyderabad",
+    summary: "Eleven of India’s leading CRDMO companies came together to form IPSO, the national body for the sector, alongside the release of the BCG–IPSO report on the sector’s USD 22–25 billion potential by 2035.",
+    linkText: "Read Launch Overview"
+  },
+  {
+    id: "news-2",
+    title: "IPSO engages Government on CRDMO import and supply-chain regulation",
+    date: "2025–2026",
+    source: "Department of Pharmaceuticals",
+    summary: "IPSO has been contributing industry inputs to the Department of Pharmaceuticals on licensing processes affecting research and manufacturing imports.",
+    linkText: "View Policy Representation"
+  }
+];
+
+export const MEDIA_COVERAGE: MediaArticle[] = [
+  {
+    id: "media-1",
+    outlet: "Contract Pharma",
+    headline: "India’s Top 11 Leading CRDMOs Join Forces to Launch IPSO",
+    date: "2025",
+    link: "https://www.contractpharma.com"
+  },
+  {
+    id: "media-2",
+    outlet: "BioSpectrum India",
+    headline: "Eleven CRDMOs collaborate to form dedicated industry body IPSO",
+    date: "2025",
+    link: "https://www.biospectrumindia.com"
+  },
+  {
+    id: "media-3",
+    outlet: "Business Standard",
+    headline: "India’s CRDMO sector looks to touch $25 bn by 2035",
+    date: "2025",
+    link: "https://www.business-standard.com"
+  },
+  {
+    id: "media-4",
+    outlet: "BioPharm International",
+    headline: "India CRDMO Sector Could Grow to $25 Billion by 2035",
+    date: "2025",
+    link: "https://www.biopharminternational.com"
+  },
+  {
+    id: "media-5",
+    outlet: "Aragen Life Sciences",
+    headline: "Industry Leaders Drive CRDMO Reform, Unite Under IPSO",
+    date: "2025",
+    link: "https://www.aragen.com"
+  },
+  {
+    id: "media-6",
+    outlet: "BioSpectrum Interview",
+    headline: "IPSO expects the govt to help set up infrastructure dedicated to the Indian CRDMO industry",
+    date: "2025",
+    link: "https://www.biospectrumindia.com"
+  }
+];
+
+export const COMMITTEES = [
+  {
+    name: "Policy & Regulatory Committee",
+    purpose: "Engaging Government, DGFT, DoP, and state regulators to shape enabling policy and streamlined compliance regimes."
+  },
+  {
+    name: "Supply Chain & Ecosystem Committee",
+    purpose: "Strengthening domestic sourcing, supply-chain resilience, critical reagent availability, and local supplier standards."
+  },
+  {
+    name: "HR & Talent Development Committee",
+    purpose: "Partnering with universities, NIPERs, and research councils to build industry-ready talent in medicinal and process sciences."
+  }
+];
+
+export const MEMBERSHIP_CATEGORIES = [
+  {
+    id: "core",
+    title: "Core Membership",
+    subtitle: "For Operating CRDMO Entities",
+    criteria: "Open to organizations with established discovery, development, or manufacturing facilities in India actively providing services to global or domestic pharmaceutical and biotech innovator companies.",
+    benefits: [
+      "Representation in Executive Committee direction and strategic voting",
+      "Direct participation in member-led policy and regulatory delegations",
+      "Inclusion in national capability benchmarking and the official Member Directory",
+      "Access to working group datasets, consensus submissions, and policy alerts"
+    ]
+  },
+  {
+    id: "associate",
+    title: "Associate & Ecosystem Membership",
+    subtitle: "For Ecosystem Partners & Providers",
+    criteria: "Open to technology providers, laboratory reagent and equipment suppliers, supply-chain enablers, academic research bodies, and life-sciences ecosystem stakeholders.",
+    benefits: [
+      "Participation in supply-chain and ecosystem collaboration committee working groups",
+      "Collaborative platforms with leading Indian CRDMO decision-makers",
+      "Engagement in industry-academia talent frameworks and technical workshops",
+      "Official directory recognition as an accredited IPSO ecosystem partner"
+    ]
+  }
+];
+
 export const IPSO_OFFICES = {
   secretariat: {
-    title: "Secretariat Office",
+    title: "Secretariat Office (Correspondence & Visiting)",
+    badge: "Day-to-day Correspondence",
     facility: "ALT.F Coworking",
     suite: "#347, 3rd Floor",
-    landmark: "Opp. Hyderabad Public School (HPS), Begumpet",
+    landmark: "Opp. Hyderabad Public School (HPS)",
+    street: "1-10-176, Mayur Marg, Begumpet",
     city: "Hyderabad",
     state: "Telangana",
     pin: "500016",
     country: "India",
-    fullAddress: "#347, 3rd Floor, ALT.F Coworking, Opp. HPS, Begumpet, Hyderabad – 500016, Telangana, India",
-    purpose: "Executive secretariat, general administration, working groups, and stakeholder liaison."
+    fullAddress: "#347, 3rd Floor, ALT.F Coworking, 1-10-176, Opp. Hyderabad Public School, Mayur Marg, Begumpet, Hyderabad – 500016, Telangana, India",
+    purpose: "Executive secretariat, general administration, working groups, and day-to-day stakeholder liaison."
   },
   registered: {
     title: "Registered Office",
-    facility: "KSP 9000, Block 7/8, MN Park",
-    area: "Synergy Square, Genome Valley",
-    cluster: "Kolthur, Shameerpet",
+    badge: "Official Registered Society",
+    facility: "KSP 9000, Block 7 & 8, MN Park",
+    area: "Synergy Square 2, Genome Valley",
+    cluster: "Kolthur, Shameerpet, Medchal District",
     city: "Hyderabad",
     state: "Telangana",
     pin: "500078",
     country: "India",
-    fullAddress: "KSP 9000, Block 7/8, MN Park, Synergy Square, Genome Valley, Kolthur, Shameerpet, Hyderabad – 500078, Telangana, India",
-    purpose: "Official registered society office and life sciences ecosystem address."
+    fullAddress: "KSP 9000, Block 7 & 8, MN Park, Synergy Square 2, Genome Valley, Kolthur, Shameerpet, Medchal District, Hyderabad – 500078, Telangana, India",
+    purpose: "Official registered society office under the Telangana Societies Registration Act, 2001 (Reg. No. 1138 of 2025)."
   },
   contact: {
     email: "director@ipso.in",
     generalEmail: "contact@ipso.in",
-    phone: "+91 950 500 6603",
+    responseTarget: "We aim to respond within three working days.",
     website: "www.ipso.in",
-    hours: "Monday – Friday, 09:30 – 18:00 IST",
-    directorName: "Narender Mergu",
-    directorTitle: "Director"
+    directorName: "Mergu Narender",
+    directorTitle: "Director, Secretariat"
   }
 };
 
-
-// Using authentic images extracted from IPSO Brand Guidelines PDF
-export const ECOSYSTEM_STAGES: EcosystemStage[] = [
-  {
-    id: "research-discovery",
-    number: "01",
-    title: "Research & Discovery",
-    tagline: "From biological target to validated therapeutic lead",
-    scope: "Early-stage target validation, medicinal chemistry, computational modelling, and biological screening.",
-    overview: "Contract research organisations provide specialised scientific teams and advanced laboratory platforms to interrogate drug targets, design novel chemical entities, optimize lead candidates, and evaluate preliminary pharmacology.",
-    activities: [
-      "Target biology & assay development",
-      "Medicinal and computational chemistry",
-      "Hit-to-lead & lead optimization",
-      "In-vitro & in-vivo screening assays",
-      "Preliminary ADME & DMPK characterization"
-    ],
-    keyCapabilities: [
-      "High-throughput screening platforms",
-      "Molecular docking and AI-assisted design",
-      "Cellular and molecular assay validation",
-      "Structural biology and protein analysis"
-    ],
-    deliverables: [
-      "Optimized lead compound series",
-      "In-vitro efficacy and selectivity profiles",
-      "Initial pharmacokinetic profiles",
-      "Target validation dossiers"
-    ],
-    image: "/brand-images/brand-img-3.jpg"
-  },
-  {
-    id: "development",
-    number: "02",
-    title: "Development",
-    tagline: "Translating molecules into stable, compliant drug products",
-    scope: "Formulation science, process chemistry, analytical method development, and clinical batch supply.",
-    overview: "Translational development bridges laboratory discovery and commercial production. Specialist teams evaluate physical stability, develop scalable synthetic routes, validate analytical controls, and produce investigational batches under strict regulatory guidelines.",
-    activities: [
-      "Formulation screening & pre-formulation studies",
-      "Process chemistry & route scouting",
-      "Analytical method development & validation",
-      "Stability testing under ICH climatic zones",
-      "Phase I-III clinical trial material (CTM) manufacturing"
-    ],
-    keyCapabilities: [
-      "Pilot-scale chemical reactors and biocatalysis",
-      "Solid-state characterization (polymorphism, crystal forms)",
-      "HPLC, LC-MS/MS, and spectroscopic validation",
-      "Sterile injectable & solid dosage pilot suites"
-    ],
-    deliverables: [
-      "Robust scalable synthetic manufacturing route",
-      "Validated analytical testing protocols",
-      "ICH stability data packages",
-      "Chemistry, Manufacturing, and Controls (CMC) dossiers"
-    ],
-    image: "/brand-images/brand-img-1.jpg"
-  },
-  {
-    id: "manufacturing",
-    number: "03",
-    title: "Commercial Manufacturing",
-    tagline: "High-volume, cGMP production for global patient access",
-    scope: "Active Pharmaceutical Ingredient (API) synthesis, finished dose formulations, and sterile fill-finish operations.",
-    overview: "Commercial manufacturing scales validated processes to supply clinical and commercial drug supplies across international markets. Operating under stringent Good Manufacturing Practice (cGMP), facilities manage batch consistency, supply chain continuity, and global regulatory compliance.",
-    activities: [
-      "Commercial-scale API and intermediate synthesis",
-      "Finished dosage form production (solids, liquids, sterile)",
-      "Continuous process verification & batch release",
-      "Packaging, serialisation & cold-chain distribution",
-      "Regulatory inspections & global health authority filings"
-    ],
-    keyCapabilities: [
-      "Multi-ton automated synthesis reactor suites",
-      "High-potency API (HPAPI) containment facilities",
-      "Aseptic fill-finish isolator lines",
-      "Comprehensive quality control and assurance systems"
-    ],
-    deliverables: [
-      "Commercial-grade Active Pharmaceutical Ingredients",
-      "Batch production records & certificates of analysis",
-      "Global release documentation for international regulatory bodies",
-      "Validated commercial supply chain integrity"
-    ],
-    image: "/brand-images/brand-img-15.jpg"
-  }
-];
-
-export const PRIORITIES: PriorityItem[] = [
-  {
-    id: "policy",
-    title: "Policy and Regulatory Dialogue",
-    category: "Advocacy & Engagement",
-    shortDesc: "Support constructive engagement on the policy and regulatory environment relevant to the sector.",
-    fullDesc: "IPSO fosters transparent, evidence-led dialogue between industry participants, regulatory authorities, and government agencies. By highlighting regulatory best practices, harmonisation opportunities, and efficient approval frameworks, IPSO helps enable an environment that fosters speed-to-market without compromising quality.",
-    keyAspects: [
-      "Constructive engagement on evolving pharmaceutical policies",
-      "Alignment with international regulatory standards (ICH, WHO, US FDA, EMA)",
-      "Streamlining regulatory pathways for research and clinical development",
-      "Transparent dialogue on compliance expectations and audits"
-    ],
-    stakeholderRelevance: "Ensures regulators and policymakers understand the unique operational realities of CRDMOs compared to traditional retail pharmaceutical formulations."
-  },
-  {
-    id: "talent",
-    title: "Talent and Capability",
-    category: "Human Capital",
-    shortDesc: "Highlight the importance of specialised skills and talent development.",
-    fullDesc: "A globally competitive CRDMO ecosystem requires world-class scientific, analytical, quality, and regulatory talent. IPSO brings attention to the critical need for advanced postgraduate training, industry-academia partnerships, and continuous upskilling in cutting-edge domains like bioprocessing, complex chemistry, and data analytics.",
-    keyAspects: [
-      "Curriculum alignment between universities and modern scientific requirements",
-      "Promoting specialized skill development in biologics, peptides, and HPAPIs",
-      "Retaining scientific talent and fostering research leadership in India",
-      "Quality culture and cGMP compliance training frameworks"
-    ],
-    stakeholderRelevance: "Helps institutions and educational bodies design programmes that match the real-world technical demands of international pharmaceutical sponsors."
-  },
-  {
-    id: "infrastructure",
-    title: "Infrastructure and Investment",
-    category: "Foundations & Capital",
-    shortDesc: "Recognise the foundations needed for long-term growth.",
-    fullDesc: "Modern pharmaceutical services require significant capital investment in advanced laboratory instrumentation, cleanrooms, environmental containment, sustainable green chemistry, and digital laboratory infrastructure. IPSO champions long-term capital formation and foundational infrastructure support.",
-    keyAspects: [
-      "Encouraging capital investment in next-generation analytical platforms",
-      "Advocating for shared testing facilities and bio-incubation zones",
-      "Promoting sustainable manufacturing and green chemistry technologies",
-      "Fostering resilient digital infrastructure and data integrity systems"
-    ],
-    stakeholderRelevance: "Draws attention to the infrastructure prerequisites that allow Indian CRDMOs to compete at the highest tier of global biotechnology innovation."
-  },
-  {
-    id: "supply-chain",
-    title: "Supply-Chain Resilience",
-    category: "Operations & Reliability",
-    shortDesc: "Address dependencies and resilience across the wider ecosystem.",
-    fullDesc: "Global pharmaceutical innovation demands reliable, unbroken supply chains for key starting materials (KSMs), advanced intermediates, specialised reagents, and single-use technologies. IPSO brings focus to supply chain security, local sourcing capabilities, and robust disaster recovery strategies.",
-    keyAspects: [
-      "Identifying vulnerability in critical raw materials and solvent supply",
-      "Encouraging domestic synthesis of essential chemical precursors",
-      "Promoting dual-sourcing and multi-site continuity protocols",
-      "Ensuring robust cold-chain and distribution logistics"
-    ],
-    stakeholderRelevance: "Assures international pharmaceutical sponsors that India's ecosystem is strategically investing in reliability, redundancy, and supply continuity."
-  }
-];
-
-export const INSIGHTS_RESOURCES: InsightResource[] = [
-  {
-    id: "crdmo-landscape-framework",
-    title: "India's CRDMO Ecosystem: Structural Overview and Value Chain Foundations",
-    category: "Reports & Publications",
-    summary: "An authoritative overview examining the structural capabilities, technological focus areas, and operational landscape of Contract Research, Development and Manufacturing in India.",
-    publisher: "IPSO Research & Policy Working Group",
-    date: "October 2026",
-    format: "PDF Report",
-    readingTime: "14 min read",
-    verifiedStatus: "Approved Resource",
-    abstract: "This paper examines how India's pharmaceutical services sector has evolved from traditional generic active substance synthesis toward complex chemical development, formulation science, and international clinical trial manufacturing.",
-    keyPoints: [
-      "Evolution of contract research from basic screening to integrated discovery platforms",
-      "The role of advanced formulation development in accelerating global IND submissions",
-      "Regulatory alignment across major international jurisdictions including US FDA, EMA, and PMDA",
-      "Key infrastructural and talent investments needed to sustain global competitiveness"
-    ]
-  },
-  {
-    id: "regulatory-dialogue-perspectives",
-    title: "Constructive Engagement on Global Regulatory Standards and Compliance",
-    category: "Policy Resources",
-    summary: "A policy resource outlining recommendations for collaborative regulatory engagement, audit readiness, and quality culture across the pharmaceutical services lifecycle.",
-    publisher: "IPSO Regulatory Advisory Committee",
-    date: "September 2026",
-    format: "Policy Document",
-    readingTime: "10 min read",
-    verifiedStatus: "Official Position",
-    abstract: "A synthesis of industry perspectives on fostering transparent dialogue between regulatory authorities and service providers, emphasizing data governance, continuous manufacturing inspection, and cross-border harmonization.",
-    keyPoints: [
-      "Framework for proactive quality metric sharing with health authorities",
-      "Best practices in electronic record keeping, ALCOA+ principles, and data integrity",
-      "Addressing multi-jurisdictional inspection schedules for export-focused facilities",
-      "Collaborative training pathways for regulatory reviewers and industry auditors"
-    ]
-  },
-  {
-    id: "explaining-crdmo-value-chain",
-    title: "Demystifying the CRDMO Value Chain: From Target Identification to Commercial Dose",
-    category: "Sector Explainers",
-    summary: "An accessible, evidence-led guide designed for policy stakeholders, investors, and students to understand the interconnected phases of pharmaceutical contracting.",
-    publisher: "IPSO Educational Initiatives",
-    date: "August 2026",
-    format: "Sector Guide",
-    readingTime: "8 min read",
-    verifiedStatus: "Approved Resource",
-    abstract: "Clear, plain-language breakdown explaining the distinct roles of CROs, CDMOs, and integrated CRDMOs in supporting innovator biotechnology and pharmaceutical enterprises worldwide.",
-    keyPoints: [
-      "Clarifying the boundary lines between research discovery, formulation, and commercial scale-up",
-      "Why not every service provider offers end-to-end capabilities, and why specialized focus matters",
-      "How contract organisations absorb technical and capacity risks for innovator biopharma",
-      "The rigorous scientific checks that govern drug release at every single stage"
-    ]
-  },
-  {
-    id: "official-mandate-announcement",
-    title: "Official Brief: Establishing IPSO as a Collective Voice for India's CRDMOs",
-    category: "Official Updates",
-    summary: "An official statement detailing the mandate, charter, and foundational priorities of the Innovative Pharmaceutical Services Organisation.",
-    publisher: "IPSO Secretariat",
-    date: "July 2026",
-    format: "Official Brief",
-    readingTime: "5 min read",
-    verifiedStatus: "Official Position",
-    abstract: "Outlines the foundational purpose of IPSO in representing India's contract research, development, and manufacturing organisations on the national and global stage.",
-    keyPoints: [
-      "Establishing a non-commercial, industry-wide representative platform",
-      "Focusing exclusively on ecosystem-wide concerns rather than commercial services",
-      "Commitment to evidence-conscious dialogue, factual transparency, and stakeholder consensus",
-      "Guiding principles for stakeholder membership and working group participation"
-    ]
-  }
-];
-
-export const MANDATE_PILLARS = [
-  {
-    id: "representation",
-    title: "Collective Representation",
-    summary: "Bring common industry priorities into focus.",
-    detail: "Articulating shared priorities that affect the entire ecosystem—including policy, infrastructure, and international perception—without favoring any individual enterprise.",
-    icon: "Users"
-  },
-  {
-    id: "visibility",
-    title: "Sector Visibility",
-    summary: "Help domestic and international stakeholders better understand the ecosystem.",
-    detail: "Communicating the scientific breadth, technological depth, and rigorous quality standards of India's CRDMO sector to global biopharma sponsors, academic partners, and institutions.",
-    icon: "Globe"
-  },
-  {
-    id: "dialogue",
-    title: "Evidence and Dialogue",
-    summary: "Make approved information, perspectives, and policy resources accessible.",
-    detail: "Publishing grounded sector research, facilitating structured forums, and supporting evidence-based policymaking that strengthens the long-term resilience of the ecosystem.",
-    icon: "FileText"
-  }
-];
-
-export interface Ipsomember {
-  id: string;
-  slotNumber: string;
-  title: string;
-  roleSpecialization: string;
-  scopeDescription: string;
-  image: string;
-  verificationBadge: string;
-  capabilities: string[];
-  representativeName?: string;
-  designation?: string;
-  organizationName?: string;
-  location?: string;
-}
-
-// DEMO / PLACEHOLDER DATA:
-// The profiles below are entirely fictional personas and organisations created solely for UI demonstration
-// of the IPSO Members showcase. They do not represent real individuals, real member companies, or actual affiliations.
-// DEMO / PLACEHOLDER DATA:
-// The profiles below are entirely fictional personas and organisations created solely for UI demonstration
-// of the IPSO Members showcase. They do not represent real individuals, real member companies, or actual affiliations.
-export const IPSO_MEMBERS: Ipsomember[] = [
-  {
-    id: "member-01",
-    slotNumber: "01",
-    title: "Charter Member 01",
-    representativeName: "Dr. K. S. Ramanathan",
-    designation: "VP, Discovery Chemistry",
-    organizationName: "Veda Discovery Labs",
-    location: "Genome Valley, Hyderabad",
-    roleSpecialization: "Discovery Chemistry & Target Biology",
-    scopeDescription: "Target interrogation, high-throughput screening platforms, and computational medicinal chemistry.",
-    image: "/members/portrait-01.jpg",
-    verificationBadge: "Charter Member Slot",
-    capabilities: ["Medicinal Chemistry", "Hit-to-Lead", "Assay Development"]
-  },
-  {
-    id: "member-02",
-    slotNumber: "02",
-    title: "Charter Member 02",
-    representativeName: "Dr. Priyamvada Sundaram",
-    designation: "Director of Bioprocess",
-    organizationName: "Astra Biopharma Solutions",
-    location: "Electronic City, Bengaluru",
-    roleSpecialization: "Pre-Formulation & Formulation Science",
-    scopeDescription: "Translational formulation screening, physicochemical profiling, and clinical batch preparation.",
-    image: "/members/portrait-02.jpg",
-    verificationBadge: "Charter Member Slot",
-    capabilities: ["Pre-Formulation", "ICH Stability", "Phase I-III Batches"]
-  },
-  {
-    id: "member-03",
-    slotNumber: "03",
-    title: "Charter Member 03",
-    representativeName: "Dr. Madhavan Nambiar",
-    designation: "Chief Scientific Officer",
-    organizationName: "Kaveri Synthetic Technologies",
-    location: "TIDEL Park, Chennai",
-    roleSpecialization: "Process Chemistry & Route Scouting",
-    scopeDescription: "Non-infringing synthetic route optimization, process safety metrics, and hazard evaluation.",
-    image: "/members/portrait-03.jpg",
-    verificationBadge: "Charter Member Slot",
-    capabilities: ["Route Scouting", "Kilo-Lab Scale", "Hazard Evaluation"]
-  },
-  {
-    id: "member-04",
-    slotNumber: "04",
-    title: "Charter Member 04",
-    representativeName: "Dr. Revathi Raghavan",
-    designation: "Head of Analytical Sciences",
-    organizationName: "Sahyadri BioSciences",
-    location: "Pharma City, Visakhapatnam",
-    roleSpecialization: "Analytical Validation & Quality Control",
-    scopeDescription: "Chromatographic development, impurity profiling, and global pharmacopeial release testing.",
-    image: "/members/portrait-04.jpg",
-    verificationBadge: "Charter Member Slot",
-    capabilities: ["Method Validation", "Impurity Profiling", "ICH Release"]
-  },
-  {
-    id: "member-05",
-    slotNumber: "05",
-    title: "Charter Member 05",
-    representativeName: "R. Jayaprakash",
-    designation: "VP, Commercial API Operations",
-    organizationName: "Deccan Advanced Synthetics",
-    location: "Cherlapally, Hyderabad",
-    roleSpecialization: "Commercial API Synthesis & High Containment",
-    scopeDescription: "Multi-ton commercial synthesis under rigorous cGMP containment and global regulatory standards.",
-    image: "/members/portrait-05.jpg",
-    verificationBadge: "Charter Member Slot",
-    capabilities: ["Commercial Scale-Up", "High Containment", "Global cGMP"]
-  },
-  {
-    id: "member-06",
-    slotNumber: "06",
-    title: "Charter Member 06",
-    representativeName: "Dr. Shanthi Natarajan",
-    designation: "Director of Regulatory CMC",
-    organizationName: "Coromandel Therapeutics",
-    location: "OMR Tech Corridor, Chennai",
-    roleSpecialization: "Regulatory Affairs & CMC Governance",
-    scopeDescription: "Global health authority dossier compilation, CTD preparation, and inspection management.",
-    image: "/members/portrait-06.jpg",
-    verificationBadge: "Charter Member Slot",
-    capabilities: ["eCTD Dossiers", "Audit Preparation", "Global Filings"]
-  },
-  {
-    id: "member-07",
-    slotNumber: "07",
-    title: "Charter Member 07",
-    representativeName: "Dr. Karthik Seshadri",
-    designation: "Lead, Microbial Fermentation",
-    organizationName: "Nilgiri Biologics",
-    location: "Biotech Park, Bengaluru",
-    roleSpecialization: "Biologics & Complex Modalities",
-    scopeDescription: "Upstream cell culture, downstream purification, and characterization for recombinant proteins.",
-    image: "/members/portrait-07.jpg",
-    verificationBadge: "Charter Member Slot",
-    capabilities: ["Mammalian Culture", "Downstream Purification", "Protein Analytics"]
-  },
-  {
-    id: "member-08",
-    slotNumber: "08",
-    title: "Charter Member 08",
-    representativeName: "Dr. Meenakshi Venkatraman",
-    designation: "Head of Peptide Synthesis",
-    organizationName: "Chola Peptide Innovations",
-    location: "BioNEST, Hyderabad",
-    roleSpecialization: "Peptides & Oligonucleotides",
-    scopeDescription: "Solid-phase chemical synthesis and high-resolution purification of therapeutic oligomers.",
-    image: "/members/portrait-08.jpg",
-    verificationBadge: "Charter Member Slot",
-    capabilities: ["Solid-Phase Synthesis", "Oligo Cleavage", "Preparative HPLC"]
-  },
-  {
-    id: "member-09",
-    slotNumber: "09",
-    title: "Charter Member 09",
-    representativeName: "Dr. Anand Chandrasekhar",
-    designation: "Director, Bioanalytical PK/PD",
-    organizationName: "Malabar Bioanalytics",
-    location: "KINFRA Biotech Park, Kochi",
-    roleSpecialization: "Bioanalytical PK/PD & Safety Assays",
-    scopeDescription: "Bioanalytical ligand-binding and LC-MS/MS assays to support clinical pharmacokinetic endpoints.",
-    image: "/members/portrait-09.jpg",
-    verificationBadge: "Charter Member Slot",
-    capabilities: ["LC-MS/MS Assays", "PK/PD Profiling", "Immunogenicity"]
-  },
-  {
-    id: "member-10",
-    slotNumber: "10",
-    title: "Charter Member 10",
-    representativeName: "Gayathri Krishnamurthy",
-    designation: "Chief Quality & Compliance Officer",
-    organizationName: "Southern Pharma Alliance",
-    location: "HITEC City, Hyderabad",
-    roleSpecialization: "Finished Dosage Commercial Packaging & Supply",
-    scopeDescription: "High-speed commercial packaging, serialization, cold-chain logistics, and global distribution.",
-    image: "/members/portrait-10.jpg",
-    verificationBadge: "Charter Member Slot",
-    capabilities: ["Serialization", "Cold-Chain Logistics", "Global Distribution"]
-  }
-];
+// Backward compatibility exports
+export type Ipsomember = FoundingMember;
+export const IPSO_MEMBERS = FOUNDING_MEMBERS;

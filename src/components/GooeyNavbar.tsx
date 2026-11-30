@@ -4,12 +4,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { IconSwap, IconSwapItem } from './ui/IconSwap';
 
-// Four core navigation links, with Contact serving as the primary right-aligned CTA
+// Six primary navigation links, with Contact serving as the primary right-aligned CTA
 const PRIMARY_NAV_ITEMS = [
   { name: 'Home', path: '/' },
   { name: 'About IPSO', path: '/about' },
-  { name: 'CRDMO Ecosystem', path: '/ecosystem' },
-  { name: 'Insights', path: '/insights' },
+  { name: 'Membership', path: '/membership' },
+  { name: 'Focus Areas', path: '/focus-areas' },
+  { name: 'Insights & Media', path: '/insights' },
+  { name: 'Events', path: '/events' },
 ];
 
 export const GooeyNavbar: React.FC = () => {
@@ -69,12 +71,12 @@ export const GooeyNavbar: React.FC = () => {
         
         {/* LEFT-ALIGNED: Clean Official IPSO Logo with progressive scroll-fade */}
         <div
-          className="transition-opacity duration-300 ease-out flex items-center"
+          className="transition-all duration-300 ease-out overflow-hidden flex items-center"
           style={{
             opacity: logoOpacity,
-            display: logoOpacity < 0.05 ? 'none' : 'flex',
+            maxWidth: scrollProgress >= 0.99 ? '0px' : `${Math.round(240 * logoWidthScale)}px`,
             pointerEvents: logoOpacity < 0.1 ? 'none' : 'auto',
-            transform: `scale(${0.94 + 0.06 * (1 - scrollProgress)}) translateY(${scrollProgress * -3}px)`,
+            transform: `scale(${0.92 + 0.08 * (1 - scrollProgress)}) translateY(${scrollProgress * -4}px)`,
             transformOrigin: 'left center',
           }}
           aria-hidden={logoOpacity < 0.1}
@@ -88,7 +90,7 @@ export const GooeyNavbar: React.FC = () => {
             <img
               src="/logos/Full Color 1.svg"
               alt="IPSO - Innovative Pharmaceutical Services Organisation"
-              className="h-8 sm:h-9 w-auto max-w-[280px] sm:max-w-[320px] object-contain hidden sm:block"
+              className="h-8 sm:h-9 w-auto object-contain hidden sm:block"
             />
             <img
               src="/logos/Main Color 0.svg"
