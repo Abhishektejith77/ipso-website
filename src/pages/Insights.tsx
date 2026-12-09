@@ -56,11 +56,11 @@ export const Insights: React.FC = () => {
           </h2>
         </div>
 
-        <div className="p-8 sm:p-10 md:p-12 rounded-2xl bg-[#161816] text-white border border-white/10 border-l-[3px] border-l-[#1E5F2F]">
+        <div className="p-8 sm:p-10 md:p-12 rounded-2xl bg-[#161816] text-white border border-white/10 border-l-[3px] border-l-[#F26522]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-8 space-y-4">
-              <div className="flex items-center gap-2 text-neutral-400 text-xs font-technical">
-                <BookOpen className="w-4 h-4 text-[#72B164]" strokeWidth={1.5} aria-hidden="true" />
+              <div className="flex items-center gap-2 text-[#F58357] text-xs font-medium font-technical">
+                <BookOpen className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 <span>BCG × IPSO, 2025</span>
               </div>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight font-sans leading-tight">
@@ -100,7 +100,7 @@ export const Insights: React.FC = () => {
           {POLICY_REPRESENTATIONS.map((rep, idx) => (
             <div 
               key={rep.id}
-              className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-l-2 border-l-[#1E5F2F]/40 space-y-3"
+              className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-l-2 border-l-[#1E5F2F]/50 space-y-3"
             >
               <div className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
                 0{idx + 1}
@@ -119,7 +119,7 @@ export const Insights: React.FC = () => {
       {/* 4. GOVERNMENT SCHEMES & NOTIFICATIONS */}
       <section className="py-16 md:py-24 bg-[#FAFAFA] border-b border-black/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-3">
+          <div className="max-w-3xl space-y-3 border-l-2 border-l-[#1E5F2F]/40 pl-5">
             <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
               Government Schemes & Notifications
             </h2>
@@ -139,10 +139,12 @@ export const Insights: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {NEWS_UPDATES.map((item) => (
+          {NEWS_UPDATES.map((item, idx) => (
             <div 
               key={item.id}
-              className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] space-y-3"
+              className={`p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 ${
+                idx === 0 ? 'border-t-[#F26522]/50' : 'border-t-[#1E5F2F]/50'
+              } space-y-3`}
             >
               <h3 className="text-lg font-medium text-neutral-900 font-sans">
                 {item.title}
@@ -173,18 +175,18 @@ export const Insights: React.FC = () => {
               href={article.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-6 rounded-xl bg-white border border-black/[0.08] hover:border-[#1E5F2F]/40 hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)] transition-[colors,box-shadow] duration-150 flex flex-col justify-between group cursor-pointer"
+              className="p-6 rounded-xl bg-white border border-black/[0.08] hover:border-[#F26522]/60 hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)] transition-[colors,box-shadow] duration-150 flex flex-col justify-between group cursor-pointer"
             >
               <div className="space-y-2.5">
                 <div className="text-xs font-medium text-[#1E5F2F] font-technical">
                   {article.outlet}
                 </div>
-                <h3 className="text-base font-medium text-neutral-900 font-sans group-hover:text-[#1E5F2F] transition-colors leading-snug">
+                <h3 className="text-base font-medium text-neutral-900 font-sans group-hover:text-[#C94A0F] transition-colors leading-snug">
                   “{article.headline}”
                 </h3>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-black/[0.06] flex items-center justify-between text-xs text-neutral-500 group-hover:text-[#1E5F2F] transition-colors font-technical">
+              <div className="pt-4 mt-4 border-t border-black/[0.06] flex items-center justify-between text-xs text-neutral-500 group-hover:text-[#C94A0F] transition-colors font-technical">
                 <span>Read article</span>
                 <ExternalLink className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </div>

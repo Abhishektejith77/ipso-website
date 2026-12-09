@@ -17,8 +17,8 @@ export const FocusAreas: React.FC = () => {
   const iconMap: Record<string, React.ReactNode> = {
     "policy-advocacy": <ShieldCheck className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />,
     "sector-competitiveness": <TrendingUp className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />,
-    "talent-capability": <GraduationCap className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />,
-    "ecosystem-collaboration": <Network className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />,
+    "talent-capability": <GraduationCap className="w-5 h-5 text-[#C94A0F]" strokeWidth={1.5} aria-hidden="true" />,
+    "ecosystem-collaboration": <Network className="w-5 h-5 text-[#C94A0F]" strokeWidth={1.5} aria-hidden="true" />,
     "global-engagement": <Globe className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
   };
 
@@ -50,20 +50,27 @@ export const FocusAreas: React.FC = () => {
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
         {FOCUS_AREAS.map((area, idx) => {
           const relatedReps = relatedRepresentationsMap[area.id] || [];
+          const isWarm = area.id === 'talent-capability' || area.id === 'ecosystem-collaboration';
 
           return (
             <div 
               key={area.id}
               id={area.id}
-              className="p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] border-l-[3px] border-l-[#1E5F2F]/40 space-y-6 scroll-mt-28"
+              className={`p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] border-l-[3px] ${
+                isWarm ? 'border-l-[#F26522]/55' : 'border-l-[#1E5F2F]/50'
+              } space-y-6 scroll-mt-28`}
             >
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#FAFAFA] border border-black/[0.06] flex items-center justify-center shrink-0 mt-0.5">
+                <div className={`w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 ${
+                  isWarm ? 'bg-[#FFF8F5] border-[#FBC8B4]/60' : 'bg-[#FAFAFA] border-black/[0.06]'
+                }`}>
                   {iconMap[area.id] || <ShieldCheck className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />}
                 </div>
                 <div className="space-y-2 max-w-3xl">
                   <div className="flex items-baseline gap-2.5">
-                    <span className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
+                    <span className={`text-xs font-medium font-technical tabular-nums ${
+                      isWarm ? 'text-[#C94A0F]' : 'text-[#1E5F2F]'
+                    }`}>
                       0{idx + 1}
                     </span>
                     <h2 className="text-xl sm:text-2xl font-medium text-neutral-900 font-sans">

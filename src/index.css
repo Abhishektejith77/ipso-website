@@ -4,11 +4,13 @@
 
 @layer base {
   :root {
-    --primary-orange: #F26522;
-    --primary-green: #1E5F2F;
-    --supporting-green: #72B164;
-    --supporting-orange: #F58357;
-    --supporting-peach: #FBC8B4;
+    --color-brand-green: #1E5F2F;
+    --color-brand-green-soft: #72B164;
+    --color-brand-orange: #F26522;
+    --color-brand-orange-ink: #C94A0F;
+    --color-brand-orange-soft: #F58357;
+    --color-brand-peach: #FBC8B4;
+    --color-surface-warm: #FFF8F5;
   }
 
   body {
@@ -41,6 +43,6 @@
 }
 
 ::selection {
-  background-color: #1E5F2F;
-  color: #FFFFFF;
+  background-color: #FBC8B4;
+  color: #171717;
 }

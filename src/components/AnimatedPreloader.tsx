@@ -71,8 +71,11 @@ export const AnimatedPreloader: React.FC<AnimatedPreloaderProps> = ({ onComplete
             {/* Progress bar */}
             <div className="w-56 h-1 bg-neutral-200 rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#1E5F2F] transition-[width] duration-150 ease-out"
-                style={{ width: `${progress}%` }}
+                className="h-full transition-[width] duration-150 ease-out"
+                style={{
+                  width: `${progress}%`,
+                  backgroundColor: progress < 50 ? '#F26522' : '#1E5F2F',
+                }}
               />
             </div>
 

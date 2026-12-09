@@ -104,17 +104,17 @@ export const Contact: React.FC = () => {
           
           {/* Addresses */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-xl bg-white border border-black/[0.08] border-l-2 border-l-[#1E5F2F]/40 space-y-2.5">
-              <h2 className="text-base font-medium text-[#1E5F2F] font-sans">
+            <div className="p-6 rounded-xl bg-[#FFF8F5] border border-[#FBC8B4]/80 border-l-2 border-l-[#F26522] space-y-2.5">
+              <h2 className="text-base font-medium text-[#B83F0A] font-sans">
                 {IPSO_OFFICES.secretariat.title}
               </h2>
-              <p className="text-sm text-neutral-600 font-technical leading-relaxed">
+              <p className="text-sm text-neutral-700 font-technical leading-relaxed">
                 {IPSO_OFFICES.secretariat.address}
               </p>
             </div>
 
-            <div className="p-6 rounded-xl bg-white border border-black/[0.08] border-l-2 border-l-neutral-300 space-y-2.5">
-              <h2 className="text-base font-medium text-neutral-900 font-sans">
+            <div className="p-6 rounded-xl bg-white border border-black/[0.08] border-l-2 border-l-[#1E5F2F]/50 space-y-2.5">
+              <h2 className="text-base font-medium text-[#1E5F2F] font-sans">
                 {IPSO_OFFICES.registered.title}
               </h2>
               <p className="text-sm text-neutral-600 font-technical leading-relaxed">
@@ -223,7 +223,7 @@ export const Contact: React.FC = () => {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="w-full h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#1E5F2F] text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="w-full h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#C94A0F] text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   <span>{status === 'submitting' ? 'Preparing...' : 'Submit'}</span>
                   <Send className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />

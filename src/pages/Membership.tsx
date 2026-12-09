@@ -83,53 +83,60 @@ export const Membership: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {MEMBERSHIP_CATEGORIES.map((cat) => (
-            <div 
-              key={cat.id}
-              className="p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/35 flex flex-col justify-between"
-            >
-              <div className="space-y-6">
-                <h3 className="text-2xl font-medium text-neutral-900 font-sans">
-                  {cat.title}
-                </h3>
+          {MEMBERSHIP_CATEGORIES.map((cat) => {
+            const isAssociate = cat.id === 'associate';
+            return (
+              <div 
+                key={cat.id}
+                className={`p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] border-t-2 ${
+                  isAssociate ? 'border-t-[#F26522]/60' : 'border-t-[#1E5F2F]/55'
+                } flex flex-col justify-between`}
+              >
+                <div className="space-y-6">
+                  <h3 className="text-2xl font-medium text-neutral-900 font-sans">
+                    {cat.title}
+                  </h3>
 
-                <div className="space-y-1.5 text-sm text-neutral-600 leading-relaxed font-technical">
-                  <div className="font-medium text-neutral-900">Eligibility</div>
-                  <p>{cat.eligibility}</p>
+                  <div className="space-y-1.5 text-sm text-neutral-600 leading-relaxed font-technical">
+                    <div className="font-medium text-neutral-900">Eligibility</div>
+                    <p>{cat.eligibility}</p>
+                  </div>
+
+                  <div className="space-y-3 pt-4 border-t border-black/[0.06]">
+                    <h4 className="text-sm font-medium text-neutral-900 font-sans">
+                      Benefits
+                    </h4>
+                    <ul className="space-y-2.5">
+                      {cat.benefits.map((benefit, bIdx) => (
+                        <li key={bIdx} className="flex items-start gap-2.5 text-sm text-neutral-600 font-technical">
+                          <Check className={`w-4 h-4 ${isAssociate ? 'text-[#C94A0F]' : 'text-[#1E5F2F]'} shrink-0 mt-1`} strokeWidth={1.5} aria-hidden="true" />
+                          <span>{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {'note' in cat && cat.note && (
+                    <p className="text-xs text-neutral-500 font-technical leading-relaxed pt-2">
+                      {cat.note}
+                    </p>
+                  )}
                 </div>
 
-                <div className="space-y-3 pt-4 border-t border-black/[0.06]">
-                  <h4 className="text-sm font-medium text-neutral-900 font-sans">
-                    Benefits
-                  </h4>
-                  <ul className="space-y-2.5">
-                    {cat.benefits.map((benefit, bIdx) => (
-                      <li key={bIdx} className="flex items-start gap-2.5 text-sm text-neutral-600 font-technical">
-                        <Check className="w-4 h-4 text-[#1E5F2F] shrink-0 mt-1" strokeWidth={1.5} aria-hidden="true" />
-                        <span>{benefit}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="pt-6 mt-6 border-t border-black/[0.06]">
+                  <a 
+                    href="#become-a-member"
+                    className={`inline-flex items-center gap-2 text-sm font-medium ${
+                      isAssociate ? 'text-[#C94A0F]' : 'text-[#1E5F2F]'
+                    } hover:text-neutral-900 transition-colors cursor-pointer`}
+                  >
+                    <span>Become a Member</span>
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                  </a>
                 </div>
-
-                {'note' in cat && cat.note && (
-                  <p className="text-xs text-neutral-500 font-technical leading-relaxed pt-2">
-                    {cat.note}
-                  </p>
-                )}
               </div>
-
-              <div className="pt-6 mt-6 border-t border-black/[0.06]">
-                <a 
-                  href="#become-a-member"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#1E5F2F] hover:text-neutral-900 transition-colors cursor-pointer"
-                >
-                  <span>Become a Member</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -143,16 +150,21 @@ export const Membership: React.FC = () => {
             </h2>
           </div>
 
-          {/* 5 Steps Grid */}
+          {/* 5 Steps Grid — Steps 1-2 outreach warm orange, Steps 3-5 governance green */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
             {MEMBERSHIP_CONTENT.steps.map((stepText, idx) => {
               const cleanText = stepText.replace(/^\d+\.\s*/, '');
+              const isIntakeStep = idx < 2;
               return (
                 <div 
                   key={idx} 
-                  className="p-5 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/30 space-y-3"
+                  className={`p-5 rounded-xl bg-white border border-black/[0.08] border-t-2 ${
+                    isIntakeStep ? 'border-t-[#F26522]/55' : 'border-t-[#1E5F2F]/50'
+                  } space-y-3`}
                 >
-                  <div className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
+                  <div className={`text-xs font-medium font-technical tabular-nums ${
+                    isIntakeStep ? 'text-[#C94A0F]' : 'text-[#1E5F2F]'
+                  }`}>
                     0{idx + 1}
                   </div>
                   <p className="text-sm text-neutral-700 leading-relaxed font-technical">
@@ -343,19 +355,26 @@ export const Membership: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {COMMITTEES.map((committeeName, idx) => (
-            <div 
-              key={idx}
-              className="p-6 rounded-xl bg-[#FAFAFA] border border-black/[0.08] border-l-2 border-l-[#1E5F2F]/40 flex items-center gap-4"
-            >
-              <span className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
-                0{idx + 1}
-              </span>
-              <h3 className="text-lg font-medium text-neutral-900 font-sans">
-                {committeeName}
-              </h3>
-            </div>
-          ))}
+          {COMMITTEES.map((committeeName, idx) => {
+            const isSupplyChain = committeeName === 'Supply Chain';
+            return (
+              <div 
+                key={idx}
+                className={`p-6 rounded-xl bg-[#FAFAFA] border border-black/[0.08] border-l-2 ${
+                  isSupplyChain ? 'border-l-[#F26522]/60' : 'border-l-[#1E5F2F]/50'
+                } flex items-center gap-4`}
+              >
+                <span className={`text-xs font-medium font-technical tabular-nums ${
+                  isSupplyChain ? 'text-[#C94A0F]' : 'text-[#1E5F2F]'
+                }`}>
+                  0{idx + 1}
+                </span>
+                <h3 className="text-lg font-medium text-neutral-900 font-sans">
+                  {committeeName}
+                </h3>
+              </div>
+            );
+          })}
         </div>
       </section>
 

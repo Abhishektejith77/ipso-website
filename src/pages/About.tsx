@@ -77,7 +77,7 @@ export const About: React.FC = () => {
             <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
               Our story
             </h2>
-            <div className="border-l-2 border-[#1E5F2F]/30 pl-6 sm:pl-8 space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal max-w-[68ch]">
+            <div className="border-l-2 border-[#F26522]/55 pl-6 sm:pl-8 space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal max-w-[68ch]">
               {ABOUT_CONTENT.story.map((paragraph, index) => (
                 <p key={index}>
                   {paragraph}
@@ -97,8 +97,8 @@ export const About: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/30 space-y-4">
-            <Target className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
+          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#F26522]/60 space-y-4">
+            <Target className="w-5 h-5 text-[#C94A0F]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="text-lg font-medium text-neutral-900 font-sans">
               Purpose
             </h3>
@@ -107,7 +107,7 @@ export const About: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/30 space-y-4">
+          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#72B164] space-y-4">
             <Compass className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="text-lg font-medium text-neutral-900 font-sans">
               Vision
@@ -117,7 +117,7 @@ export const About: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/30 space-y-4">
+          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/60 space-y-4">
             <Rocket className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="text-lg font-medium text-neutral-900 font-sans">
               Mission
@@ -184,9 +184,9 @@ export const About: React.FC = () => {
             {SECRETARIAT.map((member, idx) => (
               <div 
                 key={idx}
-                className="p-5 rounded-xl bg-white border border-black/[0.08] flex flex-col"
+                className="p-5 rounded-xl bg-white border border-[#FBC8B4]/70 border-t-2 border-t-[#F26522]/60 flex flex-col"
               >
-                <div className="w-full aspect-[4/5] rounded-lg bg-[#F5F5F4] border border-black/[0.05] overflow-hidden flex items-center justify-center mb-4">
+                <div className="w-full aspect-[4/5] rounded-lg bg-[#FFF8F5] border border-[#FBC8B4]/50 overflow-hidden flex items-center justify-center mb-4">
                   {member.image ? (
                     <img 
                       src={member.image} 
@@ -195,14 +195,14 @@ export const About: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <User className="w-10 h-10 text-neutral-300" strokeWidth={1.5} aria-hidden="true" />
+                    <User className="w-10 h-10 text-[#C94A0F]/40" strokeWidth={1.5} aria-hidden="true" />
                   )}
                 </div>
                 <div className="pt-2 border-t border-black/[0.05]">
                   <h3 className="text-base font-medium text-neutral-900 font-sans">
                     {member.name}
                   </h3>
-                  <p className="text-sm font-medium text-[#1E5F2F] font-technical mt-0.5">
+                  <p className="text-sm font-medium text-[#C94A0F] font-technical mt-0.5">
                     {member.role}
                   </p>
                   <p className="text-xs text-neutral-500 font-technical mt-0.5">
@@ -219,8 +219,8 @@ export const About: React.FC = () => {
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           
-          <div className="space-y-4 p-8 rounded-2xl bg-[#FAFAFA] border border-black/[0.08] border-t-2 border-t-neutral-300">
-            <Scale className="w-5 h-5 text-neutral-700" strokeWidth={1.5} aria-hidden="true" />
+          <div className="space-y-4 p-8 rounded-2xl bg-[#FAFAFA] border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/50">
+            <Scale className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
             <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 font-sans">
               Governance
             </h2>
@@ -229,9 +229,9 @@ export const About: React.FC = () => {
             </p>
           </div>
 
-          <div className="space-y-4 p-8 rounded-2xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/40 flex flex-col justify-between">
+          <div className="space-y-4 p-8 rounded-2xl bg-white border border-black/[0.08] border-t-2 border-t-[#F26522]/60 flex flex-col justify-between">
             <div className="space-y-4">
-              <TrendingUp className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
+              <TrendingUp className="w-5 h-5 text-[#C94A0F]" strokeWidth={1.5} aria-hidden="true" />
               <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 font-sans">
                 The CRDMO Ecosystem
               </h2>
@@ -242,7 +242,7 @@ export const About: React.FC = () => {
             <div className="pt-4 mt-4 flex items-center justify-end border-t border-black/[0.06]">
               <Link 
                 to="/insights"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E5F2F] hover:underline font-technical cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C94A0F] hover:text-[#1E5F2F] hover:underline font-technical cursor-pointer"
               >
                 <span>Insights & Media</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />

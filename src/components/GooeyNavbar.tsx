@@ -127,10 +127,10 @@ export const GooeyNavbar: React.FC = () => {
 
           <Link
             to="/contact"
-            className={`hidden sm:inline-flex items-center gap-2 px-4 py-2 lg:py-2.5 rounded-lg text-xs lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] ${
+            className={`hidden sm:inline-flex items-center gap-2 px-4 py-2 lg:py-2.5 rounded-lg text-xs lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] cursor-pointer ${
               isContactActive
-                ? 'bg-[#1E5F2F] text-white'
-                : 'bg-[#171717] text-white hover:bg-[#1E5F2F]'
+                ? 'bg-[#C94A0F] text-white'
+                : 'bg-[#171717] text-white hover:bg-[#C94A0F]'
             }`}
           >
             <span>Contact Us</span>
