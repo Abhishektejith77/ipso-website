@@ -150,19 +150,21 @@ export const Membership: React.FC = () => {
             </h2>
           </div>
 
-          {/* 5 Steps Grid — Steps 1-2 outreach warm orange, Steps 3-5 governance green */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
+          {/* 5 Steps Grid — Vertical step rows on mobile, 5 columns on desktop */}
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-3 sm:gap-4 mb-10 sm:mb-12">
             {MEMBERSHIP_CONTENT.steps.map((stepText, idx) => {
               const cleanText = stepText.replace(/^\d+\.\s*/, '');
               const isIntakeStep = idx < 2;
               return (
                 <div 
                   key={idx} 
-                  className={`p-5 rounded-xl bg-white border border-black/[0.08] border-t-2 ${
-                    isIntakeStep ? 'border-t-[#F26522]/55' : 'border-t-[#1E5F2F]/50'
-                  } space-y-3`}
+                  className={`p-4 lg:p-5 rounded-xl bg-white border border-black/[0.08] border-l-2 lg:border-l lg:border-t-2 ${
+                    isIntakeStep
+                      ? 'border-l-[#F26522]/60 lg:border-t-[#F26522]/55'
+                      : 'border-l-[#1E5F2F]/55 lg:border-t-[#1E5F2F]/50'
+                  } flex flex-row lg:flex-col items-start gap-3.5 lg:gap-3`}
                 >
-                  <div className={`text-xs font-medium font-technical tabular-nums ${
+                  <div className={`text-xs font-medium font-technical tabular-nums shrink-0 mt-0.5 lg:mt-0 ${
                     isIntakeStep ? 'text-[#C94A0F]' : 'text-[#1E5F2F]'
                   }`}>
                     0{idx + 1}
@@ -303,7 +305,7 @@ export const Membership: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#1E5F2F] text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full h-12 sm:h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#1E5F2F] text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Submit</span>
                   <Send className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -316,7 +318,7 @@ export const Membership: React.FC = () => {
 
       {/* 4. OUR MEMBERS */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-black/[0.08]">
-        <div className="max-w-3xl mb-12 space-y-3">
+        <div className="max-w-3xl mb-10 sm:mb-12 space-y-3">
           <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
             Our Members
           </h2>
@@ -325,17 +327,17 @@ export const Membership: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
           {FOUNDING_MEMBERS.map((member) => (
             <div 
               key={member.id}
-              className="p-6 rounded-xl bg-white border border-black/[0.08] flex flex-col items-center justify-center text-center gap-4"
+              className="p-4 sm:p-6 rounded-xl bg-white border border-black/[0.08] flex flex-col items-center justify-center text-center gap-3 sm:gap-4"
             >
-              <div className="w-full h-16 rounded-lg bg-[#F5F5F4] border border-black/[0.05] flex items-center justify-center text-neutral-400">
-                <Building2 className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
+              <div className="w-full h-12 sm:h-16 rounded-lg bg-[#F5F5F4] border border-black/[0.05] flex items-center justify-center text-neutral-400">
+                <Building2 className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
 
-              <h3 className="text-sm sm:text-base font-medium text-neutral-900 font-sans">
+              <h3 className="text-xs sm:text-base font-medium text-neutral-900 font-sans leading-snug">
                 {member.name}
               </h3>
             </div>

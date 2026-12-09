@@ -26,7 +26,7 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['"Space Grotesk"', 'sans-serif'],
+        sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
         technical: ['Inter', 'sans-serif'],
       },
       spacing: {

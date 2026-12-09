@@ -77,7 +77,7 @@ export const About: React.FC = () => {
             <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
               Our story
             </h2>
-            <div className="border-l-2 border-[#F26522]/55 pl-6 sm:pl-8 space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal max-w-[68ch]">
+            <div className="border-l-2 border-[#F26522]/55 pl-4 sm:pl-8 space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal max-w-[68ch]">
               {ABOUT_CONTENT.story.map((paragraph, index) => (
                 <p key={index}>
                   {paragraph}
@@ -137,13 +137,13 @@ export const About: React.FC = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {LEADERSHIP.map((leader, idx) => (
             <div 
               key={idx}
-              className="p-5 rounded-xl bg-white border border-black/[0.08] flex flex-col"
+              className="p-4 sm:p-5 rounded-xl bg-white border border-black/[0.08] flex flex-row sm:flex-col items-center sm:items-stretch gap-4 sm:gap-0"
             >
-              <div className="w-full aspect-[4/5] rounded-lg bg-[#F5F5F4] border border-black/[0.05] overflow-hidden flex items-center justify-center mb-4">
+              <div className="w-20 h-24 sm:w-full sm:h-auto sm:aspect-[4/5] shrink-0 rounded-lg bg-[#F5F5F4] border border-black/[0.05] overflow-hidden flex items-center justify-center sm:mb-4">
                 {leader.image ? (
                   <img 
                     src={leader.image} 
@@ -152,10 +152,10 @@ export const About: React.FC = () => {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <User className="w-10 h-10 text-neutral-300" strokeWidth={1.5} aria-hidden="true" />
+                  <User className="w-8 h-8 sm:w-10 sm:h-10 text-neutral-300" strokeWidth={1.5} aria-hidden="true" />
                 )}
               </div>
-              <div className="pt-2 border-t border-black/[0.05]">
+              <div className="sm:pt-2 sm:border-t sm:border-black/[0.05] min-w-0">
                 <h3 className="text-base font-medium text-neutral-900 font-sans">
                   {leader.name}
                 </h3>
@@ -174,19 +174,19 @@ export const About: React.FC = () => {
       {/* 6. SECRETARIAT */}
       <section className="py-16 md:py-24 bg-[#FAFAFA] border-b border-black/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
+          <div className="max-w-3xl mb-10 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
               Secretariat
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {SECRETARIAT.map((member, idx) => (
               <div 
                 key={idx}
-                className="p-5 rounded-xl bg-white border border-[#FBC8B4]/70 border-t-2 border-t-[#F26522]/60 flex flex-col"
+                className="p-4 sm:p-5 rounded-xl bg-white border border-[#FBC8B4]/70 border-l-2 sm:border-l border-l-[#F26522]/60 sm:border-t-2 sm:border-t-[#F26522]/60 flex flex-row sm:flex-col items-center sm:items-stretch gap-4 sm:gap-0"
               >
-                <div className="w-full aspect-[4/5] rounded-lg bg-[#FFF8F5] border border-[#FBC8B4]/50 overflow-hidden flex items-center justify-center mb-4">
+                <div className="w-20 h-24 sm:w-full sm:h-auto sm:aspect-[4/5] shrink-0 rounded-lg bg-[#FFF8F5] border border-[#FBC8B4]/50 overflow-hidden flex items-center justify-center sm:mb-4">
                   {member.image ? (
                     <img 
                       src={member.image} 
@@ -195,10 +195,10 @@ export const About: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <User className="w-10 h-10 text-[#C94A0F]/40" strokeWidth={1.5} aria-hidden="true" />
+                    <User className="w-8 h-8 sm:w-10 sm:h-10 text-[#C94A0F]/40" strokeWidth={1.5} aria-hidden="true" />
                   )}
                 </div>
-                <div className="pt-2 border-t border-black/[0.05]">
+                <div className="sm:pt-2 sm:border-t sm:border-black/[0.05] min-w-0">
                   <h3 className="text-base font-medium text-neutral-900 font-sans">
                     {member.name}
                   </h3>
@@ -217,9 +217,9 @@ export const About: React.FC = () => {
 
       {/* 7. GOVERNANCE & THE CRDMO ECOSYSTEM */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch">
           
-          <div className="space-y-4 p-8 rounded-2xl bg-[#FAFAFA] border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/50">
+          <div className="space-y-4 p-6 sm:p-8 rounded-2xl bg-[#FAFAFA] border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/50">
             <Scale className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
             <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 font-sans">
               Governance
@@ -229,7 +229,7 @@ export const About: React.FC = () => {
             </p>
           </div>
 
-          <div className="space-y-4 p-8 rounded-2xl bg-white border border-black/[0.08] border-t-2 border-t-[#F26522]/60 flex flex-col justify-between">
+          <div className="space-y-4 p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] border-t-2 border-t-[#F26522]/60 flex flex-col justify-between">
             <div className="space-y-4">
               <TrendingUp className="w-5 h-5 text-[#C94A0F]" strokeWidth={1.5} aria-hidden="true" />
               <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 font-sans">

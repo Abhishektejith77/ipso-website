@@ -35,7 +35,7 @@ export const Events: React.FC = () => {
 
       {/* 2. PROGRAMME STATUS & NEXT ACTIONS CARD */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto p-8 sm:p-12 rounded-2xl bg-white border border-black/[0.08] border-t-2 border-t-[#F26522]/60 text-center space-y-6">
+        <div className="max-w-3xl mx-auto p-6 sm:p-12 rounded-2xl bg-white border border-black/[0.08] border-t-2 border-t-[#F26522]/60 text-center space-y-6">
           <div className="w-11 h-11 rounded-xl bg-[#FFF8F5] border border-[#FBC8B4]/80 flex items-center justify-center text-[#C94A0F] mx-auto">
             <Calendar className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
           </div>
@@ -49,17 +49,17 @@ export const Events: React.FC = () => {
             </p>
           </div>
 
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
             <a 
               href={`mailto:${IPSO_OFFICES.contact.email}?subject=IPSO%20Events%20Enquiry`}
-              className="w-full sm:w-auto h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#C94A0F] text-white text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto h-12 sm:h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#C94A0F] text-white text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <Mail className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               <span>Contact Secretariat for Event Enquiries</span>
             </a>
             <Link 
               to="/insights"
-              className="w-full sm:w-auto h-11 px-5 rounded-lg bg-white border border-black/15 text-neutral-900 text-sm font-medium hover:border-[#1E5F2F]/50 hover:text-[#1E5F2F] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto h-12 sm:h-11 px-5 rounded-lg bg-white border border-black/15 text-neutral-900 text-sm font-medium hover:border-[#1E5F2F]/50 hover:text-[#1E5F2F] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Explore News & Updates</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />

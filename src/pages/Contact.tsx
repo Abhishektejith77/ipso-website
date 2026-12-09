@@ -100,11 +100,11 @@ export const Contact: React.FC = () => {
 
       {/* 2. OFFICES & ENQUIRY FORM */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Addresses */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-xl bg-[#FFF8F5] border border-[#FBC8B4]/80 border-l-2 border-l-[#F26522] space-y-2.5">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-6">
+            <div className="p-5 sm:p-6 rounded-xl bg-[#FFF8F5] border border-[#FBC8B4]/80 border-l-2 border-l-[#F26522] space-y-2">
               <h2 className="text-base font-medium text-[#B83F0A] font-sans">
                 {IPSO_OFFICES.secretariat.title}
               </h2>
@@ -113,7 +113,7 @@ export const Contact: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-6 rounded-xl bg-white border border-black/[0.08] border-l-2 border-l-[#1E5F2F]/50 space-y-2.5">
+            <div className="p-5 sm:p-6 rounded-xl bg-white border border-black/[0.08] border-l-2 border-l-[#1E5F2F]/50 space-y-2">
               <h2 className="text-base font-medium text-[#1E5F2F] font-sans">
                 {IPSO_OFFICES.registered.title}
               </h2>
@@ -223,7 +223,7 @@ export const Contact: React.FC = () => {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="w-full h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#C94A0F] text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="w-full h-12 sm:h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#C94A0F] text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   <span>{status === 'submitting' ? 'Preparing...' : 'Submit'}</span>
                   <Send className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />

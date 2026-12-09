@@ -126,20 +126,20 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Copyright & Trust Anchor Bar */}
-        <div className="pt-7 pb-1 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-technical text-white">
-          <p className="text-white font-medium">
+        <div className="pt-8 pb-2 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs font-technical text-white text-center sm:text-left">
+          <p className="text-white font-medium leading-relaxed">
             © {new Date().getFullYear()} IPSO — Innovative Pharmaceutical Services Organisation
           </p>
           <div className="flex items-center gap-6">
             <Link 
               to="/about" 
-              className="text-white/90 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xs"
+              className="py-2 text-white/90 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xs"
             >
               Governance
             </Link>
             <Link 
               to="/contact" 
-              className="text-white hover:text-white/85 font-medium underline underline-offset-4 decoration-white/50 hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xs"
+              className="py-2 text-white hover:text-white/85 font-medium underline underline-offset-4 decoration-white/50 hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xs"
             >
               Contact Us
             </Link>

@@ -56,8 +56,8 @@ export const Insights: React.FC = () => {
           </h2>
         </div>
 
-        <div className="p-8 sm:p-10 md:p-12 rounded-2xl bg-[#161816] text-white border border-white/10 border-l-[3px] border-l-[#F26522]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="p-6 sm:p-10 md:p-12 rounded-2xl bg-[#161816] text-white border border-white/10 border-l-[3px] border-l-[#F26522]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
             <div className="lg:col-span-8 space-y-4">
               <div className="flex items-center gap-2 text-[#F58357] text-xs font-medium font-technical">
                 <BookOpen className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -72,7 +72,7 @@ export const Insights: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDownload}
-                className="w-full sm:w-auto h-11 px-5 rounded-lg bg-[#1E5F2F] hover:bg-[#267339] text-white font-medium text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full sm:w-auto h-12 sm:h-11 px-5 rounded-lg bg-[#1E5F2F] hover:bg-[#267339] text-white font-medium text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Download className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 <span>{downloadActive ? 'Opening PDF...' : 'Download PDF'}</span>

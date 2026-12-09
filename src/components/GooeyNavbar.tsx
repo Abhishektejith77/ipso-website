@@ -75,12 +75,12 @@ export const GooeyNavbar: React.FC = () => {
             <img
               src="/logos/ipso-navbar-logo.svg"
               alt="IPSO — Innovative Pharmaceutical Services Organisation"
-              className="h-7 lg:h-8 xl:h-9 w-auto object-contain hidden sm:block"
+              className="h-7 lg:h-8 xl:h-9 w-auto object-contain hidden lg:block"
             />
             <img
               src="/logos/Main Color 0.svg"
               alt="IPSO"
-              className="h-7 w-auto object-contain sm:hidden"
+              className="h-7 w-auto object-contain lg:hidden"
             />
           </Link>
         </div>
@@ -127,19 +127,20 @@ export const GooeyNavbar: React.FC = () => {
 
           <Link
             to="/contact"
-            className={`hidden sm:inline-flex items-center gap-2 px-4 py-2 lg:py-2.5 rounded-lg text-xs lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] cursor-pointer ${
+            className={`hidden md:inline-flex items-center gap-2 px-3.5 lg:px-4 py-2 lg:py-2.5 rounded-lg text-xs lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] cursor-pointer ${
               isContactActive
                 ? 'bg-[#C94A0F] text-white'
                 : 'bg-[#171717] text-white hover:bg-[#C94A0F]'
             }`}
           >
             <span>Contact Us</span>
-            <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} />
+            <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
           </Link>
 
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg bg-white/95 border border-black/10 text-neutral-800 hover:text-[#1E5F2F] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors focus-visible:ring-2 focus-visible:ring-[#1E5F2F]"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/95 border border-black/10 text-neutral-800 hover:text-[#1E5F2F] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors focus-visible:ring-2 focus-visible:ring-[#1E5F2F] cursor-pointer"
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
@@ -188,14 +189,14 @@ export const GooeyNavbar: React.FC = () => {
                 </button>
               </div>
 
-              <ul className="py-4 space-y-1">
-                {[...PRIMARY_NAV_ITEMS, { name: 'Contact Us', path: '/contact' }].map((item) => {
+              <ul className="py-4 space-y-1.5">
+                {PRIMARY_NAV_ITEMS.map((item) => {
                   const isActive = location.pathname === item.path;
                   return (
                     <li key={item.path}>
                       <Link
                         to={item.path}
-                        className={`flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                        className={`flex items-center justify-between min-h-[48px] px-4 py-3 rounded-lg text-base font-medium transition-colors ${
                           isActive
                             ? 'bg-[#1E5F2F] text-white'
                             : 'text-neutral-800 hover:bg-neutral-50 hover:text-[#1E5F2F]'
@@ -207,6 +208,20 @@ export const GooeyNavbar: React.FC = () => {
                   );
                 })}
               </ul>
+
+              <div className="pt-3 border-t border-black/[0.06]">
+                <Link
+                  to="/contact"
+                  className={`flex items-center justify-center gap-2 w-full h-12 rounded-lg text-sm font-medium transition-colors ${
+                    isContactActive
+                      ? 'bg-[#C94A0F] text-white'
+                      : 'bg-[#171717] text-white hover:bg-[#C94A0F]'
+                  }`}
+                >
+                  <span>Contact Us</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                </Link>
+              </div>
             </motion.div>
           </div>
         )}

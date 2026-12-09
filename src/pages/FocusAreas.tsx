@@ -56,12 +56,12 @@ export const FocusAreas: React.FC = () => {
             <div 
               key={area.id}
               id={area.id}
-              className={`p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] border-l-[3px] ${
+              className={`p-5 sm:p-8 rounded-2xl bg-white border border-black/[0.08] border-l-[3px] ${
                 isWarm ? 'border-l-[#F26522]/55' : 'border-l-[#1E5F2F]/50'
-              } space-y-6 scroll-mt-28`}
+              } space-y-5 sm:space-y-6 scroll-mt-24 sm:scroll-mt-28`}
             >
-              <div className="flex items-start gap-4">
-                <div className={`w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 ${
+              <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
+                <div className={`w-10 h-10 rounded-lg border flex items-center justify-center shrink-0 sm:mt-0.5 ${
                   isWarm ? 'bg-[#FFF8F5] border-[#FBC8B4]/60' : 'bg-[#FAFAFA] border-black/[0.06]'
                 }`}>
                   {iconMap[area.id] || <ShieldCheck className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />}
