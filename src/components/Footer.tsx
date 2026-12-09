@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ShieldCheck, Mail, MapPin } from 'lucide-react';
-import { BRAND_INFO } from '../data/content';
+import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { BRAND_INFO, IPSO_OFFICES } from '../data/content';
 import { RuixenGradientFooter, IPSO_WHITE_FOOTER_STOPS } from './ui/ruixen-gradient-footer';
 
 export const Footer: React.FC = () => {
@@ -13,25 +13,17 @@ export const Footer: React.FC = () => {
       peak={0.94}
       valley={0.44}
       stops={IPSO_WHITE_FOOTER_STOPS}
-      className="bg-[#FBFBFB] text-neutral-900 border-t border-neutral-200/90 pt-12 sm:pt-16 pb-6 overflow-hidden relative"
+      className="bg-[#FAFAFA] text-neutral-900 border-t border-black/[0.08] pt-16 pb-6 overflow-hidden relative"
     >
-      {/* Light Protective Layer & Fine Grid (Cleaned: Unverified decorative shape completely removed) */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-        {/* Architectural Subtle Grid */}
         <div className="absolute inset-0 bg-grid-subtle opacity-40" />
-
-        {/* Soft top blend ensuring seamless transition from preceding page section */}
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FBFBFB] via-[#FBFBFB]/95 to-transparent z-1" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#FAFAFA] via-[#FAFAFA]/95 to-transparent z-1" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* 
-          Top Grid — Moved upward with reduced top whitespace (pt-12 sm:pt-16).
-          Clear horizontal gutters (gap-12 lg:gap-16) and breathing room above the lower gradient (pb-16 sm:pb-24).
-        */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-16 sm:pb-24 border-b border-neutral-200/80">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 pb-16 sm:pb-24 border-b border-black/[0.08]">
           
-          {/* Brand Column (Col 1-5) */}
+          {/* Brand Column */}
           <div className="md:col-span-5 space-y-6">
             <Link 
               to="/" 
@@ -40,8 +32,8 @@ export const Footer: React.FC = () => {
             >
               <img
                 src="/logos/Full Color 1.svg"
-                alt="IPSO - Innovative Pharmaceutical Services Organisation"
-                className="h-9 sm:h-11 w-auto object-contain"
+                alt="IPSO — Innovative Pharmaceutical Services Organisation"
+                className="h-9 sm:h-10 w-auto object-contain"
               />
             </Link>
 
@@ -50,120 +42,70 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          {/* Site Directory (Col 6-8) */}
+          {/* Site Directory */}
           <div className="md:col-span-3 space-y-4">
-            <h3 className="text-xs uppercase tracking-widest text-neutral-800 font-bold font-sans">
-              Explore Destinations
+            <h3 className="text-sm font-medium text-neutral-900 font-sans">
+              Pages
             </h3>
-            <ul className="space-y-3.5 text-sm font-technical">
-              <li>
-                <Link 
-                  to="/" 
-                  className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
-                >
-                  <span className="font-medium">Home</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/about" 
-                  className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
-                >
-                  <span className="font-medium">About IPSO</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/membership" 
-                  className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
-                >
-                  <span className="font-medium">Membership</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/focus-areas" 
-                  className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
-                >
-                  <span className="font-medium">Focus Areas</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/insights" 
-                  className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
-                >
-                  <span className="font-medium">Insights & Media</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/events" 
-                  className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
-                >
-                  <span className="font-medium">Events</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </Link>
-              </li>
-              <li>
-                <Link 
-                  to="/contact" 
-                  className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
-                >
-                  <span className="font-medium">Contact Us</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </Link>
-              </li>
+            <ul className="space-y-3 text-sm font-technical">
+              {[
+                { name: 'Home', to: '/' },
+                { name: 'About IPSO', to: '/about' },
+                { name: 'Membership', to: '/membership' },
+                { name: 'Focus Areas', to: '/focus-areas' },
+                { name: 'Insights & Media', to: '/insights' },
+                { name: 'Events', to: '/events' },
+                { name: 'Contact Us', to: '/contact' },
+              ].map((link) => (
+                <li key={link.to}>
+                  <Link 
+                    to={link.to} 
+                    className="text-neutral-600 hover:text-[#1E5F2F] transition-colors inline-flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
+                  >
+                    <span>{link.name}</span>
+                    <ArrowUpRight className="w-4 h-4 text-neutral-400 group-hover:text-[#1E5F2F] transition-colors" strokeWidth={1.5} />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Institutional Contact (Col 9-12) */}
+          {/* Contact Column */}
           <div className="md:col-span-4 space-y-4">
-            <h3 className="text-xs uppercase tracking-widest text-neutral-800 font-bold font-sans">
+            <h3 className="text-sm font-medium text-neutral-900 font-sans">
               Secretariat
             </h3>
-            <div className="p-4 rounded-xl bg-white/95 border border-neutral-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-3 text-sm">
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[#1E5F2F] shrink-0 mt-0.5" />
-                <span className="text-neutral-700 text-xs font-technical">
-                  Begumpet, Hyderabad, Telangana
+            <div className="p-5 rounded-xl bg-white border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.04)] space-y-3 text-sm">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-neutral-500 shrink-0 mt-0.5" strokeWidth={1.5} />
+                <span className="text-neutral-600 text-xs leading-relaxed font-technical">
+                  {IPSO_OFFICES.secretariat.address}
                 </span>
               </div>
-              <div className="flex items-start gap-3">
-                <Mail className="w-4 h-4 text-[#1E5F2F] shrink-0 mt-0.5" />
+              <div className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-neutral-500 shrink-0" strokeWidth={1.5} />
                 <a 
-                  href="mailto:director@ipso.in" 
+                  href={`mailto:${IPSO_OFFICES.contact.email}`} 
                   className="text-neutral-700 hover:text-[#1E5F2F] transition-colors text-xs font-technical underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-xs"
                 >
-                  director@ipso.in
+                  {IPSO_OFFICES.contact.email}
                 </a>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 
-          Bottom Copyright Strip:
-          - Entire row rendered in 100% white (#FFFFFF) text for maximum crisp contrast over the lower foundation gradient.
-          - Ample breathing room with pt-8 sm:pt-10 and pb-2.
-        */}
-        <div className="pt-8 sm:pt-10 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-technical text-white">
-          <p className="text-white font-medium drop-shadow-xs">
-            © {new Date().getFullYear()} IPSO — Innovative Pharmaceutical Services Organisation. All rights reserved.
+        {/* Bottom Copyright Strip */}
+        <div className="pt-8 pb-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-technical text-white">
+          <p className="text-white font-medium">
+            © {new Date().getFullYear()} IPSO — Innovative Pharmaceutical Services Organisation
           </p>
-          <div className="flex items-center gap-6">
-            <Link 
-              to="/contact" 
-              className="text-white hover:text-white/80 font-semibold underline underline-offset-4 decoration-white/50 hover:decoration-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xs"
-            >
-              Enquiries
-            </Link>
-          </div>
+          <Link 
+            to="/contact" 
+            className="text-white hover:text-white/80 font-medium underline underline-offset-4 decoration-white/50 hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xs"
+          >
+            Contact Us
+          </Link>
         </div>
       </div>
     </RuixenGradientFooter>

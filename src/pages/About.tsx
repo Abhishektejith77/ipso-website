@@ -16,23 +16,23 @@ export const About: React.FC = () => {
   return (
     <div className="pt-24 sm:pt-28 md:pt-36 pb-20">
       
-      {/* 1. HERO / WHO WE ARE */}
-      <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-neutral-200/80">
+      {/* 1. WHO WE ARE */}
+      <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
         <div className="max-w-4xl space-y-6">
           <motion.h1 
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.1] font-sans"
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
           >
             Who we are
           </motion.h1>
 
           <motion.p 
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="text-lg sm:text-2xl text-neutral-700 leading-relaxed font-light"
+            transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
           >
             {ABOUT_CONTENT.opening}
           </motion.p>
@@ -44,40 +44,38 @@ export const About: React.FC = () => {
       </section>
 
       {/* 2. OBJECTIVES */}
-      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-neutral-200/80">
+      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-black/[0.08]">
         <div className="max-w-3xl mb-12">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
+          <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
             Our objectives
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {ABOUT_CONTENT.objectives.map((text, idx) => (
             <div 
               key={idx}
-              className="p-6 sm:p-8 rounded-2xl bg-[#FBFBFB] border border-neutral-200/90 shadow-2xs hover:border-neutral-300 transition-all"
+              className="p-6 rounded-xl bg-white border border-black/[0.08] space-y-3"
             >
-              <div className="space-y-4">
-                <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200/80 flex items-center justify-center text-sm font-bold text-[#1E5F2F] font-technical shadow-2xs">
-                  0{idx + 1}
-                </div>
-                <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
-                  {text}
-                </p>
+              <div className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
+                0{idx + 1}
               </div>
+              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
+                {text}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
       {/* 3. OUR STORY */}
-      <section className="py-16 md:py-24 bg-[#FAFAFA] border-b border-neutral-200/80">
+      <section className="py-16 md:py-24 bg-[#FAFAFA] border-b border-black/[0.08]">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="space-y-6">
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
               Our story
             </h2>
-            <div className="space-y-5 text-base sm:text-lg md:text-xl text-neutral-700 leading-relaxed font-light">
+            <div className="space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal">
               {ABOUT_CONTENT.story.map((paragraph, index) => (
                 <p key={index}>
                   {paragraph}
@@ -89,76 +87,61 @@ export const About: React.FC = () => {
       </section>
 
       {/* 4. PURPOSE, VISION & MISSION */}
-      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-neutral-200/80">
+      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-black/[0.08]">
         <div className="max-w-3xl mb-12">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
+          <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
             Purpose, Vision & Mission
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {/* Purpose */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#F26522]/10 text-[#F26522] flex items-center justify-center">
-                <Target className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-neutral-900 font-sans">
-                Purpose
-              </h3>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                {ABOUT_CONTENT.purpose}
-              </p>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="p-6 rounded-xl bg-white border border-black/[0.08] space-y-4">
+            <Target className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />
+            <h3 className="text-lg font-medium text-neutral-900 font-sans">
+              Purpose
+            </h3>
+            <p className="text-sm text-neutral-600 leading-relaxed font-technical">
+              {ABOUT_CONTENT.purpose}
+            </p>
           </div>
 
-          {/* Vision */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-[#1E5F2F]/10 text-[#1E5F2F] flex items-center justify-center">
-                <Compass className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-neutral-900 font-sans">
-                Vision
-              </h3>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                {ABOUT_CONTENT.vision}
-              </p>
-            </div>
+          <div className="p-6 rounded-xl bg-white border border-black/[0.08] space-y-4">
+            <Compass className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />
+            <h3 className="text-lg font-medium text-neutral-900 font-sans">
+              Vision
+            </h3>
+            <p className="text-sm text-neutral-600 leading-relaxed font-technical">
+              {ABOUT_CONTENT.vision}
+            </p>
           </div>
 
-          {/* Mission */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-xl bg-neutral-900 text-white flex items-center justify-center">
-                <Rocket className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-neutral-900 font-sans">
-                Mission
-              </h3>
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-                {ABOUT_CONTENT.mission}
-              </p>
-            </div>
+          <div className="p-6 rounded-xl bg-white border border-black/[0.08] space-y-4">
+            <Rocket className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />
+            <h3 className="text-lg font-medium text-neutral-900 font-sans">
+              Mission
+            </h3>
+            <p className="text-sm text-neutral-600 leading-relaxed font-technical">
+              {ABOUT_CONTENT.mission}
+            </p>
           </div>
         </div>
       </section>
 
       {/* 5. LEADERSHIP */}
-      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-neutral-200/80">
+      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-black/[0.08]">
         <div className="max-w-3xl mb-12">
-          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
+          <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
             Leadership
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {LEADERSHIP.map((leader, idx) => (
             <div 
               key={idx}
-              className="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm transition-all flex flex-col"
+              className="p-5 rounded-xl bg-white border border-black/[0.08] flex flex-col"
             >
-              <div className="w-full aspect-square rounded-xl bg-[#F5F5F5] border border-neutral-200/80 overflow-hidden flex items-center justify-center mb-5">
+              <div className="w-full aspect-square rounded-lg bg-[#F4F4F5] border border-black/[0.06] overflow-hidden flex items-center justify-center mb-4">
                 {leader.image ? (
                   <img 
                     src={leader.image} 
@@ -166,14 +149,14 @@ export const About: React.FC = () => {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <User className="w-12 h-12 text-neutral-300" />
+                  <User className="w-10 h-10 text-neutral-300" strokeWidth={1.5} />
                 )}
               </div>
               <div>
-                <h3 className="text-lg font-bold text-neutral-900 font-sans">
+                <h3 className="text-base font-medium text-neutral-900 font-sans">
                   {leader.name}
                 </h3>
-                <p className="text-sm font-semibold text-[#1E5F2F] font-technical mt-0.5">
+                <p className="text-sm font-medium text-[#1E5F2F] font-technical mt-0.5">
                   {leader.role}
                 </p>
                 <p className="text-xs text-neutral-500 font-technical mt-0.5">
@@ -186,21 +169,21 @@ export const About: React.FC = () => {
       </section>
 
       {/* 6. SECRETARIAT */}
-      <section className="py-16 md:py-24 bg-[#FBFBFB] border-b border-neutral-200/80">
+      <section className="py-16 md:py-24 bg-[#FAFAFA] border-b border-black/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-12">
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
               Secretariat
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SECRETARIAT.map((member, idx) => (
               <div 
                 key={idx}
-                className="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm transition-all flex flex-col"
+                className="p-5 rounded-xl bg-white border border-black/[0.08] flex flex-col"
               >
-                <div className="w-full aspect-square rounded-xl bg-[#F5F5F5] border border-neutral-200/80 overflow-hidden flex items-center justify-center mb-5">
+                <div className="w-full aspect-square rounded-lg bg-[#F4F4F5] border border-black/[0.06] overflow-hidden flex items-center justify-center mb-4">
                   {member.image ? (
                     <img 
                       src={member.image} 
@@ -208,14 +191,14 @@ export const About: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <User className="w-12 h-12 text-neutral-300" />
+                    <User className="w-10 h-10 text-neutral-300" strokeWidth={1.5} />
                   )}
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-neutral-900 font-sans">
+                  <h3 className="text-base font-medium text-neutral-900 font-sans">
                     {member.name}
                   </h3>
-                  <p className="text-sm font-semibold text-[#1E5F2F] font-technical mt-0.5">
+                  <p className="text-sm font-medium text-[#1E5F2F] font-technical mt-0.5">
                     {member.role}
                   </p>
                   <p className="text-xs text-neutral-500 font-technical mt-0.5">
@@ -230,14 +213,11 @@ export const About: React.FC = () => {
 
       {/* 7. GOVERNANCE & THE CRDMO ECOSYSTEM */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           
-          {/* Governance */}
-          <div className="space-y-4 p-8 rounded-3xl bg-[#FBFBFB] border border-neutral-200/90 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-neutral-900 text-white flex items-center justify-center">
-              <Scale className="w-5 h-5" />
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-sans">
+          <div className="space-y-4 p-8 rounded-2xl bg-[#FAFAFA] border border-black/[0.08]">
+            <Scale className="w-5 h-5 text-neutral-700" strokeWidth={1.5} />
+            <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 font-sans">
               Governance
             </h2>
             <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
@@ -245,24 +225,21 @@ export const About: React.FC = () => {
             </p>
           </div>
 
-          {/* CRDMO Ecosystem */}
-          <div className="space-y-4 p-8 rounded-3xl bg-white border border-neutral-200/90 shadow-2xs">
-            <div className="w-10 h-10 rounded-xl bg-[#1E5F2F] text-white flex items-center justify-center">
-              <TrendingUp className="w-5 h-5" />
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-sans">
+          <div className="space-y-4 p-8 rounded-2xl bg-white border border-black/[0.08]">
+            <TrendingUp className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />
+            <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 font-sans">
               The CRDMO Ecosystem
             </h2>
             <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
               {ABOUT_CONTENT.ecosystem}
             </p>
-            <div className="pt-4 flex items-center justify-end border-t border-neutral-100">
+            <div className="pt-4 flex items-center justify-end border-t border-black/[0.06]">
               <Link 
                 to="/insights"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E5F2F] hover:underline font-technical"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E5F2F] hover:underline font-technical"
               >
                 <span>Insights & Media</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </Link>
             </div>
           </div>

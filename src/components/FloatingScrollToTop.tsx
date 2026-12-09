@@ -106,25 +106,23 @@ export const FloatingScrollToTop: React.FC = () => {
           initial={{ opacity: 0, y: 10, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 8, scale: 0.95 }}
-          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-6 right-6 sm:bottom-7 sm:right-7 z-40"
-          style={{
-            // Respect mobile safe-area insets
-            marginBottom: 'env(safe-area-inset-bottom, 0px)',
-            marginRight: 'env(safe-area-inset-right, 0px)',
-          }}
-        >
-          <motion.button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Scroll to top"
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="group relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/95 text-neutral-800 hover:text-[#1E5F2F] border border-neutral-200/90 hover:border-[#1E5F2F]/40 shadow-[0_4px_16px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_6px_20px_rgba(30,95,47,0.12),0_2px_6px_rgba(0,0,0,0.04)] backdrop-blur-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] focus-visible:ring-offset-2"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40"
+            style={{
+              marginBottom: 'env(safe-area-inset-bottom, 0px)',
+              marginRight: 'env(safe-area-inset-right, 0px)',
+            }}
           >
-            <ArrowUp className="w-5 h-5 text-neutral-700 group-hover:text-[#1E5F2F] transition-transform duration-200 group-hover:-translate-y-0.5" />
-          </motion.button>
+            <motion.button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Scroll to top"
+              whileTap={{ scale: 0.97 }}
+              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative flex items-center justify-center w-11 h-11 rounded-full bg-white/95 text-neutral-800 hover:text-[#1E5F2F] border border-black/10 hover:border-[#1E5F2F]/40 shadow-[0_8px_24px_rgba(0,0,0,0.06)] backdrop-blur-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] focus-visible:ring-offset-2"
+            >
+              <ArrowUp className="w-4 h-4 text-neutral-700 group-hover:text-[#1E5F2F] transition-colors" strokeWidth={1.5} />
+            </motion.button>
         </motion.div>
       )}
     </AnimatePresence>
