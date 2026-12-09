@@ -61,8 +61,6 @@ export const GooeyNavbar: React.FC = () => {
 
   // Logo opacity: 1 at top, fades to 0 at scrollProgress = 1
   const logoOpacity = Math.max(0, 1 - scrollProgress * 1.25);
-  // Logo width collapse: starts collapsing after 20% scroll, down to 0 at 100%
-  const logoWidthScale = Math.max(0, 1 - scrollProgress);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none transition-all duration-300">
@@ -71,10 +69,9 @@ export const GooeyNavbar: React.FC = () => {
         
         {/* LEFT-ALIGNED: Clean Official IPSO Logo with progressive scroll-fade */}
         <div
-          className="transition-all duration-300 ease-out overflow-hidden flex items-center"
+          className="transition-all duration-300 ease-out flex items-center shrink-0"
           style={{
             opacity: logoOpacity,
-            maxWidth: scrollProgress >= 0.99 ? '0px' : `${Math.round(240 * logoWidthScale)}px`,
             pointerEvents: logoOpacity < 0.1 ? 'none' : 'auto',
             transform: `scale(${0.92 + 0.08 * (1 - scrollProgress)}) translateY(${scrollProgress * -4}px)`,
             transformOrigin: 'left center',
@@ -88,9 +85,9 @@ export const GooeyNavbar: React.FC = () => {
             aria-label="IPSO Home"
           >
             <img
-              src="/logos/Full Color 1.svg"
+              src="/logos/ipso-navbar-logo.svg"
               alt="IPSO - Innovative Pharmaceutical Services Organisation"
-              className="h-8 sm:h-9 w-auto object-contain hidden sm:block"
+              className="h-7 lg:h-8 xl:h-9 w-auto object-contain hidden sm:block"
             />
             <img
               src="/logos/Main Color 0.svg"
@@ -99,9 +96,6 @@ export const GooeyNavbar: React.FC = () => {
             />
           </Link>
         </div>
-
-        {/* If logo has completely faded away, add an empty placeholder or let right-group stay anchored */}
-        {scrollProgress >= 0.99 && <div className="hidden sm:block" aria-hidden="true" />}
 
         {/* RIGHT-ALIGNED GROUP: Navigation Links + Single Primary CTA */}
         <div className="flex items-center gap-2 sm:gap-3 ml-auto">
@@ -115,7 +109,7 @@ export const GooeyNavbar: React.FC = () => {
             }`}
             aria-label="Primary Navigation"
           >
-            <ul className="flex items-center gap-1 relative">
+            <ul className="flex items-center gap-0.5 lg:gap-1 relative">
               {PRIMARY_NAV_ITEMS.map((item) => {
                 const isActive = location.pathname === item.path;
 
@@ -123,7 +117,7 @@ export const GooeyNavbar: React.FC = () => {
                   <li key={item.path} className="relative">
                     <Link
                       to={item.path}
-                      className={`relative z-10 px-4 py-2 text-sm font-medium tracking-tight rounded-md transition-colors duration-150 flex items-center gap-1.5 ${
+                      className={`relative z-10 px-2.5 lg:px-3.5 xl:px-4 py-2 text-xs lg:text-sm font-medium tracking-tight rounded-md transition-colors duration-150 flex items-center gap-1.5 whitespace-nowrap ${
                         isActive
                           ? 'text-white font-semibold'
                           : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100/80'
@@ -149,7 +143,7 @@ export const GooeyNavbar: React.FC = () => {
           {/* SINGLE RIGHT-ALIGNED CTA: Contact IPSO (Contemporary Architectural Rounded Rectangle) */}
           <Link
             to="/contact"
-            className={`hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] ${
+            className={`hidden sm:inline-flex items-center gap-2 px-3.5 lg:px-5 py-2 lg:py-2.5 rounded-lg text-xs lg:text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] ${
               isContactActive
                 ? 'bg-[#1E5F2F] text-white shadow-md'
                 : 'bg-[#0D1117] text-white hover:bg-[#1E5F2F] border border-neutral-800'
@@ -199,7 +193,7 @@ export const GooeyNavbar: React.FC = () => {
             >
               <div className="flex items-center justify-between pb-4 sm:pb-6 border-b border-neutral-100">
                 <img
-                  src="/logos/Full Color 1.svg"
+                  src="/logos/ipso-navbar-logo.svg"
                   alt="IPSO"
                   className="h-7 sm:h-8 w-auto object-contain"
                 />
