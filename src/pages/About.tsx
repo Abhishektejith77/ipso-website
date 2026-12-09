@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { 
   ArrowRight, 
   Target, 
@@ -13,6 +13,8 @@ import {
 import { ABOUT_CONTENT, LEADERSHIP, SECRETARIAT } from '../data/content';
 
 export const About: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div className="pt-24 sm:pt-28 md:pt-36 pb-20">
       
@@ -20,7 +22,7 @@ export const About: React.FC = () => {
       <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
         <div className="max-w-4xl space-y-6">
           <motion.h1 
-            initial={{ opacity: 0, y: 10 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
@@ -29,7 +31,7 @@ export const About: React.FC = () => {
           </motion.h1>
 
           <motion.p 
-            initial={{ opacity: 0, y: 10 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
@@ -55,7 +57,7 @@ export const About: React.FC = () => {
           {ABOUT_CONTENT.objectives.map((text, idx) => (
             <div 
               key={idx}
-              className="p-6 rounded-xl bg-white border border-black/[0.08] space-y-3"
+              className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-l-2 border-l-[#1E5F2F]/40 space-y-3"
             >
               <div className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
                 0{idx + 1}
@@ -71,11 +73,11 @@ export const About: React.FC = () => {
       {/* 3. OUR STORY */}
       <section className="py-16 md:py-24 bg-[#FAFAFA] border-b border-black/[0.08]">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="space-y-6">
+          <div className="space-y-8">
             <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
               Our story
             </h2>
-            <div className="space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal">
+            <div className="border-l-2 border-[#1E5F2F]/30 pl-6 sm:pl-8 space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal max-w-[68ch]">
               {ABOUT_CONTENT.story.map((paragraph, index) => (
                 <p key={index}>
                   {paragraph}
@@ -95,8 +97,8 @@ export const About: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-xl bg-white border border-black/[0.08] space-y-4">
-            <Target className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />
+          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/30 space-y-4">
+            <Target className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="text-lg font-medium text-neutral-900 font-sans">
               Purpose
             </h3>
@@ -105,8 +107,8 @@ export const About: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-6 rounded-xl bg-white border border-black/[0.08] space-y-4">
-            <Compass className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />
+          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/30 space-y-4">
+            <Compass className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="text-lg font-medium text-neutral-900 font-sans">
               Vision
             </h3>
@@ -115,8 +117,8 @@ export const About: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-6 rounded-xl bg-white border border-black/[0.08] space-y-4">
-            <Rocket className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />
+          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/30 space-y-4">
+            <Rocket className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
             <h3 className="text-lg font-medium text-neutral-900 font-sans">
               Mission
             </h3>
@@ -141,18 +143,19 @@ export const About: React.FC = () => {
               key={idx}
               className="p-5 rounded-xl bg-white border border-black/[0.08] flex flex-col"
             >
-              <div className="w-full aspect-square rounded-lg bg-[#F4F4F5] border border-black/[0.06] overflow-hidden flex items-center justify-center mb-4">
+              <div className="w-full aspect-[4/5] rounded-lg bg-[#F5F5F4] border border-black/[0.05] overflow-hidden flex items-center justify-center mb-4">
                 {leader.image ? (
                   <img 
                     src={leader.image} 
                     alt={leader.name} 
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <User className="w-10 h-10 text-neutral-300" strokeWidth={1.5} />
+                  <User className="w-10 h-10 text-neutral-300" strokeWidth={1.5} aria-hidden="true" />
                 )}
               </div>
-              <div>
+              <div className="pt-2 border-t border-black/[0.05]">
                 <h3 className="text-base font-medium text-neutral-900 font-sans">
                   {leader.name}
                 </h3>
@@ -183,18 +186,19 @@ export const About: React.FC = () => {
                 key={idx}
                 className="p-5 rounded-xl bg-white border border-black/[0.08] flex flex-col"
               >
-                <div className="w-full aspect-square rounded-lg bg-[#F4F4F5] border border-black/[0.06] overflow-hidden flex items-center justify-center mb-4">
+                <div className="w-full aspect-[4/5] rounded-lg bg-[#F5F5F4] border border-black/[0.05] overflow-hidden flex items-center justify-center mb-4">
                   {member.image ? (
                     <img 
                       src={member.image} 
                       alt={member.name} 
+                      loading="lazy"
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <User className="w-10 h-10 text-neutral-300" strokeWidth={1.5} />
+                    <User className="w-10 h-10 text-neutral-300" strokeWidth={1.5} aria-hidden="true" />
                   )}
                 </div>
-                <div>
+                <div className="pt-2 border-t border-black/[0.05]">
                   <h3 className="text-base font-medium text-neutral-900 font-sans">
                     {member.name}
                   </h3>
@@ -213,10 +217,10 @@ export const About: React.FC = () => {
 
       {/* 7. GOVERNANCE & THE CRDMO ECOSYSTEM */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           
-          <div className="space-y-4 p-8 rounded-2xl bg-[#FAFAFA] border border-black/[0.08]">
-            <Scale className="w-5 h-5 text-neutral-700" strokeWidth={1.5} />
+          <div className="space-y-4 p-8 rounded-2xl bg-[#FAFAFA] border border-black/[0.08] border-t-2 border-t-neutral-300">
+            <Scale className="w-5 h-5 text-neutral-700" strokeWidth={1.5} aria-hidden="true" />
             <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 font-sans">
               Governance
             </h2>
@@ -225,21 +229,23 @@ export const About: React.FC = () => {
             </p>
           </div>
 
-          <div className="space-y-4 p-8 rounded-2xl bg-white border border-black/[0.08]">
-            <TrendingUp className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />
-            <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 font-sans">
-              The CRDMO Ecosystem
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
-              {ABOUT_CONTENT.ecosystem}
-            </p>
-            <div className="pt-4 flex items-center justify-end border-t border-black/[0.06]">
+          <div className="space-y-4 p-8 rounded-2xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/40 flex flex-col justify-between">
+            <div className="space-y-4">
+              <TrendingUp className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
+              <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 font-sans">
+                The CRDMO Ecosystem
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
+                {ABOUT_CONTENT.ecosystem}
+              </p>
+            </div>
+            <div className="pt-4 mt-4 flex items-center justify-end border-t border-black/[0.06]">
               <Link 
                 to="/insights"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E5F2F] hover:underline font-technical"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E5F2F] hover:underline font-technical cursor-pointer"
               >
                 <span>Insights & Media</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
             </div>
           </div>

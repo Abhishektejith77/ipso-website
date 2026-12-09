@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { 
   Building2, 
   ArrowRight, 
@@ -15,6 +15,7 @@ import {
 } from '../data/content';
 
 export const Membership: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
   const [formData, setFormData] = useState({
     company: '',
     contactName: '',
@@ -51,7 +52,7 @@ export const Membership: React.FC = () => {
       <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
         <div className="max-w-4xl space-y-6">
           <motion.h1 
-            initial={{ opacity: 0, y: 10 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
@@ -60,7 +61,7 @@ export const Membership: React.FC = () => {
           </motion.h1>
 
           <motion.p 
-            initial={{ opacity: 0, y: 10 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
@@ -85,7 +86,7 @@ export const Membership: React.FC = () => {
           {MEMBERSHIP_CATEGORIES.map((cat) => (
             <div 
               key={cat.id}
-              className="p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] flex flex-col justify-between"
+              className="p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/35 flex flex-col justify-between"
             >
               <div className="space-y-6">
                 <h3 className="text-2xl font-medium text-neutral-900 font-sans">
@@ -104,7 +105,7 @@ export const Membership: React.FC = () => {
                   <ul className="space-y-2.5">
                     {cat.benefits.map((benefit, bIdx) => (
                       <li key={bIdx} className="flex items-start gap-2.5 text-sm text-neutral-600 font-technical">
-                        <Check className="w-4 h-4 text-[#1E5F2F] shrink-0 mt-1" strokeWidth={1.5} />
+                        <Check className="w-4 h-4 text-[#1E5F2F] shrink-0 mt-1" strokeWidth={1.5} aria-hidden="true" />
                         <span>{benefit}</span>
                       </li>
                     ))}
@@ -121,10 +122,10 @@ export const Membership: React.FC = () => {
               <div className="pt-6 mt-6 border-t border-black/[0.06]">
                 <a 
                   href="#become-a-member"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#1E5F2F] hover:text-neutral-900 transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#1E5F2F] hover:text-neutral-900 transition-colors cursor-pointer"
                 >
                   <span>Become a Member</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -144,16 +145,22 @@ export const Membership: React.FC = () => {
 
           {/* 5 Steps Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12">
-            {MEMBERSHIP_CONTENT.steps.map((stepText, idx) => (
-              <div 
-                key={idx} 
-                className="p-5 rounded-xl bg-white border border-black/[0.08] flex flex-col justify-between"
-              >
-                <p className="text-sm text-neutral-700 leading-relaxed font-technical">
-                  {stepText}
-                </p>
-              </div>
-            ))}
+            {MEMBERSHIP_CONTENT.steps.map((stepText, idx) => {
+              const cleanText = stepText.replace(/^\d+\.\s*/, '');
+              return (
+                <div 
+                  key={idx} 
+                  className="p-5 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/30 space-y-3"
+                >
+                  <div className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
+                    0{idx + 1}
+                  </div>
+                  <p className="text-sm text-neutral-700 leading-relaxed font-technical">
+                    {cleanText}
+                  </p>
+                </div>
+              );
+            })}
           </div>
 
           {/* Form Card */}
@@ -161,14 +168,15 @@ export const Membership: React.FC = () => {
             {submitted ? (
               <div className="p-8 rounded-xl bg-[#FAFAFA] border border-black/[0.06] text-center space-y-4">
                 <div className="w-10 h-10 rounded-full bg-[#1E5F2F] text-white flex items-center justify-center mx-auto">
-                  <Check className="w-5 h-5" strokeWidth={1.5} />
+                  <Check className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
                 </div>
-                <h4 className="text-lg font-medium text-neutral-900 font-sans">
+                <h3 className="text-lg font-medium text-neutral-900 font-sans">
                   Submitted
-                </h4>
+                </h3>
                 <button
+                  type="button"
                   onClick={() => setSubmitted(false)}
-                  className="px-4 py-2 text-xs font-medium text-[#1E5F2F] hover:underline font-technical"
+                  className="px-4 py-2 text-xs font-medium text-[#1E5F2F] hover:underline font-technical cursor-pointer"
                 >
                   Submit another enquiry
                 </button>
@@ -177,82 +185,88 @@ export const Membership: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-700 font-sans block">
+                    <label htmlFor="member-company" className="text-xs font-medium text-neutral-700 font-sans block">
                       Company
                     </label>
                     <input 
+                      id="member-company"
                       type="text" 
                       required
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full h-10 px-3 rounded-lg border border-black/15 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full h-11 px-3.5 rounded-lg border border-black/15 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-700 font-sans block">
+                    <label htmlFor="member-contact" className="text-xs font-medium text-neutral-700 font-sans block">
                       Contact name
                     </label>
                     <input 
+                      id="member-contact"
                       type="text" 
                       required
                       value={formData.contactName}
                       onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
-                      className="w-full h-10 px-3 rounded-lg border border-black/15 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full h-11 px-3.5 rounded-lg border border-black/15 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-700 font-sans block">
+                    <label htmlFor="member-role" className="text-xs font-medium text-neutral-700 font-sans block">
                       Role
                     </label>
                     <input 
+                      id="member-role"
                       type="text" 
                       required
                       value={formData.role}
                       onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                      className="w-full h-10 px-3 rounded-lg border border-black/15 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full h-11 px-3.5 rounded-lg border border-black/15 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-700 font-sans block">
+                    <label htmlFor="member-email" className="text-xs font-medium text-neutral-700 font-sans block">
                       Work email
                     </label>
                     <input 
+                      id="member-email"
                       type="email" 
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full h-10 px-3 rounded-lg border border-black/15 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full h-11 px-3.5 rounded-lg border border-black/15 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-700 font-sans block">
+                    <label htmlFor="member-website" className="text-xs font-medium text-neutral-700 font-sans block">
                       Website
                     </label>
                     <input 
+                      id="member-website"
                       type="url" 
                       required
                       value={formData.website}
                       onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                      className="w-full h-10 px-3 rounded-lg border border-black/15 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full h-11 px-3.5 rounded-lg border border-black/15 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-neutral-700 font-sans block">
+                    <label htmlFor="member-category" className="text-xs font-medium text-neutral-700 font-sans block">
                       Which best describes you?
                     </label>
                     <select 
+                      id="member-category"
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full h-10 px-3 rounded-lg border border-black/15 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full h-11 px-3.5 rounded-lg border border-black/15 text-base sm:text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical cursor-pointer"
                     >
                       <option value="CRDMO company">CRDMO company</option>
                       <option value="Ecosystem organisation">Ecosystem organisation</option>
@@ -262,24 +276,25 @@ export const Membership: React.FC = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-neutral-700 font-sans block">
+                  <label htmlFor="member-interest" className="text-xs font-medium text-neutral-700 font-sans block">
                     One line on interest
                   </label>
                   <textarea 
+                    id="member-interest"
                     rows={2}
                     required
                     value={formData.interest}
                     onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                    className="w-full p-3 rounded-lg border border-black/15 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical resize-none"
+                    className="w-full p-3.5 rounded-lg border border-black/15 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical resize-none"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#1E5F2F] text-white font-medium text-sm transition-colors flex items-center justify-center gap-2"
+                  className="w-full h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#1E5F2F] text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Submit</span>
-                  <Send className="w-4 h-4" strokeWidth={1.5} />
+                  <Send className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 </button>
               </form>
             )}
@@ -302,10 +317,10 @@ export const Membership: React.FC = () => {
           {FOUNDING_MEMBERS.map((member) => (
             <div 
               key={member.id}
-              className="p-6 rounded-xl bg-white border border-black/[0.08] hover:border-[#1E5F2F]/40 transition-colors flex flex-col items-center justify-center text-center gap-4"
+              className="p-6 rounded-xl bg-white border border-black/[0.08] flex flex-col items-center justify-center text-center gap-4"
             >
-              <div className="w-full h-16 rounded-lg bg-[#F4F4F5] border border-black/[0.06] flex items-center justify-center text-neutral-400">
-                <Building2 className="w-5 h-5" strokeWidth={1.5} />
+              <div className="w-full h-16 rounded-lg bg-[#F5F5F4] border border-black/[0.05] flex items-center justify-center text-neutral-400">
+                <Building2 className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
 
               <h3 className="text-sm sm:text-base font-medium text-neutral-900 font-sans">
@@ -331,7 +346,7 @@ export const Membership: React.FC = () => {
           {COMMITTEES.map((committeeName, idx) => (
             <div 
               key={idx}
-              className="p-6 rounded-xl bg-[#FAFAFA] border border-black/[0.08] flex items-center gap-4"
+              className="p-6 rounded-xl bg-[#FAFAFA] border border-black/[0.08] border-l-2 border-l-[#1E5F2F]/40 flex items-center gap-4"
             >
               <span className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
                 0{idx + 1}

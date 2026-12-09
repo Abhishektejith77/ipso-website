@@ -12,14 +12,14 @@ import { Insights } from './pages/Insights';
 import { Events } from './pages/Events';
 import { Contact } from './pages/Contact';
 
-// Scroll to top upon navigating to a new destination
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: prefersReducedMotion ? 'auto' : 'smooth'
     });
   }, [pathname]);
 
@@ -31,24 +31,28 @@ export const App: React.FC = () => {
 
   return (
     <BrowserRouter>
-      {/* Preloader */}
+      {/* Keyboard accessibility skip link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[110] focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-[#1E5F2F] focus:text-white focus:text-sm focus:font-medium focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       <AnimatedPreloader onComplete={() => setPreloaderDone(true)} />
 
-      {/* Main Website Wrapper */}
-      <div className={`min-h-screen flex flex-col transition-opacity duration-500 ${
+      <div className={`min-h-screen flex flex-col transition-opacity duration-300 ${
         preloaderDone ? 'opacity-100' : 'opacity-95'
       }`}>
         <ScrollToTop />
         <GooeyNavbar />
 
-        {/* Dynamic Route Content */}
-        <main className="flex-1">
+        <main id="main-content" className="flex-1" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/membership" element={<Membership />} />
             <Route path="/focus-areas" element={<FocusAreas />} />
-            {/* Backward compatibility alias for /ecosystem */}
             <Route path="/ecosystem" element={<Navigate to="/focus-areas" replace />} />
             <Route path="/insights" element={<Insights />} />
             <Route path="/events" element={<Events />} />

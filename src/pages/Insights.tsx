@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { 
   Download, 
-  ExternalLink
+  ExternalLink,
+  BookOpen
 } from 'lucide-react';
 import { 
   POLICY_REPRESENTATIONS, 
@@ -13,6 +14,7 @@ import {
 
 export const Insights: React.FC = () => {
   const [downloadActive, setDownloadActive] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const handleDownload = () => {
     setDownloadActive(true);
@@ -27,7 +29,7 @@ export const Insights: React.FC = () => {
       <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
         <div className="max-w-4xl space-y-6">
           <motion.h1 
-            initial={{ opacity: 0, y: 10 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
@@ -36,7 +38,7 @@ export const Insights: React.FC = () => {
           </motion.h1>
 
           <motion.p 
-            initial={{ opacity: 0, y: 10 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
@@ -54,23 +56,25 @@ export const Insights: React.FC = () => {
           </h2>
         </div>
 
-        <div className="p-8 sm:p-10 md:p-12 rounded-2xl bg-[#161816] text-white border border-white/10">
+        <div className="p-8 sm:p-10 md:p-12 rounded-2xl bg-[#161816] text-white border border-white/10 border-l-[3px] border-l-[#1E5F2F]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-8 space-y-4">
+              <div className="flex items-center gap-2 text-neutral-400 text-xs font-technical">
+                <BookOpen className="w-4 h-4 text-[#72B164]" strokeWidth={1.5} aria-hidden="true" />
+                <span>BCG × IPSO, 2025</span>
+              </div>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight font-sans leading-tight">
                 “Unleashing the Tiger: The Indian CRDMO Sector”
               </h3>
-              <p className="text-sm sm:text-base text-neutral-300 leading-relaxed font-normal max-w-2xl">
-                BCG × IPSO, 2025
-              </p>
             </div>
 
             <div className="lg:col-span-4 flex flex-col justify-end lg:items-end">
               <button
+                type="button"
                 onClick={handleDownload}
-                className="w-full sm:w-auto h-11 px-5 rounded-lg bg-[#1E5F2F] hover:bg-[#267339] text-white font-medium text-sm transition-colors inline-flex items-center justify-center gap-2"
+                className="w-full sm:w-auto h-11 px-5 rounded-lg bg-[#1E5F2F] hover:bg-[#267339] text-white font-medium text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <Download className="w-4 h-4" strokeWidth={1.5} />
+                <Download className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 <span>{downloadActive ? 'Opening PDF...' : 'Download PDF'}</span>
               </button>
             </div>
@@ -93,11 +97,14 @@ export const Insights: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {POLICY_REPRESENTATIONS.map((rep) => (
+          {POLICY_REPRESENTATIONS.map((rep, idx) => (
             <div 
               key={rep.id}
-              className="p-6 rounded-xl bg-white border border-black/[0.08] space-y-2.5"
+              className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-l-2 border-l-[#1E5F2F]/40 space-y-3"
             >
+              <div className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
+                0{idx + 1}
+              </div>
               <h3 className="text-lg font-medium text-neutral-900 font-sans">
                 {rep.title}
               </h3>
@@ -135,7 +142,7 @@ export const Insights: React.FC = () => {
           {NEWS_UPDATES.map((item) => (
             <div 
               key={item.id}
-              className="p-6 rounded-xl bg-white border border-black/[0.08] space-y-2.5"
+              className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] space-y-3"
             >
               <h3 className="text-lg font-medium text-neutral-900 font-sans">
                 {item.title}
@@ -166,7 +173,7 @@ export const Insights: React.FC = () => {
               href={article.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-6 rounded-xl bg-white border border-black/[0.08] hover:border-[#1E5F2F]/40 transition-colors flex flex-col justify-between group"
+              className="p-6 rounded-xl bg-white border border-black/[0.08] hover:border-[#1E5F2F]/40 hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)] transition-[colors,box-shadow] duration-150 flex flex-col justify-between group cursor-pointer"
             >
               <div className="space-y-2.5">
                 <div className="text-xs font-medium text-[#1E5F2F] font-technical">
@@ -177,8 +184,9 @@ export const Insights: React.FC = () => {
                 </h3>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-black/[0.06] flex items-center justify-end text-neutral-500 group-hover:text-[#1E5F2F] transition-colors">
-                <ExternalLink className="w-4 h-4" strokeWidth={1.5} />
+              <div className="pt-4 mt-4 border-t border-black/[0.06] flex items-center justify-between text-xs text-neutral-500 group-hover:text-[#1E5F2F] transition-colors font-technical">
+                <span>Read article</span>
+                <ExternalLink className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </div>
             </a>
           ))}

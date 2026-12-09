@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { 
   ArrowRight, 
   Building2, 
   ChevronRight,
-  Download
+  Download,
+  BookOpen
 } from 'lucide-react';
 import { HeroPixelCanvas } from '../components/HeroPixelCanvas';
 import { 
@@ -50,9 +51,10 @@ export const Home: React.FC = () => {
   const [activeHeroStage, setActiveHeroStage] = useState<HeroStage>(HERO_STAGES[0]);
   const [isAutoplayPaused, setIsAutoplayPaused] = useState(false);
   const [progress, setProgress] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (isAutoplayPaused) return;
+    if (isAutoplayPaused || shouldReduceMotion) return;
 
     const interval = 80;
     const step = (interval / 7000) * 100;
@@ -71,7 +73,7 @@ export const Home: React.FC = () => {
     }, interval);
 
     return () => clearInterval(timer);
-  }, [isAutoplayPaused]);
+  }, [isAutoplayPaused, shouldReduceMotion]);
 
   const handleStageSelect = (stage: HeroStage) => {
     setActiveHeroStage(stage);
@@ -83,9 +85,11 @@ export const Home: React.FC = () => {
       
       {/* 1. HERO SECTION */}
       <section 
-        className="relative px-5 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] lg:min-h-[calc(100vh-6rem)] flex flex-col justify-center overflow-hidden bg-grid-subtle"
+        className="relative px-5 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16 min-h-[calc(100dvh-4rem)] sm:min-h-[calc(100dvh-5rem)] lg:min-h-[calc(100dvh-6rem)] flex flex-col justify-center overflow-hidden bg-grid-subtle"
         onMouseEnter={() => setIsAutoplayPaused(true)}
         onMouseLeave={() => setIsAutoplayPaused(false)}
+        onFocus={() => setIsAutoplayPaused(true)}
+        onBlur={() => setIsAutoplayPaused(false)}
       >
         <HeroPixelCanvas />
 
@@ -95,7 +99,7 @@ export const Home: React.FC = () => {
             {/* Left Column */}
             <div className="lg:col-span-5 space-y-5 lg:space-y-6 text-center lg:text-left flex flex-col items-center lg:items-start">
               <motion.h1
-                initial={{ opacity: 0, y: 10 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
                 className="text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-tight text-neutral-900 leading-[1.06] max-w-md lg:max-w-none mx-auto lg:mx-0 font-sans"
@@ -104,7 +108,7 @@ export const Home: React.FC = () => {
               </motion.h1>
 
               <motion.p
-                initial={{ opacity: 0, y: 10 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="text-base sm:text-lg text-neutral-800 font-normal leading-relaxed max-w-lg lg:max-w-none mx-auto lg:mx-0 font-sans"
@@ -113,7 +117,7 @@ export const Home: React.FC = () => {
               </motion.p>
 
               <motion.p
-                initial={{ opacity: 0, y: 8 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
                 className="text-sm text-neutral-600 leading-relaxed font-normal max-w-lg lg:max-w-none mx-auto lg:mx-0 font-technical"
@@ -122,22 +126,22 @@ export const Home: React.FC = () => {
               </motion.p>
 
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2 w-full sm:w-auto"
               >
                 <Link
                   to={HERO_CONTENT.buttons.primaryLink}
-                  className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-[#171717] text-white hover:bg-[#1E5F2F] shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] group"
+                  className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-[#171717] text-white hover:bg-[#1E5F2F] shadow-[0_1px_2px_rgba(0,0,0,0.06)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] cursor-pointer group"
                 >
                   <span>{HERO_CONTENT.buttons.primary}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" strokeWidth={1.5} />
+                  <ArrowRight className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" strokeWidth={1.5} aria-hidden="true" />
                 </Link>
 
                 <Link
                   to={HERO_CONTENT.buttons.secondaryLink}
-                  className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-white text-neutral-900 hover:bg-neutral-50 border border-black/10 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F]"
+                  className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-white text-neutral-900 hover:bg-neutral-50 border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] cursor-pointer"
                 >
                   <span>{HERO_CONTENT.buttons.secondary}</span>
                 </Link>
@@ -146,12 +150,12 @@ export const Home: React.FC = () => {
 
             {/* Right Column: Interactive Showcase Container */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7 w-full mt-2 sm:mt-0"
             >
-              <div className="relative overflow-hidden rounded-2xl bg-neutral-950 border border-black/10 shadow-[0_8px_24px_rgba(0,0,0,0.08)] flex flex-col justify-end aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[510px] xl:h-[550px] 2xl:h-[590px]">
+              <div className="relative overflow-hidden rounded-2xl bg-neutral-950 border border-black/10 shadow-[0_12px_32px_rgba(0,0,0,0.10)] flex flex-col justify-end aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[510px] xl:h-[550px] 2xl:h-[590px]">
                 
                 <div className="absolute inset-0 w-full h-full overflow-hidden">
                   <AnimatePresence mode="wait">
@@ -159,9 +163,10 @@ export const Home: React.FC = () => {
                       key={activeHeroStage.id}
                       src={activeHeroStage.image}
                       alt={activeHeroStage.title}
-                      initial={{ opacity: 0 }}
+                      decoding="async"
+                      initial={shouldReduceMotion ? false : { opacity: 0 }}
                       animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
+                      exit={shouldReduceMotion ? undefined : { opacity: 0 }}
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       className="w-full h-full object-cover"
                     />
@@ -171,24 +176,36 @@ export const Home: React.FC = () => {
                 </div>
 
                 <div className="relative z-10 p-6 lg:p-8 space-y-4 text-white text-left">
-                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight text-white font-sans">
-                    {activeHeroStage.title}
-                  </h3>
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-xs font-medium text-[#72B164] font-technical tabular-nums">
+                      {activeHeroStage.num}
+                    </span>
+                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-medium tracking-tight text-white font-sans">
+                      {activeHeroStage.title}
+                    </h2>
+                  </div>
 
-                  <div className="p-1.5 bg-neutral-950/85 backdrop-blur-md rounded-xl border border-white/10 flex items-center justify-between gap-1.5">
+                  <div 
+                    role="tablist" 
+                    aria-label="CRDMO value chain stages"
+                    className="p-1.5 bg-neutral-950/85 backdrop-blur-md rounded-xl border border-white/15 flex items-center justify-between gap-1.5"
+                  >
                     {HERO_STAGES.map((stg) => {
                       const isActive = activeHeroStage.id === stg.id;
                       return (
                         <button
                           key={stg.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isActive}
                           onClick={() => handleStageSelect(stg)}
-                          className={`relative flex-1 py-2.5 px-3 rounded-lg text-xs font-medium transition-colors duration-150 text-center overflow-hidden ${
+                          className={`relative flex-1 min-h-[40px] py-2 px-3 rounded-lg text-xs font-medium transition-colors duration-150 text-center overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                             isActive
                               ? 'bg-white text-neutral-950'
                               : 'text-neutral-300 hover:text-white bg-white/5 hover:bg-white/10'
                           }`}
                         >
-                          {isActive && (
+                          {isActive && !shouldReduceMotion && (
                             <div
                               className="absolute bottom-0 left-0 h-0.5 bg-[#1E5F2F]"
                               style={{ width: `${progress}%` }}
@@ -214,19 +231,34 @@ export const Home: React.FC = () => {
       <section id="focus-areas" className="py-16 sm:py-24 bg-white border-y border-black/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
-          <div className="max-w-3xl mb-12 text-center md:text-left">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
             <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
               Focus Areas
             </h2>
+            <Link
+              to="/focus-areas"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#1E5F2F] hover:text-neutral-900 transition-colors cursor-pointer"
+            >
+              <span>All Focus Areas</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FOCUS_AREAS.map((pillar) => (
-              <div 
+            {FOCUS_AREAS.map((pillar, idx) => (
+              <Link
                 key={pillar.id}
-                className="p-6 rounded-xl bg-[#FAFAFA] border border-black/[0.08] hover:border-[#1E5F2F]/40 transition-colors duration-150 flex flex-col justify-between group"
+                to={`/focus-areas#${pillar.id}`}
+                className="p-6 rounded-xl bg-[#FAFAFA] border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/25 hover:border-black/15 hover:border-t-[#1E5F2F] hover:bg-white hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)] transition-[colors,box-shadow] duration-150 flex flex-col justify-between group cursor-pointer"
               >
                 <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 transition-[color,transform] duration-150" strokeWidth={1.5} aria-hidden="true" />
+                  </div>
+
                   <h3 className="text-lg font-medium text-neutral-900 font-sans group-hover:text-[#1E5F2F] transition-colors">
                     {pillar.title}
                   </h3>
@@ -235,17 +267,7 @@ export const Home: React.FC = () => {
                     {pillar.summary}
                   </p>
                 </div>
-
-                <div className="pt-5 mt-5 border-t border-black/[0.06]">
-                  <Link 
-                    to={`/focus-areas#${pillar.id}`}
-                    className="inline-flex items-center gap-2 text-xs font-medium text-neutral-800 group-hover:text-[#1E5F2F] transition-colors"
-                  >
-                    <span>Explore {pillar.title}</span>
-                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                  </Link>
-                </div>
-              </div>
+              </Link>
             ))}
           </div>
 
@@ -256,28 +278,37 @@ export const Home: React.FC = () => {
       <section className="py-16 sm:py-24 bg-[#FAFAFA] border-b border-black/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
-          <div className="max-w-3xl mb-12 text-center md:text-left space-y-3">
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
-              Founding Members
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-600 font-technical leading-relaxed">
-              {MEMBERSHIP_CONTENT.membersIntro}
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div className="max-w-2xl space-y-3">
+              <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
+                Founding Members
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-600 font-technical leading-relaxed">
+                {MEMBERSHIP_CONTENT.membersIntro}
+              </p>
+            </div>
+            <Link
+              to="/membership"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#1E5F2F] hover:text-neutral-900 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Explore Membership</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
             {FOUNDING_MEMBERS.map((member) => (
               <div
                 key={member.id}
-                className="p-6 rounded-xl bg-white border border-black/[0.08] hover:border-[#1E5F2F]/40 transition-colors duration-150 flex flex-col items-center justify-center text-center gap-4"
+                className="p-6 rounded-xl bg-white border border-black/[0.08] flex flex-col items-center justify-center text-center gap-4"
               >
-                <div className="w-full h-16 rounded-lg bg-[#F4F4F5] border border-black/[0.06] flex items-center justify-center text-neutral-400">
-                  <Building2 className="w-5 h-5" strokeWidth={1.5} />
+                <div className="w-full h-16 rounded-lg bg-[#F5F5F4] border border-black/[0.05] flex items-center justify-center text-neutral-400">
+                  <Building2 className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
                 </div>
 
-                <h4 className="text-sm sm:text-base font-medium text-neutral-900 font-sans">
+                <h3 className="text-sm sm:text-base font-medium text-neutral-900 font-sans">
                   {member.name}
-                </h4>
+                </h3>
               </div>
             ))}
           </div>
@@ -285,12 +316,17 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. THE FLAGSHIP REPORT (Buttons aligned to bottom) */}
+      {/* 4. THE FLAGSHIP REPORT (Monograph character + Bottom-aligned buttons) */}
       <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-2xl bg-[#161816] text-white p-8 sm:p-10 md:p-12 border border-white/10">
+        <div className="relative overflow-hidden rounded-2xl bg-[#161816] text-white p-8 sm:p-10 md:p-12 border border-white/10 border-l-[3px] border-l-[#1E5F2F]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             
             <div className="lg:col-span-8 space-y-4">
+              <div className="flex items-center gap-2 text-neutral-400 text-xs font-technical">
+                <BookOpen className="w-4 h-4 text-[#72B164]" strokeWidth={1.5} aria-hidden="true" />
+                <span>BCG × IPSO, 2025</span>
+              </div>
+
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white font-sans">
                 Unleashing the Tiger: The Indian CRDMO Sector
               </h2>
@@ -305,14 +341,14 @@ export const Home: React.FC = () => {
                 href={BCG_REPORT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-[#1E5F2F] text-white hover:bg-[#267339] transition-colors text-center"
+                className="h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-[#1E5F2F] text-white hover:bg-[#267339] transition-colors text-center cursor-pointer"
               >
-                <Download className="w-4 h-4" strokeWidth={1.5} />
+                <Download className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                 <span>Download PDF</span>
               </a>
               <Link
                 to="/about"
-                className="h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-white/10 text-white hover:bg-white/15 border border-white/15 transition-colors text-center"
+                className="h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-white/10 text-white hover:bg-white/15 border border-white/15 transition-colors text-center cursor-pointer"
               >
                 <span>About IPSO</span>
               </Link>
@@ -333,10 +369,10 @@ export const Home: React.FC = () => {
 
             <Link
               to="/insights"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#1E5F2F] hover:text-neutral-900 transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#1E5F2F] hover:text-neutral-900 transition-colors cursor-pointer"
             >
               <span>Insights & Media</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
 
@@ -344,7 +380,7 @@ export const Home: React.FC = () => {
             {NEWS_UPDATES.map((item) => (
               <div
                 key={item.id}
-                className="p-6 rounded-xl bg-[#FAFAFA] border border-black/[0.08] hover:border-[#1E5F2F]/40 transition-colors flex flex-col justify-between"
+                className="p-6 rounded-xl bg-[#FAFAFA] border border-black/[0.08] flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <h3 className="text-lg font-medium text-neutral-900 font-sans">
@@ -359,10 +395,10 @@ export const Home: React.FC = () => {
                 <div className="pt-5 mt-5 border-t border-black/[0.06]">
                   <Link
                     to="/insights"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-800 hover:text-[#1E5F2F] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-800 hover:text-[#1E5F2F] transition-colors cursor-pointer"
                   >
                     <span>Insights & Media</span>
-                    <ChevronRight className="w-4 h-4" strokeWidth={1.5} />
+                    <ChevronRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -386,14 +422,14 @@ export const Home: React.FC = () => {
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3 w-full sm:w-auto">
               <Link
                 to="/contact"
-                className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-[#171717] text-white hover:bg-[#1E5F2F] transition-colors"
+                className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-[#171717] text-white hover:bg-[#1E5F2F] transition-colors cursor-pointer"
               >
                 <span>Contact Us</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
               <Link
                 to="/membership"
-                className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-white text-neutral-900 hover:bg-neutral-50 border border-black/10 transition-colors"
+                className="w-full sm:w-auto h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-white text-neutral-900 hover:bg-neutral-50 border border-black/15 transition-colors cursor-pointer"
               >
                 <span>Explore Membership</span>
               </Link>

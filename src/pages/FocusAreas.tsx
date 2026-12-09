@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { 
   ShieldCheck, 
   TrendingUp, 
@@ -12,12 +12,14 @@ import {
 import { FOCUS_AREAS, POLICY_REPRESENTATIONS } from '../data/content';
 
 export const FocusAreas: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   const iconMap: Record<string, React.ReactNode> = {
-    "policy-advocacy": <ShieldCheck className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />,
-    "sector-competitiveness": <TrendingUp className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />,
-    "talent-capability": <GraduationCap className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />,
-    "ecosystem-collaboration": <Network className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />,
-    "global-engagement": <Globe className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />
+    "policy-advocacy": <ShieldCheck className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />,
+    "sector-competitiveness": <TrendingUp className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />,
+    "talent-capability": <GraduationCap className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />,
+    "ecosystem-collaboration": <Network className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />,
+    "global-engagement": <Globe className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
   };
 
   const relatedRepresentationsMap: Record<string, typeof POLICY_REPRESENTATIONS> = {
@@ -34,7 +36,7 @@ export const FocusAreas: React.FC = () => {
       <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
         <div className="max-w-4xl">
           <motion.h1 
-            initial={{ opacity: 0, y: 10 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
@@ -46,23 +48,28 @@ export const FocusAreas: React.FC = () => {
 
       {/* 2. THE FIVE FOCUS AREAS */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
-        {FOCUS_AREAS.map((area) => {
+        {FOCUS_AREAS.map((area, idx) => {
           const relatedReps = relatedRepresentationsMap[area.id] || [];
 
           return (
             <div 
               key={area.id}
               id={area.id}
-              className="p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] space-y-6"
+              className="p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] border-l-[3px] border-l-[#1E5F2F]/40 space-y-6 scroll-mt-28"
             >
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 rounded-lg bg-[#FAFAFA] border border-black/[0.06] flex items-center justify-center shrink-0 mt-0.5">
-                  {iconMap[area.id] || <ShieldCheck className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} />}
+                  {iconMap[area.id] || <ShieldCheck className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />}
                 </div>
                 <div className="space-y-2 max-w-3xl">
-                  <h2 className="text-xl sm:text-2xl font-medium text-neutral-900 font-sans">
-                    {area.title}
-                  </h2>
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="text-xs font-medium text-[#1E5F2F] font-technical tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-medium text-neutral-900 font-sans">
+                      {area.title}
+                    </h2>
+                  </div>
                   <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-technical">
                     {area.summary}
                   </p>
@@ -77,10 +84,10 @@ export const FocusAreas: React.FC = () => {
                     </h3>
                     <Link 
                       to="/insights"
-                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E5F2F] hover:underline font-technical"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E5F2F] hover:underline font-technical cursor-pointer"
                     >
                       <span>Insights & Media</span>
-                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                     </Link>
                   </div>
 

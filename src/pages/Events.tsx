@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Calendar, Mail, ArrowRight } from 'lucide-react';
 import { IPSO_OFFICES } from '../data/content';
 
 export const Events: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div className="pt-24 sm:pt-28 md:pt-36 pb-20">
       
@@ -12,7 +14,7 @@ export const Events: React.FC = () => {
       <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
         <div className="max-w-4xl space-y-6">
           <motion.h1 
-            initial={{ opacity: 0, y: 10 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
@@ -21,7 +23,7 @@ export const Events: React.FC = () => {
           </motion.h1>
 
           <motion.p 
-            initial={{ opacity: 0, y: 10 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
@@ -33,9 +35,9 @@ export const Events: React.FC = () => {
 
       {/* 2. PROGRAMME STATUS & NEXT ACTIONS CARD */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto p-8 sm:p-12 rounded-2xl bg-white border border-black/[0.08] text-center space-y-6">
+        <div className="max-w-3xl mx-auto p-8 sm:p-12 rounded-2xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/40 text-center space-y-6">
           <div className="w-11 h-11 rounded-xl bg-[#FAFAFA] border border-black/[0.06] flex items-center justify-center text-[#1E5F2F] mx-auto">
-            <Calendar className="w-5 h-5" strokeWidth={1.5} />
+            <Calendar className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
           </div>
 
           <div className="space-y-3">
@@ -50,17 +52,17 @@ export const Events: React.FC = () => {
           <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <a 
               href={`mailto:${IPSO_OFFICES.contact.email}?subject=IPSO%20Events%20Enquiry`}
-              className="w-full sm:w-auto h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#1E5F2F] text-white text-sm font-medium transition-colors inline-flex items-center justify-center gap-2"
+              className="w-full sm:w-auto h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#1E5F2F] text-white text-sm font-medium transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <Mail className="w-4 h-4" strokeWidth={1.5} />
+              <Mail className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               <span>Contact Secretariat for Event Enquiries</span>
             </a>
             <Link 
               to="/insights"
-              className="w-full sm:w-auto h-11 px-5 rounded-lg bg-white border border-black/10 text-neutral-900 text-sm font-medium hover:bg-neutral-50 transition-colors inline-flex items-center justify-center gap-2"
+              className="w-full sm:w-auto h-11 px-5 rounded-lg bg-white border border-black/15 text-neutral-900 text-sm font-medium hover:bg-neutral-50 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Explore News & Updates</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
         </div>
