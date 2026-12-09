@@ -46,28 +46,30 @@ export const Membership: React.FC = () => {
   };
 
   return (
-    <div className="pt-24 sm:pt-28 md:pt-36 pb-20">
+    <div className="pt-20 sm:pt-24 md:pt-28 pb-20">
       
-      {/* 1. MEMBERSHIP DETAILS */}
-      <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
-        <div className="max-w-4xl space-y-6">
-          <motion.h1 
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
-          >
-            Membership Details
-          </motion.h1>
+      {/* 1. MEMBERSHIP DETAILS — Soft Sage Brand Header */}
+      <section className="pt-6 pb-16 md:pb-24 bg-[#F4F8F5] border-b border-[#1E5F2F]/15">
+        <div className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="max-w-4xl space-y-6">
+            <motion.h1 
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
+            >
+              Membership Details
+            </motion.h1>
 
-          <motion.p 
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
-          >
-            {MEMBERSHIP_CONTENT.intro}
-          </motion.p>
+            <motion.p 
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
+            >
+              {MEMBERSHIP_CONTENT.intro}
+            </motion.p>
+          </div>
         </div>
       </section>
 
@@ -140,8 +142,8 @@ export const Membership: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. BECOME A MEMBER */}
-      <section id="become-a-member" className="py-16 md:py-24 bg-[#FAFAFA] border-b border-black/[0.08]">
+      {/* 3. BECOME A MEMBER — Warm Peach Onboarding Band */}
+      <section id="become-a-member" className="py-16 md:py-24 bg-[#FDF5F0] border-y border-[#FBC8B4]/60">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
           <div className="max-w-3xl mb-12">
@@ -316,32 +318,34 @@ export const Membership: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. OUR MEMBERS */}
-      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-black/[0.08]">
-        <div className="max-w-3xl mb-10 sm:mb-12 space-y-3">
-          <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
-            Our Members
-          </h2>
-          <p className="text-neutral-600 text-sm sm:text-base leading-relaxed font-technical">
-            {MEMBERSHIP_CONTENT.membersIntro}
-          </p>
-        </div>
+      {/* 4. OUR MEMBERS — Deep IPSO Forest Green Brand Band */}
+      <section className="py-16 md:py-24 bg-[#164422] text-white border-b border-[#1E5F2F]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-10 sm:mb-12 space-y-3">
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white font-sans">
+              Our Members
+            </h2>
+            <p className="text-[#D4E8D9] text-sm sm:text-base leading-relaxed font-technical">
+              {MEMBERSHIP_CONTENT.membersIntro}
+            </p>
+          </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-          {FOUNDING_MEMBERS.map((member) => (
-            <div 
-              key={member.id}
-              className="p-4 sm:p-6 rounded-xl bg-white border border-black/[0.08] flex flex-col items-center justify-center text-center gap-3 sm:gap-4"
-            >
-              <div className="w-full h-12 sm:h-16 rounded-lg bg-[#F5F5F4] border border-black/[0.05] flex items-center justify-center text-neutral-400">
-                <Building2 className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} aria-hidden="true" />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+            {FOUNDING_MEMBERS.map((member) => (
+              <div 
+                key={member.id}
+                className="p-4 sm:p-6 rounded-xl bg-white border border-white/15 flex flex-col items-center justify-center text-center gap-3 sm:gap-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+              >
+                <div className="w-full h-12 sm:h-16 rounded-lg bg-[#F5F5F4] border border-black/[0.05] flex items-center justify-center text-neutral-400">
+                  <Building2 className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} aria-hidden="true" />
+                </div>
+
+                <h3 className="text-xs sm:text-base font-medium text-neutral-900 font-sans leading-snug">
+                  {member.name}
+                </h3>
               </div>
-
-              <h3 className="text-xs sm:text-base font-medium text-neutral-900 font-sans leading-snug">
-                {member.name}
-              </h3>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 

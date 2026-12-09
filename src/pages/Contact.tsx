@@ -57,50 +57,53 @@ export const Contact: React.FC = () => {
   };
 
   return (
-    <div className="pt-24 sm:pt-28 md:pt-36 pb-20">
+    <div className="pt-20 sm:pt-24 md:pt-28">
       
       {/* 1. CONTACT HEADER */}
-      <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
-        <div className="max-w-4xl space-y-6">
-          <motion.h1 
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
-          >
-            Contact Us
-          </motion.h1>
+      <section className="bg-[#F4F8F5] pt-6 pb-16 md:pb-24 border-b border-[#1E5F2F]/15">
+        <div className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="max-w-4xl space-y-6">
+            <motion.h1 
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
+            >
+              Contact Us
+            </motion.h1>
 
-          <motion.p 
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
-          >
-            {IPSO_OFFICES.contact.intro}
-          </motion.p>
+            <motion.p 
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
+            >
+              {IPSO_OFFICES.contact.intro}
+            </motion.p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-6 text-sm text-neutral-600 font-technical">
-            <div className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
-              <a 
-                href={`mailto:${IPSO_OFFICES.contact.email}`} 
-                className="font-medium text-neutral-900 hover:text-[#1E5F2F] hover:underline cursor-pointer"
-              >
-                {IPSO_OFFICES.contact.email}
-              </a>
-            </div>
-            <div className="flex items-center gap-2 text-neutral-500">
-              <Clock className="w-4 h-4 text-neutral-500" strokeWidth={1.5} aria-hidden="true" />
-              <span>{IPSO_OFFICES.contact.responseTarget}</span>
+            <div className="pt-2 flex flex-wrap items-center gap-6 text-sm text-neutral-600 font-technical">
+              <div className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
+                <a 
+                  href={`mailto:${IPSO_OFFICES.contact.email}`} 
+                  className="font-medium text-neutral-900 hover:text-[#1E5F2F] hover:underline cursor-pointer"
+                >
+                  {IPSO_OFFICES.contact.email}
+                </a>
+              </div>
+              <div className="flex items-center gap-2 text-neutral-500">
+                <Clock className="w-4 h-4 text-neutral-500" strokeWidth={1.5} aria-hidden="true" />
+                <span>{IPSO_OFFICES.contact.responseTarget}</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 2. OFFICES & ENQUIRY FORM */}
-      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <section className="py-16 md:py-24 bg-[#FAFAFA]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* Addresses */}
           <div className="lg:col-span-5 space-y-4 sm:space-y-6">
@@ -223,7 +226,7 @@ export const Contact: React.FC = () => {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="w-full h-12 sm:h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#C94A0F] text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="w-full h-12 sm:h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#B83F0A] text-white font-medium text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   <span>{status === 'submitting' ? 'Preparing...' : 'Submit'}</span>
                   <Send className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -232,6 +235,7 @@ export const Contact: React.FC = () => {
             )}
           </div>
 
+          </div>
         </div>
       </section>
 

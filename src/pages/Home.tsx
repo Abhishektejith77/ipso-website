@@ -255,7 +255,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* 2. FOCUS AREAS */}
-      <section id="focus-areas" className="py-16 sm:py-24 bg-white border-y border-black/[0.08]">
+      <section id="focus-areas" className="py-16 sm:py-24 bg-[#F4F8F5] border-y border-[#1E5F2F]/15">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
@@ -278,7 +278,7 @@ export const Home: React.FC = () => {
                 <Link
                   key={pillar.id}
                   to={`/focus-areas#${pillar.id}`}
-                  className={`p-6 rounded-xl bg-[#FAFAFA] border border-black/[0.08] border-t-2 ${style.borderClass} hover:border-black/15 hover:bg-white hover:shadow-[0_4px_16px_rgba(0,0,0,0.04)] transition-[colors,box-shadow] duration-150 flex flex-col justify-between group cursor-pointer`}
+                  className={`p-6 rounded-xl bg-white border border-black/[0.08] border-t-2 ${style.borderClass} hover:border-black/15 hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-[colors,box-shadow] duration-150 flex flex-col justify-between group cursor-pointer`}
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
@@ -304,22 +304,22 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. FOUNDING MEMBERS */}
-      <section className="py-16 sm:py-24 bg-[#FAFAFA] border-b border-black/[0.08]">
+      {/* 3. FOUNDING MEMBERS — Rich IPSO Forest Green Brand Band */}
+      <section className="py-16 sm:py-24 bg-[#164422] text-white border-b border-[#1E5F2F]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
             <div className="max-w-2xl space-y-3">
-              <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
+              <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white font-sans">
                 Founding Members
               </h2>
-              <p className="text-sm sm:text-base text-neutral-600 font-technical leading-relaxed">
+              <p className="text-sm sm:text-base text-[#D4E8D9] font-technical leading-relaxed">
                 {MEMBERSHIP_CONTENT.membersIntro}
               </p>
             </div>
             <Link
               to="/membership"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#C94A0F] hover:text-[#1E5F2F] transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#FBC8B4] hover:text-white transition-colors cursor-pointer shrink-0"
             >
               <span>Explore Membership</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -330,9 +330,9 @@ export const Home: React.FC = () => {
             {FOUNDING_MEMBERS.map((member) => (
               <div
                 key={member.id}
-                className="p-4 sm:p-6 rounded-xl bg-white border border-black/[0.08] flex flex-col items-center justify-center text-center gap-3 sm:gap-4"
+                className="p-4 sm:p-6 rounded-xl bg-white border border-white/15 flex flex-col items-center justify-center text-center gap-3 sm:gap-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
               >
-                <div className="w-full h-12 sm:h-16 rounded-lg bg-[#F6F5F2] border border-black/[0.05] flex items-center justify-center text-neutral-400">
+                <div className="w-full h-12 sm:h-16 rounded-lg bg-[#F5F5F4] border border-black/[0.05] flex items-center justify-center text-neutral-400">
                   <Building2 className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} aria-hidden="true" />
                 </div>
 
@@ -388,8 +388,8 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 5. LATEST UPDATES */}
-      <section className="py-16 sm:py-20 bg-white border-t border-black/[0.08]">
+      {/* 5. LATEST UPDATES — Soft Peach Warm Brand Band */}
+      <section className="py-16 sm:py-20 bg-[#FDF5F0] border-y border-[#FBC8B4]/60">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
@@ -399,7 +399,7 @@ export const Home: React.FC = () => {
 
             <Link
               to="/insights"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#1E5F2F] hover:text-[#C94A0F] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#B83F0A] hover:text-[#1E5F2F] transition-colors cursor-pointer"
             >
               <span>Insights & Media</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -410,9 +410,9 @@ export const Home: React.FC = () => {
             {NEWS_UPDATES.map((item, idx) => (
               <div
                 key={item.id}
-                className={`p-6 rounded-xl bg-[#FAFAFA] border border-black/[0.08] border-t-2 ${
-                  idx === 0 ? 'border-t-[#F26522]/45' : 'border-t-[#1E5F2F]/45'
-                } flex flex-col justify-between`}
+                className={`p-6 rounded-xl bg-white border border-black/[0.08] border-t-2 ${
+                  idx === 0 ? 'border-t-[#F26522]/60' : 'border-t-[#1E5F2F]/55'
+                } flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]`}
               >
                 <div className="space-y-3">
                   <h3 className="text-lg font-medium text-neutral-900 font-sans">
@@ -428,7 +428,7 @@ export const Home: React.FC = () => {
                   <Link
                     to="/insights"
                     className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-                      idx === 0 ? 'text-[#C94A0F]' : 'text-[#1E5F2F]'
+                      idx === 0 ? 'text-[#B83F0A]' : 'text-[#1E5F2F]'
                     } hover:text-neutral-900 transition-colors cursor-pointer`}
                   >
                     <span>Insights & Media</span>

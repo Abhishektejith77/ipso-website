@@ -30,24 +30,27 @@ export const FocusAreas: React.FC = () => {
   };
 
   return (
-    <div className="pt-24 sm:pt-28 md:pt-36 pb-20">
+    <div className="pt-20 sm:pt-24 md:pt-28 pb-20">
       
-      {/* 1. FOCUS AREAS HEADER */}
-      <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
-        <div className="max-w-4xl">
-          <motion.h1 
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
-          >
-            Focus Areas
-          </motion.h1>
+      {/* 1. FOCUS AREAS HEADER — Signature Grid */}
+      <section className="pt-6 pb-16 md:pb-24 border-b border-black/[0.08] bg-grid-subtle">
+        <div className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="max-w-4xl">
+            <motion.h1 
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
+            >
+              Focus Areas
+            </motion.h1>
+          </div>
         </div>
       </section>
 
-      {/* 2. THE FIVE FOCUS AREAS */}
-      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
+      {/* 2. THE FIVE FOCUS AREAS — Soft Sage Brand Canvas */}
+      <section className="py-16 md:py-24 bg-[#F4F8F5] border-b border-[#1E5F2F]/15">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 space-y-6">
         {FOCUS_AREAS.map((area, idx) => {
           const relatedReps = relatedRepresentationsMap[area.id] || [];
           const isWarm = area.id === 'talent-capability' || area.id === 'ecosystem-collaboration';
@@ -118,6 +121,7 @@ export const FocusAreas: React.FC = () => {
             </div>
           );
         })}
+        </div>
       </section>
 
     </div>

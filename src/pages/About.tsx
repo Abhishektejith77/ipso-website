@@ -16,34 +16,36 @@ export const About: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="pt-24 sm:pt-28 md:pt-36 pb-20">
+    <div className="pt-20 sm:pt-24 md:pt-28 pb-20">
       
-      {/* 1. WHO WE ARE */}
-      <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
-        <div className="max-w-4xl space-y-6">
-          <motion.h1 
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
-          >
-            Who we are
-          </motion.h1>
+      {/* 1. WHO WE ARE — Signature Full-Bleed Grid Header */}
+      <section className="pt-6 pb-16 md:pb-24 border-b border-black/[0.08] bg-grid-subtle">
+        <div className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <div className="max-w-4xl space-y-6">
+            <motion.h1 
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.1] font-sans"
+            >
+              Who we are
+            </motion.h1>
 
-          <motion.div 
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-4 text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
-          >
-            {ABOUT_CONTENT.opening.map((paragraph, idx) => (
-              <p key={idx}>{paragraph}</p>
-            ))}
-          </motion.div>
+            <motion.div 
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-4 text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
+            >
+              {ABOUT_CONTENT.opening.map((paragraph, idx) => (
+                <p key={idx}>{paragraph}</p>
+              ))}
+            </motion.div>
 
-          <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-technical">
-            {ABOUT_CONTENT.registrationDetail}
-          </p>
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-technical">
+              {ABOUT_CONTENT.registrationDetail}
+            </p>
+          </div>
         </div>
       </section>
 
@@ -72,14 +74,14 @@ export const About: React.FC = () => {
         </div>
       </section>
 
-      {/* 3. OUR STORY */}
-      <section className="py-16 md:py-24 bg-[#FAFAFA] border-b border-black/[0.08]">
+      {/* 3. OUR STORY — Deep IPSO Green Brand Narrative Band */}
+      <section className="py-16 md:py-24 bg-[#164422] text-white border-y border-[#1E5F2F]">
         <div className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="space-y-8">
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white font-sans">
               Our story
             </h2>
-            <div className="border-l-2 border-[#F26522]/55 pl-4 sm:pl-8 space-y-5 text-base sm:text-lg text-neutral-700 leading-relaxed font-normal max-w-[68ch]">
+            <div className="border-l-2 border-[#F58357] pl-4 sm:pl-8 space-y-5 text-base sm:text-lg text-[#D4E8D9] leading-relaxed font-normal max-w-[68ch]">
               {ABOUT_CONTENT.story.map((paragraph, index) => (
                 <p key={index}>
                   {paragraph}
@@ -90,43 +92,45 @@ export const About: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. PURPOSE, VISION & MISSION */}
-      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-black/[0.08]">
-        <div className="max-w-3xl mb-12">
-          <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
-            Purpose, Vision & Mission
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#F26522]/60 space-y-4">
-            <Target className="w-5 h-5 text-[#C94A0F]" strokeWidth={1.5} aria-hidden="true" />
-            <h3 className="text-lg font-medium text-neutral-900 font-sans">
-              Purpose
-            </h3>
-            <p className="text-sm text-neutral-600 leading-relaxed font-technical">
-              {ABOUT_CONTENT.purpose}
-            </p>
+      {/* 4. PURPOSE, VISION & MISSION — Soft Sage Paper Band */}
+      <section className="py-16 md:py-24 bg-[#F4F8F5] border-b border-[#1E5F2F]/15">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-12">
+            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
+              Purpose, Vision & Mission
+            </h2>
           </div>
 
-          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#72B164] space-y-4">
-            <Compass className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
-            <h3 className="text-lg font-medium text-neutral-900 font-sans">
-              Vision
-            </h3>
-            <p className="text-sm text-neutral-600 leading-relaxed font-technical">
-              {ABOUT_CONTENT.vision}
-            </p>
-          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#F26522]/65 space-y-4">
+              <Target className="w-5 h-5 text-[#C94A0F]" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="text-lg font-medium text-neutral-900 font-sans">
+                Purpose
+              </h3>
+              <p className="text-sm text-neutral-600 leading-relaxed font-technical">
+                {ABOUT_CONTENT.purpose}
+              </p>
+            </div>
 
-          <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/60 space-y-4">
-            <Rocket className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
-            <h3 className="text-lg font-medium text-neutral-900 font-sans">
-              Mission
-            </h3>
-            <p className="text-sm text-neutral-600 leading-relaxed font-technical">
-              {ABOUT_CONTENT.mission}
-            </p>
+            <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#72B164] space-y-4">
+              <Compass className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="text-lg font-medium text-neutral-900 font-sans">
+                Vision
+              </h3>
+              <p className="text-sm text-neutral-600 leading-relaxed font-technical">
+                {ABOUT_CONTENT.vision}
+              </p>
+            </div>
+
+            <div className="p-6 sm:p-7 rounded-xl bg-white border border-black/[0.08] border-t-2 border-t-[#1E5F2F]/65 space-y-4">
+              <Rocket className="w-5 h-5 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
+              <h3 className="text-lg font-medium text-neutral-900 font-sans">
+                Mission
+              </h3>
+              <p className="text-sm text-neutral-600 leading-relaxed font-technical">
+                {ABOUT_CONTENT.mission}
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -173,8 +177,8 @@ export const About: React.FC = () => {
         </div>
       </section>
 
-      {/* 6. SECRETARIAT */}
-      <section className="py-16 md:py-24 bg-[#FAFAFA] border-b border-black/[0.08]">
+      {/* 6. SECRETARIAT — Warm Peach Outreach Band */}
+      <section className="py-16 md:py-24 bg-[#FDF5F0] border-b border-[#FBC8B4]/60">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-10 sm:mb-12">
             <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
