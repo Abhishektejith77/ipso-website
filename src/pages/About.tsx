@@ -30,14 +30,16 @@ export const About: React.FC = () => {
             Who we are
           </motion.h1>
 
-          <motion.p 
+          <motion.div 
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
+            className="space-y-4 text-lg sm:text-xl text-neutral-700 leading-relaxed font-normal"
           >
-            {ABOUT_CONTENT.opening}
-          </motion.p>
+            {ABOUT_CONTENT.opening.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+          </motion.div>
 
           <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-technical">
             {ABOUT_CONTENT.registrationDetail}

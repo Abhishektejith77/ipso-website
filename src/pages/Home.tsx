@@ -125,7 +125,7 @@ export const Home: React.FC = () => {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-                className="text-4xl sm:text-5xl xl:text-6xl font-semibold tracking-tight text-neutral-900 leading-[1.06] font-sans"
+                className="text-2xl sm:text-3xl lg:text-[34px] xl:text-[40px] font-semibold tracking-tight text-neutral-900 leading-[1.14] font-sans"
               >
                 {HERO_CONTENT.headline}
               </motion.h1>

@@ -50,9 +50,9 @@ export const BCG_REPORT_URL =
   "https://web-assets.bcg.com/45/16/f1efbcae4bb7a0a270fbfc9ab496/bcg-ipso-whitepaper-unleashing-the-tiger.pdf";
 
 export const HERO_CONTENT = {
-  headline: "The capability is already here.",
-  subline: "IPSO is the credible collective voice of India’s Contract Research, Development and Manufacturing (CRDMO) industry — strengthening its contribution to global pharmaceutical research, development and manufacturing.",
-  introParagraph: "India’s CRDMO companies are solving harder problems for global pharmaceutical customers than they were a decade ago. IPSO was founded by eleven of the country’s leading CRDMO companies to give that capability a collective voice — engaging Government, regulators and academia to shape the conditions in which the sector grows. Launched at BioAsia 2025 in Hyderabad, IPSO works for a sector the BCG–IPSO report estimates could reach USD 22–25 billion by 2035.",
+  headline: "The institutional voice of Indian CRDMO. Formed to turn proven capability into global standing.",
+  subline: "IPSO was founded by India's leading CRDMO companies. It works with Government, regulators and academia on policy reform, regulatory clarity and industry-ready talent.",
+  introParagraph: "India's CRDMO companies are trusted today with harder problems than they were a decade ago. IPSO was launched at BioAsia 2025 in Hyderabad to give that capability a collective voice, in a sector the BCG–IPSO report estimates could reach USD 25 billion by 2035.",
   buttons: {
     primary: "Explore Membership",
     primaryLink: "/membership",
@@ -62,7 +62,10 @@ export const HERO_CONTENT = {
 };
 
 export const ABOUT_CONTENT = {
-  opening: "IPSO — the Innovative Pharmaceutical Services Organisation — is an industry-led, not-for-profit association and the national body representing India’s Contract Research, Development and Manufacturing Organisation (CRDMO) ecosystem. Founded by eleven of India’s leading CRDMO companies and launched at BioAsia 2025 in Hyderabad, IPSO is a platform for policy advocacy, sector competitiveness, innovation, talent development and global engagement — working in partnership with Government, industry, academia and ecosystem stakeholders.",
+  opening: [
+    "IPSO, the Innovative Pharmaceutical Services Organisation, is the national body for India's contract research, development and manufacturing sector. Eleven of the country's leading CRDMO companies founded it as an industry-led, not-for-profit association, and it was launched at BioAsia 2025 in Hyderabad.",
+    "Indian CRDMO companies are trusted with some of the most valuable science in global drug development. The capability is already here. IPSO exists to build the institutional strength around it, through policy advocacy, talent and capability development, global representation and the conditions that allow the sector to compete and innovate. This work proceeds in partnership with Government, industry and academia."
+  ],
   registrationDetail: "IPSO is registered under the Telangana Societies Registration Act, 2001 (Reg. No. 1138 of 2025), with its registered office at Genome Valley, Shameerpet, Hyderabad.",
 
   objectives: [
