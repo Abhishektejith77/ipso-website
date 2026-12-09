@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
               aria-label="IPSO Home"
             >
               <img
-                src="/logos/Full Color 1.svg"
+                src="/logos/ipso-navbar-logo.svg"
                 alt="IPSO — Innovative Pharmaceutical Services Organisation"
                 className="h-9 sm:h-10 w-auto object-contain"
               />
