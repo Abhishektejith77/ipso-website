@@ -1,10 +1,15 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { Calendar, Mail, ArrowRight } from 'lucide-react';
+import { IPSO_OFFICES } from '../data/content';
 
 export const Events: React.FC = () => {
   return (
     <div className="pt-24 sm:pt-28 md:pt-36 pb-20">
-      <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24">
+      
+      {/* 1. EVENTS HEADER */}
+      <section className="px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-16 md:pb-24 border-b border-black/[0.08]">
         <div className="max-w-4xl space-y-6">
           <motion.h1 
             initial={{ opacity: 0, y: 10 }}
@@ -25,6 +30,42 @@ export const Events: React.FC = () => {
           </motion.p>
         </div>
       </section>
+
+      {/* 2. PROGRAMME STATUS & NEXT ACTIONS CARD */}
+      <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto p-8 sm:p-12 rounded-2xl bg-white border border-black/[0.08] text-center space-y-6">
+          <div className="w-11 h-11 rounded-xl bg-[#FAFAFA] border border-black/[0.06] flex items-center justify-center text-[#1E5F2F] mx-auto">
+            <Calendar className="w-5 h-5" strokeWidth={1.5} />
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 font-sans">
+              Events programme taking shape
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 font-technical max-w-xl mx-auto leading-relaxed">
+              Dates for upcoming roundtables, policy sessions and sector convenings will be published here once confirmed. For event enquiries, contact the IPSO Secretariat directly.
+            </p>
+          </div>
+
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <a 
+              href={`mailto:${IPSO_OFFICES.contact.email}?subject=IPSO%20Events%20Enquiry`}
+              className="w-full sm:w-auto h-11 px-5 rounded-lg bg-[#171717] hover:bg-[#1E5F2F] text-white text-sm font-medium transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <Mail className="w-4 h-4" strokeWidth={1.5} />
+              <span>Contact Secretariat for Event Enquiries</span>
+            </a>
+            <Link 
+              to="/insights"
+              className="w-full sm:w-auto h-11 px-5 rounded-lg bg-white border border-black/10 text-neutral-900 text-sm font-medium hover:bg-neutral-50 transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <span>Explore News & Updates</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 };
