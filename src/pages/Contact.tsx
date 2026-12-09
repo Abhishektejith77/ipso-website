@@ -1,15 +1,10 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
   Mail, 
-  MapPin, 
   Clock, 
   Send, 
-  CheckCircle2, 
-  ShieldCheck,
-  Building2,
-  ExternalLink,
-  ArrowRight
+  CheckCircle2
 } from 'lucide-react';
 import { IPSO_OFFICES } from '../data/content';
 
@@ -26,7 +21,7 @@ export const Contact: React.FC = () => {
     name: '',
     organisation: '',
     email: '',
-    enquiryType: 'Membership & Onboarding',
+    enquiryType: 'Membership',
     message: '',
   });
 
@@ -36,14 +31,13 @@ export const Contact: React.FC = () => {
     e.preventDefault();
     setStatus('submitting');
 
-    const subject = encodeURIComponent(`IPSO Contact Enquiry [${formData.enquiryType}]: ${formData.organisation}`);
+    const subject = encodeURIComponent(`IPSO Enquiry [${formData.enquiryType}]: ${formData.organisation}`);
     const body = encodeURIComponent(
       `Name: ${formData.name}\n` +
       `Organisation: ${formData.organisation}\n` +
       `Email: ${formData.email}\n` +
-      `Enquiry Type: ${formData.enquiryType}\n\n` +
-      `Message:\n${formData.message}\n\n` +
-      `---\nSubmitted via IPSO Website Contact Form`
+      `Enquiry: ${formData.enquiryType}\n\n` +
+      `Message:\n${formData.message}`
     );
 
     window.location.href = `mailto:${IPSO_OFFICES.contact.email}?subject=${subject}&body=${body}`;
@@ -55,7 +49,7 @@ export const Contact: React.FC = () => {
       name: '',
       organisation: '',
       email: '',
-      enquiryType: 'Membership & Onboarding',
+      enquiryType: 'Membership',
       message: '',
     });
     setStatus('idle');
@@ -82,7 +76,7 @@ export const Contact: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="text-lg sm:text-2xl text-neutral-700 leading-relaxed font-light"
           >
-            Get in touch with the IPSO Secretariat — for membership, partnership, Government or media enquiries.
+            {IPSO_OFFICES.contact.intro}
           </motion.p>
 
           <div className="pt-2 flex flex-wrap items-center gap-6 text-sm text-neutral-600 font-technical">
@@ -103,112 +97,42 @@ export const Contact: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. MAIN ENGAGEMENT GRID (OFFICES & ENQUIRY FORM) */}
+      {/* 2. OFFICES & ENQUIRY FORM */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           
           {/* Left Column: Official Addresses */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="space-y-3">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-sans">
-                Official Locations
+          <div className="lg:col-span-5 space-y-6">
+            {/* Secretariat Office */}
+            <div className="p-7 rounded-2xl bg-[#FBFBFB] border border-neutral-200/90 shadow-2xs space-y-3">
+              <h2 className="text-base font-bold text-[#1E5F2F] font-sans">
+                {IPSO_OFFICES.secretariat.title}
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-600 font-technical leading-relaxed">
-                IPSO maintains its primary operational Secretariat in Begumpet for daily correspondence and meetings, with its statutory registered office in Genome Valley.
+              <p className="text-sm text-neutral-700 font-technical leading-relaxed">
+                {IPSO_OFFICES.secretariat.address}
               </p>
             </div>
 
-            {/* Secretariat Office Card (Begumpet) */}
-            <div className="p-7 rounded-2xl bg-[#FBFBFB] border border-neutral-200/90 shadow-2xs space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#1E5F2F] font-technical uppercase tracking-wider">
-                  Secretariat Office
-                </span>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-technical">
-                  Visiting & Correspondence
-                </span>
-              </div>
-
-              <div className="space-y-1">
-                <h3 className="text-lg font-bold text-neutral-900 font-sans">
-                  {IPSO_OFFICES.secretariat.facility}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 font-technical leading-relaxed">
-                  {IPSO_OFFICES.secretariat.suite}, {IPSO_OFFICES.secretariat.street}<br />
-                  {IPSO_OFFICES.secretariat.landmark}<br />
-                  {IPSO_OFFICES.secretariat.city} – {IPSO_OFFICES.secretariat.pin}, {IPSO_OFFICES.secretariat.state}, {IPSO_OFFICES.secretariat.country}
-                </p>
-              </div>
-
-              <p className="text-xs text-neutral-500 font-technical pt-2 border-t border-neutral-200/70">
-                {IPSO_OFFICES.secretariat.purpose}
+            {/* Registered Office */}
+            <div className="p-7 rounded-2xl bg-[#FBFBFB] border border-neutral-200/90 shadow-2xs space-y-3">
+              <h2 className="text-base font-bold text-[#1E5F2F] font-sans">
+                {IPSO_OFFICES.registered.title}
+              </h2>
+              <p className="text-sm text-neutral-700 font-technical leading-relaxed">
+                {IPSO_OFFICES.registered.address}
               </p>
-            </div>
-
-            {/* Registered Office Card (Genome Valley) */}
-            <div className="p-7 rounded-2xl bg-[#FBFBFB] border border-neutral-200/90 shadow-2xs space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#1E5F2F] font-technical uppercase tracking-wider">
-                  Registered Office
-                </span>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded bg-neutral-200/70 text-neutral-700 font-technical">
-                  Statutory
-                </span>
-              </div>
-
-              <div className="space-y-1">
-                <h3 className="text-lg font-bold text-neutral-900 font-sans">
-                  {IPSO_OFFICES.registered.facility}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 font-technical leading-relaxed">
-                  {IPSO_OFFICES.registered.area}<br />
-                  {IPSO_OFFICES.registered.cluster}<br />
-                  {IPSO_OFFICES.registered.city} – {IPSO_OFFICES.registered.pin}, {IPSO_OFFICES.registered.state}, {IPSO_OFFICES.registered.country}
-                </p>
-              </div>
-
-              <p className="text-xs text-neutral-500 font-technical pt-2 border-t border-neutral-200/70">
-                {IPSO_OFFICES.registered.purpose}
-              </p>
-            </div>
-
-            {/* Social Media Link */}
-            <div className="p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs flex items-center justify-between">
-              <div className="space-y-0.5">
-                <div className="text-xs font-bold text-neutral-900 font-sans">
-                  Follow IPSO on LinkedIn
-                </div>
-                <div className="text-[11px] text-neutral-500 font-technical">
-                  Official announcements, policy news, and reports
-                </div>
-              </div>
-              <a 
-                href="https://www.linkedin.com/company/ipso-india"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-[#1E5F2F] text-white text-xs font-semibold transition-colors"
-              >
-                <span>LinkedIn</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
             </div>
           </div>
 
           {/* Right Column: Contact / Enquiry Form */}
           <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-white border border-neutral-200 shadow-sm">
-            <div className="mb-8">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-sans">
-                Send an Enquiry
-              </h2>
-            </div>
-
             {status === 'success' ? (
               <div className="p-8 rounded-2xl bg-[#1E5F2F]/5 border border-[#1E5F2F]/20 text-center space-y-4">
                 <div className="w-12 h-12 rounded-full bg-[#1E5F2F] text-white flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-bold text-neutral-900 font-sans">
-                  Message Dispatched
+                  Submitted
                 </h3>
                 <button
                   onClick={handleReset}
@@ -222,7 +146,7 @@ export const Contact: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Full Name
+                      Name
                     </label>
                     <input 
                       type="text" 
@@ -250,7 +174,7 @@ export const Contact: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Official Email
+                      Email
                     </label>
                     <input 
                       type="email" 
@@ -263,18 +187,17 @@ export const Contact: React.FC = () => {
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Nature of Enquiry
+                      Enquiry
                     </label>
                     <select 
                       value={formData.enquiryType}
                       onChange={(e) => setFormData({ ...formData, enquiryType: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     >
-                      <option value="Membership & Onboarding">Membership & Onboarding</option>
-                      <option value="Policy & Working Group Inputs">Policy & Working Group Inputs</option>
-                      <option value="Government & Regulatory Dialogue">Government & Regulatory Dialogue</option>
-                      <option value="Media & Press Inquiries">Media & Press Inquiries</option>
-                      <option value="General Secretariat Enquiries">General Secretariat Enquiries</option>
+                      <option value="Membership">Membership</option>
+                      <option value="Partnership">Partnership</option>
+                      <option value="Government">Government</option>
+                      <option value="Media">Media</option>
                     </select>
                   </div>
                 </div>
@@ -297,7 +220,7 @@ export const Contact: React.FC = () => {
                   disabled={status === 'submitting'}
                   className="w-full py-3.5 px-6 rounded-xl bg-neutral-900 hover:bg-[#1E5F2F] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs"
                 >
-                  <span>{status === 'submitting' ? 'Preparing...' : 'Submit Message to Secretariat'}</span>
+                  <span>{status === 'submitting' ? 'Preparing...' : 'Submit'}</span>
                   <Send className="w-4 h-4" />
                 </button>
               </form>

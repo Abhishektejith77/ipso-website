@@ -115,23 +115,23 @@ export const Footer: React.FC = () => {
                   to="/contact" 
                   className="text-neutral-600 hover:text-[#1E5F2F] transition-colors flex items-center gap-1.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-sm"
                 >
-                  <span className="font-medium">Contact Organisation</span>
+                  <span className="font-medium">Contact Us</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Institutional Contact & Verification (Col 9-12) */}
+          {/* Institutional Contact (Col 9-12) */}
           <div className="md:col-span-4 space-y-4">
             <h3 className="text-xs uppercase tracking-widest text-neutral-800 font-bold font-sans">
-              Official Engagement
+              Secretariat
             </h3>
             <div className="p-4 rounded-xl bg-white/95 border border-neutral-200/90 shadow-[0_2px_8px_rgba(0,0,0,0.03)] space-y-3 text-sm">
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#1E5F2F] shrink-0 mt-0.5" />
                 <span className="text-neutral-700 text-xs font-technical">
-                  IPSO Secretariat · Begumpet, Hyderabad, India
+                  Begumpet, Hyderabad, Telangana
                 </span>
               </div>
               <div className="flex items-start gap-3">

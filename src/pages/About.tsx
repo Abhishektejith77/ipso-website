@@ -25,7 +25,7 @@ export const About: React.FC = () => {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-neutral-900 leading-[1.1] font-sans"
           >
-            About IPSO
+            Who we are
           </motion.h1>
 
           <motion.p 
@@ -45,30 +45,24 @@ export const About: React.FC = () => {
 
       {/* 2. OBJECTIVES */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-neutral-200/80">
-        <div className="max-w-3xl mb-12 space-y-3">
+        <div className="max-w-3xl mb-12">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
             Our objectives
           </h2>
-          <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-            These are IPSO’s objectives as set out in its Memorandum of Association — the authoritative statement of our mandate.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          {ABOUT_CONTENT.objectives.map((obj, idx) => (
+          {ABOUT_CONTENT.objectives.map((text, idx) => (
             <div 
               key={idx}
-              className="p-6 sm:p-8 rounded-2xl bg-[#FBFBFB] border border-neutral-200/90 shadow-2xs hover:border-neutral-300 transition-all flex flex-col justify-between"
+              className="p-6 sm:p-8 rounded-2xl bg-[#FBFBFB] border border-neutral-200/90 shadow-2xs hover:border-neutral-300 transition-all"
             >
               <div className="space-y-4">
                 <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200/80 flex items-center justify-center text-sm font-bold text-[#1E5F2F] font-technical shadow-2xs">
                   0{idx + 1}
                 </div>
-                <h3 className="text-lg font-bold text-neutral-900 font-sans">
-                  {obj.title}
-                </h3>
-                <p className="text-sm text-neutral-600 leading-relaxed font-technical">
-                  {obj.text}
+                <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
+                  {text}
                 </p>
               </div>
             </div>
@@ -96,7 +90,7 @@ export const About: React.FC = () => {
 
       {/* 4. PURPOSE, VISION & MISSION */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-neutral-200/80">
-        <div className="max-w-3xl mb-12 space-y-3">
+        <div className="max-w-3xl mb-12">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
             Purpose, Vision & Mission
           </h2>
@@ -152,7 +146,7 @@ export const About: React.FC = () => {
 
       {/* 5. LEADERSHIP */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-neutral-200/80">
-        <div className="max-w-3xl mb-12 space-y-3">
+        <div className="max-w-3xl mb-12">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
             Leadership
           </h2>
@@ -194,7 +188,7 @@ export const About: React.FC = () => {
       {/* 6. SECRETARIAT */}
       <section className="py-16 md:py-24 bg-[#FBFBFB] border-b border-neutral-200/80">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12 space-y-3">
+          <div className="max-w-3xl mb-12">
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
               Secretariat
             </h2>
@@ -267,7 +261,7 @@ export const About: React.FC = () => {
                 to="/insights"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E5F2F] hover:underline font-technical"
               >
-                <span>Read report</span>
+                <span>Insights & Media</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
