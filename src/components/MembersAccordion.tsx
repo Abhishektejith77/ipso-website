@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Building2, MapPin, ExternalLink } from 'lucide-react';
-import { FOUNDING_MEMBERS, FoundingMember } from '../data/content';
+import { Building2 } from 'lucide-react';
+import { FOUNDING_MEMBERS } from '../data/content';
 
 export const MembersAccordion: React.FC = () => {
   const [isPaused, setIsPaused] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
-  // Calm, readable auto-ticker speed: ~38 seconds for a complete loop
   const TICKER_DURATION = 38;
 
   return (
@@ -21,7 +20,7 @@ export const MembersAccordion: React.FC = () => {
             id="members-section-heading"
             className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-neutral-900 leading-snug sm:leading-tight font-sans"
           >
-            Founding Member Organizations
+            Founding Member Companies
           </h2>
           <p className="text-sm sm:text-base md:text-lg text-neutral-600 leading-relaxed font-technical font-normal max-w-2xl mx-auto">
             IPSO was founded by eleven of India’s leading CRDMO companies to provide a collective voice for the sector.
@@ -53,33 +52,14 @@ export const MembersAccordion: React.FC = () => {
           {[...FOUNDING_MEMBERS, ...FOUNDING_MEMBERS].map((member, index) => (
             <div
               key={`${member.id}-${index}`}
-              className="w-72 sm:w-80 shrink-0 p-5 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs space-y-3"
+              className="w-64 sm:w-72 shrink-0 p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs flex flex-col items-center justify-center text-center gap-4"
             >
-              <div className="space-y-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E5F2F] font-technical">
-                  {member.category}
-                </span>
-                <h3 className="text-base font-bold text-neutral-900 font-sans">
-                  {member.name}
-                </h3>
+              <div className="w-full h-14 rounded-lg bg-[#F7F7F7] border border-dashed border-neutral-200 flex items-center justify-center text-neutral-400">
+                <Building2 className="w-5 h-5 opacity-60" />
               </div>
-              <p className="text-xs text-neutral-600 leading-relaxed font-technical line-clamp-2">
-                {member.description}
-              </p>
-              <div className="pt-2 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-500 font-technical">
-                <span className="flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-neutral-400" />
-                  <span>{member.headquarters.split(',')[0]}</span>
-                </span>
-                <a 
-                  href={member.website} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="text-neutral-700 hover:text-[#1E5F2F]"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
+              <h3 className="text-sm sm:text-base font-bold text-neutral-900 font-sans">
+                {member.name}
+              </h3>
             </div>
           ))}
         </motion.div>

@@ -2,23 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
-  Building2, 
   ArrowRight, 
-  FileCheck2, 
   Target, 
   Compass, 
   Rocket, 
   Scale, 
-  Sparkles, 
-  Users, 
-  Leaf, 
-  TrendingUp, 
-  FileText,
-  ShieldCheck,
-  CheckCircle2,
-  ExternalLink
+  TrendingUp,
+  User
 } from 'lucide-react';
-import { ABOUT_CONTENT, LEADERSHIP, BRAND_INFO } from '../data/content';
+import { ABOUT_CONTENT, LEADERSHIP, SECRETARIAT } from '../data/content';
 
 export const About: React.FC = () => {
   return (
@@ -45,20 +37,17 @@ export const About: React.FC = () => {
             {ABOUT_CONTENT.opening}
           </motion.p>
 
-          <div className="pt-2 flex flex-wrap items-center gap-4 text-xs sm:text-sm text-neutral-600 font-technical">
-            <span className="px-3.5 py-1.5 rounded-md bg-[#1E5F2F]/5 border border-[#1E5F2F]/20 text-[#1E5F2F] font-semibold">
-              {BRAND_INFO.brandLine}
-            </span>
-            <span>{ABOUT_CONTENT.registrationDetail}</span>
-          </div>
+          <p className="text-sm sm:text-base text-neutral-600 leading-relaxed font-technical">
+            {ABOUT_CONTENT.registrationDetail}
+          </p>
         </div>
       </section>
 
-      {/* 2. OBJECTIVES (FROM THE BYE-LAWS) */}
+      {/* 2. OBJECTIVES */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-neutral-200/80">
         <div className="max-w-3xl mb-12 space-y-3">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
-            Our objectives (from the Bye-Laws)
+            Our objectives
           </h2>
           <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
             These are IPSO’s objectives as set out in its Memorandum of Association — the authoritative statement of our mandate.
@@ -111,14 +100,11 @@ export const About: React.FC = () => {
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
             Purpose, Vision & Mission
           </h2>
-          <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-            Approved for public use by the Executive Committee to articulate our institutional commitment.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {/* Purpose */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs flex flex-col justify-between">
+          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs">
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-xl bg-[#F26522]/10 text-[#F26522] flex items-center justify-center">
                 <Target className="w-6 h-6" />
@@ -130,13 +116,10 @@ export const About: React.FC = () => {
                 {ABOUT_CONTENT.purpose}
               </p>
             </div>
-            <div className="pt-6 mt-6 border-t border-neutral-100 text-xs font-technical text-neutral-400">
-              Why IPSO exists
-            </div>
           </div>
 
           {/* Vision */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs flex flex-col justify-between">
+          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs">
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-xl bg-[#1E5F2F]/10 text-[#1E5F2F] flex items-center justify-center">
                 <Compass className="w-6 h-6" />
@@ -148,13 +131,10 @@ export const About: React.FC = () => {
                 {ABOUT_CONTENT.vision}
               </p>
             </div>
-            <div className="pt-6 mt-6 border-t border-neutral-100 text-xs font-technical text-neutral-400">
-              Where IPSO points
-            </div>
           </div>
 
           {/* Mission */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs flex flex-col justify-between">
+          <div className="p-6 sm:p-8 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs">
             <div className="space-y-4">
               <div className="w-12 h-12 rounded-xl bg-neutral-900 text-white flex items-center justify-center">
                 <Rocket className="w-6 h-6" />
@@ -166,86 +146,91 @@ export const About: React.FC = () => {
                 {ABOUT_CONTENT.mission}
               </p>
             </div>
-            <div className="pt-6 mt-6 border-t border-neutral-100 text-xs font-technical text-neutral-400">
-              What IPSO does
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. OUR VALUES */}
-      <section className="py-16 md:py-24 bg-[#FBFBFB] border-b border-neutral-200/80">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12 space-y-3">
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
-              Our values
-            </h2>
-            <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-              Principles guiding how we evaluate policy, build consensus, and speak for the sector.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {ABOUT_CONTENT.values.map((val, idx) => (
-              <div 
-                key={idx}
-                className="p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs space-y-3"
-              >
-                <div className="w-8 h-8 rounded-lg bg-neutral-100 flex items-center justify-center text-[#1E5F2F]">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-                <h3 className="text-base font-bold text-neutral-900 font-sans">
-                  {val.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-technical">
-                  {val.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. LEADERSHIP */}
+      {/* 5. LEADERSHIP */}
       <section className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 border-b border-neutral-200/80">
         <div className="max-w-3xl mb-12 space-y-3">
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
             Leadership
           </h2>
-          <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-            The Executive Committee and Secretariat leading IPSO’s strategy, policy representations, and national initiatives.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {LEADERSHIP.map((leader, idx) => (
             <div 
               key={idx}
-              className="p-6 sm:p-7 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between"
+              className="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm transition-all flex flex-col"
             >
-              <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-neutral-700 font-bold text-lg font-sans">
-                  {leader.name.split(' ').map(n => n[0]).join('')}
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-neutral-900 font-sans">
-                    {leader.name}
-                  </h3>
-                  <p className="text-sm font-semibold text-[#1E5F2F] font-technical mt-0.5">
-                    {leader.role}
-                  </p>
-                  <p className="text-xs text-neutral-500 font-technical">
-                    {leader.company}
-                  </p>
-                </div>
-                {leader.description && (
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-technical pt-2 border-t border-neutral-100">
-                    {leader.description}
-                  </p>
+              <div className="w-full aspect-square rounded-xl bg-[#F5F5F5] border border-neutral-200/80 overflow-hidden flex items-center justify-center mb-5">
+                {leader.image ? (
+                  <img 
+                    src={leader.image} 
+                    alt={leader.name} 
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <User className="w-12 h-12 text-neutral-300" />
                 )}
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-neutral-900 font-sans">
+                  {leader.name}
+                </h3>
+                <p className="text-sm font-semibold text-[#1E5F2F] font-technical mt-0.5">
+                  {leader.role}
+                </p>
+                <p className="text-xs text-neutral-500 font-technical mt-0.5">
+                  {leader.company}
+                </p>
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* 6. SECRETARIAT */}
+      <section className="py-16 md:py-24 bg-[#FBFBFB] border-b border-neutral-200/80">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-12 space-y-3">
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-neutral-900 font-sans">
+              Secretariat
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            {SECRETARIAT.map((member, idx) => (
+              <div 
+                key={idx}
+                className="p-5 sm:p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm transition-all flex flex-col"
+              >
+                <div className="w-full aspect-square rounded-xl bg-[#F5F5F5] border border-neutral-200/80 overflow-hidden flex items-center justify-center mb-5">
+                  {member.image ? (
+                    <img 
+                      src={member.image} 
+                      alt={member.name} 
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <User className="w-12 h-12 text-neutral-300" />
+                  )}
+                </div>
+                <div>
+                  <h3 className="text-lg font-bold text-neutral-900 font-sans">
+                    {member.name}
+                  </h3>
+                  <p className="text-sm font-semibold text-[#1E5F2F] font-technical mt-0.5">
+                    {member.role}
+                  </p>
+                  <p className="text-xs text-neutral-500 font-technical mt-0.5">
+                    {member.company}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -264,10 +249,6 @@ export const About: React.FC = () => {
             <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
               {ABOUT_CONTENT.governance}
             </p>
-            <div className="pt-4 flex items-center gap-2 text-xs font-semibold text-[#1E5F2F] font-technical">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Telangana Societies Registration Act, 2001 (Reg. No. 1138 of 2025)</span>
-            </div>
           </div>
 
           {/* CRDMO Ecosystem */}
@@ -281,10 +262,7 @@ export const About: React.FC = () => {
             <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
               {ABOUT_CONTENT.ecosystem}
             </p>
-            <div className="pt-4 flex items-center justify-between border-t border-neutral-100">
-              <span className="text-xs text-neutral-500 font-technical">
-                Source: BCG × IPSO "Unleashing the Tiger" (2025)
-              </span>
+            <div className="pt-4 flex items-center justify-end border-t border-neutral-100">
               <Link 
                 to="/insights"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E5F2F] hover:underline font-technical"

@@ -142,32 +142,30 @@ export const LEADERSHIP: LeadershipMember[] = [
   {
     name: "Manni Kantipudi",
     role: "Co-President",
-    company: "Aragen Life Sciences",
-    description: "Executive leadership guiding sector strategy and academic-industry alignment."
+    company: "Aragen Life Sciences"
   },
   {
     name: "Siddharth Mittal",
     role: "Co-President",
-    company: "Syngene International",
-    description: "Leading policy dialogue and global positioning for Indian CRDMO capabilities."
+    company: "Syngene International"
   },
   {
     name: "Vamshi Maddipatla",
     role: "Secretary",
-    company: "Laxai Life Sciences",
-    description: "Overseeing institutional collaboration and member governance."
+    company: "Laxai Life Sciences"
   },
   {
     name: "Sivaramakrishna Chittor",
     role: "Treasurer",
-    company: "Sai Life Sciences",
-    description: "Managing association resources, budgeting, and statutory compliance."
-  },
+    company: "Sai Life Sciences"
+  }
+];
+
+export const SECRETARIAT: LeadershipMember[] = [
   {
     name: "Mergu Narender",
     role: "Director, Secretariat",
-    company: "IPSO",
-    description: "Leading day-to-day operations, committee coordination, and stakeholder liaison."
+    company: "IPSO"
   }
 ];
 

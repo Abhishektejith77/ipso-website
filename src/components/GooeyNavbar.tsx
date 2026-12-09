@@ -241,9 +241,6 @@ export const GooeyNavbar: React.FC = () => {
 
               {/* Bottom Quick Info */}
               <div className="pt-4 sm:pt-6 border-t border-neutral-100 bg-[#FBFBFB] -mx-5 -mb-5 p-5 sm:-mx-6 sm:-mb-6 sm:p-6 rounded-b-2xl sm:rounded-b-3xl space-y-2">
-                <p className="text-[11px] uppercase tracking-wider text-neutral-400 font-semibold font-technical">
-                  Indian Science. Global Impact.
-                </p>
                 <p className="text-xs text-neutral-600 font-technical leading-relaxed">
                   Innovative Pharmaceutical Services Organisation representing India's CRDMO ecosystem.
                 </p>

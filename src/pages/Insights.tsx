@@ -152,11 +152,6 @@ export const Insights: React.FC = () => {
                   {rep.summary}
                 </p>
               </div>
-
-              <div className="pt-5 mt-5 border-t border-neutral-200/80 flex items-center justify-between text-xs font-technical text-neutral-500">
-                <span>Engagement Body:</span>
-                <span className="font-semibold text-neutral-800">{rep.department}</span>
-              </div>
             </div>
           ))}
         </div>

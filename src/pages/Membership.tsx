@@ -207,13 +207,10 @@ export const Membership: React.FC = () => {
 
           {/* Form Card */}
           <div className="max-w-3xl mx-auto p-6 sm:p-10 rounded-3xl bg-white border border-neutral-200 shadow-sm">
-            <div className="space-y-2 mb-8">
+            <div className="mb-8">
               <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 font-sans">
                 Membership Expression of Interest
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-600 font-technical">
-                Submissions are received directly by the IPSO Secretariat ({IPSO_OFFICES.contact.email}). We aim to respond within three working days.
-              </p>
             </div>
 
             {submitted ? (
@@ -224,9 +221,6 @@ export const Membership: React.FC = () => {
                 <h4 className="text-lg font-bold text-neutral-900 font-sans">
                   Expression of Interest Ready
                 </h4>
-                <p className="text-sm text-neutral-600 font-technical max-w-md mx-auto">
-                  Your email client has been prepared with your application details to {IPSO_OFFICES.contact.email}. You may also reach out directly to the Secretariat.
-                </p>
                 <button
                   onClick={() => setSubmitted(false)}
                   className="px-4 py-2 text-xs font-semibold text-[#1E5F2F] hover:underline font-technical"
@@ -239,29 +233,27 @@ export const Membership: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Company Name *
+                      Company Name
                     </label>
                     <input 
                       type="text" 
                       required
-                      placeholder="e.g. Acme Life Sciences Ltd"
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Contact Name *
+                      Contact Name
                     </label>
                     <input 
                       type="text" 
                       required
-                      placeholder="e.g. Dr. Jane Doe"
                       value={formData.contactName}
                       onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
                 </div>
@@ -269,29 +261,27 @@ export const Membership: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Role / Designation *
+                      Role
                     </label>
                     <input 
                       type="text" 
                       required
-                      placeholder="e.g. Managing Director / VP Strategy"
                       value={formData.role}
                       onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Work Email *
+                      Work Email
                     </label>
                     <input 
                       type="email" 
                       required
-                      placeholder="name@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
                 </div>
@@ -299,45 +289,43 @@ export const Membership: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Company Website *
+                      Company Website
                     </label>
                     <input 
                       type="url" 
                       required
-                      placeholder="https://www.example.com"
                       value={formData.website}
                       onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Which best describes you? *
+                      Which best describes you?
                     </label>
                     <select 
                       value={formData.category}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     >
-                      <option value="CRDMO company">CRDMO company (Operating entity)</option>
-                      <option value="Ecosystem organisation">Ecosystem organisation (Vendor / Partner / Academia)</option>
-                      <option value="Not sure">Not sure (Need Secretariat Guidance)</option>
+                      <option value="CRDMO company">CRDMO company</option>
+                      <option value="Ecosystem organisation">Ecosystem organisation</option>
+                      <option value="Not sure">Not sure</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                    One line on your interest in IPSO *
+                    One line on your interest in IPSO
                   </label>
                   <textarea 
                     rows={2}
                     required
-                    placeholder="Briefly state your core interest (e.g. policy working groups, supply chain collaboration)..."
                     value={formData.interest}
                     onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical resize-none"
                   />
                 </div>
 
@@ -361,48 +349,23 @@ export const Membership: React.FC = () => {
             Our Members
           </h2>
           <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-            IPSO was founded by eleven of India’s leading CRDMO companies, confirmed in public launch coverage at BioAsia 2025.
+            IPSO was founded by eleven of India’s leading CRDMO companies.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
           {FOUNDING_MEMBERS.map((member) => (
             <div 
               key={member.id}
-              className="p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm hover:border-neutral-300 transition-all flex flex-col justify-between"
+              className="p-6 rounded-2xl bg-white border border-neutral-200/90 shadow-2xs hover:shadow-sm hover:border-[#1E5F2F]/40 transition-all flex flex-col items-center justify-center text-center gap-4"
             >
-              <div className="space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E5F2F] font-technical">
-                      {member.category}
-                    </span>
-                    <h3 className="text-lg font-bold text-neutral-900 font-sans">
-                      {member.name}
-                    </h3>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed font-technical">
-                  {member.description}
-                </p>
-
-                <div className="pt-2 text-xs text-neutral-500 font-technical">
-                  <span className="text-neutral-400">Headquarters / Hub:</span> {member.headquarters}
-                </div>
+              <div className="w-full h-16 rounded-lg bg-[#F7F7F7] border border-dashed border-neutral-200 flex items-center justify-center text-neutral-400">
+                <Building2 className="w-6 h-6 opacity-60" />
               </div>
 
-              <div className="pt-4 mt-4 border-t border-neutral-100 flex items-center justify-end">
-                <a 
-                  href={member.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-700 hover:text-[#1E5F2F] transition-colors font-technical"
-                >
-                  <span>Visit website</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
+              <h3 className="text-sm sm:text-base font-bold text-neutral-900 font-sans">
+                {member.name}
+              </h3>
             </div>
           ))}
         </div>

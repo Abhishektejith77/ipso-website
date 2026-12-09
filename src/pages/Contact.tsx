@@ -196,13 +196,10 @@ export const Contact: React.FC = () => {
 
           {/* Right Column: Contact / Enquiry Form */}
           <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-white border border-neutral-200 shadow-sm">
-            <div className="space-y-2 mb-8">
+            <div className="mb-8">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-sans">
                 Send an Enquiry
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-600 font-technical">
-                Your message is routed directly to Mergu Narender, Director, Secretariat ({IPSO_OFFICES.contact.email}).
-              </p>
             </div>
 
             {status === 'success' ? (
@@ -213,9 +210,6 @@ export const Contact: React.FC = () => {
                 <h3 className="text-lg font-bold text-neutral-900 font-sans">
                   Message Dispatched
                 </h3>
-                <p className="text-sm text-neutral-600 font-technical max-w-md mx-auto">
-                  Your enquiry has been prepared for dispatch to {IPSO_OFFICES.contact.email}. The Secretariat will review your correspondence within three working days.
-                </p>
                 <button
                   onClick={handleReset}
                   className="px-4 py-2 text-xs font-semibold text-[#1E5F2F] hover:underline font-technical"
@@ -228,29 +222,27 @@ export const Contact: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Full Name *
+                      Full Name
                     </label>
                     <input 
                       type="text" 
                       required
-                      placeholder="e.g. Dr. Rajesh Kumar"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Organisation / Affiliation *
+                      Organisation
                     </label>
                     <input 
                       type="text" 
                       required
-                      placeholder="e.g. Innovator Pharma Inc"
                       value={formData.organisation}
                       onChange={(e) => setFormData({ ...formData, organisation: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
                 </div>
@@ -258,21 +250,20 @@ export const Contact: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Official Email *
+                      Official Email
                     </label>
                     <input 
                       type="email" 
                       required
-                      placeholder="name@organisation.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                      Nature of Enquiry *
+                      Nature of Enquiry
                     </label>
                     <select 
                       value={formData.enquiryType}
@@ -290,15 +281,14 @@ export const Contact: React.FC = () => {
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-neutral-800 font-sans block">
-                    Message Details *
+                    Message
                   </label>
                   <textarea 
                     rows={4}
                     required
-                    placeholder="Please specify the context of your enquiry or proposal..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200 text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical resize-none"
                   />
                 </div>
 

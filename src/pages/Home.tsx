@@ -171,23 +171,6 @@ export const Home: React.FC = () => {
                   <span>{HERO_CONTENT.buttons.secondary}</span>
                 </Link>
               </motion.div>
-
-              {/* Credential Ribbon */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.35 }}
-                className="pt-4 sm:pt-5 border-t border-neutral-200/80 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-y-2 gap-x-5 text-xs text-neutral-600 font-technical text-center w-full"
-              >
-                <div className="flex items-center gap-1.5 font-medium text-[#1E5F2F]">
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>INDIAN SCIENCE. GLOBAL IMPACT.</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-neutral-400" />
-                  <span>Non-commercial representative body</span>
-                </div>
-              </motion.div>
             </div>
 
             {/* Right Column: Single Large Hero Showcase Container (Matching Wireframe Scale & Proportion) */}
@@ -373,35 +356,18 @@ export const Home: React.FC = () => {
           {/* 11 Member Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
             {FOUNDING_MEMBERS.map((member) => (
-              <a
+              <div
                 key={member.id}
-                href={member.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-5 rounded-xl sm:rounded-2xl bg-white border border-neutral-200/90 hover:border-[#1E5F2F]/40 shadow-2xs hover:shadow-sm transition-all duration-200 flex flex-col justify-between group"
+                className="p-6 rounded-xl sm:rounded-2xl bg-white border border-neutral-200/90 hover:border-[#1E5F2F]/40 shadow-2xs hover:shadow-sm transition-all duration-200 flex flex-col items-center justify-center text-center gap-4"
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#1E5F2F] font-technical">
-                      Founding Member
-                    </span>
-                    <ExternalLink className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#1E5F2F] transition-colors" />
-                  </div>
-                  
-                  <h4 className="text-base font-bold text-neutral-900 font-sans group-hover:text-[#1E5F2F] transition-colors">
-                    {member.name}
-                  </h4>
-
-                  <p className="text-xs text-neutral-600 font-technical leading-relaxed line-clamp-2">
-                    {member.description}
-                  </p>
+                <div className="w-full h-16 rounded-lg bg-[#F7F7F7] border border-dashed border-neutral-200 flex items-center justify-center text-neutral-400">
+                  <Building2 className="w-6 h-6 opacity-60" />
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-neutral-100 flex items-center gap-1.5 text-[11px] text-neutral-500 font-technical">
-                  <MapPin className="w-3 h-3 text-[#F26522] shrink-0" />
-                  <span className="truncate">{member.headquarters}</span>
-                </div>
-              </a>
+                <h4 className="text-sm sm:text-base font-bold text-neutral-900 font-sans">
+                  {member.name}
+                </h4>
+              </div>
             ))}
 
             {/* Become a Member Invitation Card */}
@@ -454,12 +420,6 @@ export const Home: React.FC = () => {
               <p className="text-xs sm:text-sm md:text-base text-neutral-300 font-technical leading-relaxed max-w-2xl">
                 Produced in partnership with the Boston Consulting Group (BCG), this definitive white paper projects the Indian CRDMO industry has the potential to grow from around USD 3–3.5 billion today to <strong className="text-white font-semibold">USD 22–25 billion by 2035</strong> (~15% CAGR), positioning India as an indispensable global engine in pharmaceutical research and manufacturing.
               </p>
-
-              <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-neutral-400 font-technical">
-                <div>Source: BCG × IPSO Report (BioAsia 2025)</div>
-                <div>·</div>
-                <div>Authoritative Market Baseline</div>
-              </div>
             </div>
 
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 justify-center">

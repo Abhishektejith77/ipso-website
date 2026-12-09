@@ -45,11 +45,6 @@ export const Footer: React.FC = () => {
               />
             </Link>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#1E5F2F]/5 border border-[#1E5F2F]/15 text-xs font-semibold tracking-wider text-[#1E5F2F] font-technical">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#1E5F2F]" />
-              <span>{BRAND_INFO.brandLine}</span>
-            </div>
-
             <p className="text-sm text-neutral-600 leading-relaxed max-w-md font-technical">
               {BRAND_INFO.footerDescription}
             </p>
@@ -148,15 +143,7 @@ export const Footer: React.FC = () => {
                   director@ipso.in
                 </a>
               </div>
-              <div className="pt-2 border-t border-neutral-100 flex items-center gap-2 text-xs text-neutral-600 font-technical">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#1E5F2F]" />
-                <span>Evidence-conscious industry body</span>
-              </div>
             </div>
-
-            <p className="text-xs text-neutral-500 leading-relaxed font-technical">
-              IPSO is an industry representative body for India's CRDMO ecosystem, not a direct commercial service provider.
-            </p>
           </div>
         </div>
 
@@ -170,7 +157,6 @@ export const Footer: React.FC = () => {
             © {new Date().getFullYear()} IPSO — Innovative Pharmaceutical Services Organisation. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <span className="text-white/90 font-medium drop-shadow-xs">Indian Science. Global Impact.</span>
             <Link 
               to="/contact" 
               className="text-white hover:text-white/80 font-semibold underline underline-offset-4 decoration-white/50 hover:decoration-white transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-xs"
