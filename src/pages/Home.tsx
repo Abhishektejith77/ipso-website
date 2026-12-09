@@ -117,15 +117,15 @@ export const Home: React.FC = () => {
         <HeroPixelCanvas />
 
         <div className="max-w-7xl mx-auto w-full relative z-10 my-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
             
             {/* Left Column */}
-            <div className="lg:col-span-5 space-y-4 sm:space-y-5 lg:space-y-6 text-left flex flex-col items-start">
+            <div className="lg:col-span-5 text-left flex flex-col items-start">
               <motion.h1
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-                className="text-2xl sm:text-3xl lg:text-[34px] xl:text-[40px] font-semibold tracking-tight text-neutral-900 leading-[1.14] font-sans"
+                className="text-[28px] sm:text-[32px] lg:text-[34px] xl:text-[38px] font-semibold tracking-[-0.02em] text-neutral-900 leading-[1.2] [text-wrap:balance] font-sans"
               >
                 {HERO_CONTENT.headline}
               </motion.h1>
@@ -134,7 +134,7 @@ export const Home: React.FC = () => {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="text-base sm:text-lg text-neutral-800 font-normal leading-relaxed font-sans"
+                className="mt-4 text-base sm:text-[17px] text-neutral-800 font-normal leading-[1.55] max-w-[46ch] font-sans"
               >
                 {HERO_CONTENT.subline}
               </motion.p>
@@ -143,7 +143,7 @@ export const Home: React.FC = () => {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="text-sm text-neutral-600 leading-relaxed font-normal font-technical"
+                className="mt-6 text-sm sm:text-[15px] text-neutral-600 leading-[1.6] font-normal max-w-[48ch] font-technical"
               >
                 {HERO_CONTENT.introParagraph}
               </motion.p>
@@ -152,7 +152,7 @@ export const Home: React.FC = () => {
                 initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto"
+                className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto"
               >
                 <Link
                   to={HERO_CONTENT.buttons.primaryLink}
@@ -178,7 +178,7 @@ export const Home: React.FC = () => {
               transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7 w-full mt-2 sm:mt-0"
             >
-              <div className="relative overflow-hidden rounded-2xl bg-neutral-950 border border-black/10 shadow-[0_12px_32px_rgba(0,0,0,0.10)] flex flex-col justify-end min-h-[380px] sm:aspect-[16/10] lg:aspect-auto lg:h-[510px] xl:h-[550px] 2xl:h-[590px]">
+              <div className="relative overflow-hidden rounded-2xl bg-neutral-950 border border-black/10 shadow-[0_12px_32px_rgba(0,0,0,0.10)] flex flex-col justify-end min-h-[380px] sm:aspect-[16/10] lg:aspect-auto lg:h-[460px] xl:h-[500px] 2xl:h-[540px]">
                 
                 <div className="absolute inset-0 w-full h-full overflow-hidden">
                   <AnimatePresence mode="wait">
