@@ -105,8 +105,8 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Legal bottom bar */}
-        <div className="mt-10 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#B9D2BF] font-technical text-center sm:text-left">
-          <span>© {new Date().getFullYear()} {BRAND_INFO.fullName} ({BRAND_INFO.name})</span>
+        <div className="mt-10 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#B9D2BF] font-technical text-center sm:text-left pr-0 sm:pr-14 lg:pr-0">
+          <span>© {new Date().getFullYear()} {BRAND_INFO.name} — {BRAND_INFO.fullName}</span>
           <div className="flex items-center gap-5">
             <Link to="/about#governance" className="hover:text-white transition-colors">
               Governance

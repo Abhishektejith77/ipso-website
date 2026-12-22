@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Send, Check } from 'lucide-react';
+import { SelectField } from '../components/SelectField';
 import { IPSO_OFFICES } from '../data/content';
 
 interface FormData {
@@ -159,18 +160,12 @@ export const Contact: React.FC = () => {
                       <label htmlFor="contact-enquiry" className="text-sm font-semibold text-neutral-900 font-sans block">
                         Enquiry about
                       </label>
-                      <select
+                      <SelectField
                         id="contact-enquiry"
                         value={formData.enquiryType}
-                        onChange={(e) => setFormData({ ...formData, enquiryType: e.target.value })}
-                        className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical cursor-pointer"
-                      >
-                        <option value="Membership">Membership</option>
-                        <option value="Partnership">Partnership</option>
-                        <option value="Government">Government</option>
-                        <option value="Media">Media</option>
-                        <option value="Other">Other</option>
-                      </select>
+                        options={['Membership', 'Partnership', 'Government', 'Media', 'Other']}
+                        onChange={(val) => setFormData({ ...formData, enquiryType: val })}
+                      />
                     </div>
                   </div>
 

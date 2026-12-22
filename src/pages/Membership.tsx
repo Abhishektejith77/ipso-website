@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Check, Mail, Send } from 'lucide-react';
+import { Check, Clock, FileCheck2, Mail, Send } from 'lucide-react';
+import { SelectField } from '../components/SelectField';
 import {
   FOUNDING_MEMBERS,
   MEMBERSHIP_CATEGORY_ROWS,
@@ -85,18 +86,18 @@ export const Membership: React.FC = () => {
             Two membership categories
           </h2>
 
-          {/* Responsive comparison table: stacked cards on mobile, table on sm+ */}
-          <div className="overflow-x-auto">
+          {/* Responsive comparison table wrapped in crisp container */}
+          <div className="rounded-2xl border border-black/[0.08] bg-white overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.02)]">
             <table className="w-full border-collapse text-sm sm:text-base">
-              <thead className="hidden sm:table-header-group border-b border-black/[0.1]">
+              <thead className="hidden sm:table-header-group bg-[#F4F8F5] border-b border-[#1E5F2F]/15">
                 <tr>
-                  <th className="text-left py-3.5 pr-4 text-xs sm:text-sm font-semibold text-neutral-500 font-technical">
+                  <th className="text-left py-3.5 px-6 text-xs sm:text-sm font-semibold text-[#1E5F2F] font-technical w-48">
                     Category
                   </th>
-                  <th className="text-left py-3.5 px-4 text-xs sm:text-sm font-semibold text-neutral-500 font-technical">
+                  <th className="text-left py-3.5 px-5 text-xs sm:text-sm font-semibold text-neutral-700 font-technical">
                     Who it is for
                   </th>
-                  <th className="text-left py-3.5 pl-4 text-xs sm:text-sm font-semibold text-neutral-500 font-technical">
+                  <th className="text-left py-3.5 px-6 text-xs sm:text-sm font-semibold text-neutral-700 font-technical">
                     Rights
                   </th>
                 </tr>
@@ -105,18 +106,20 @@ export const Membership: React.FC = () => {
                 {MEMBERSHIP_CATEGORY_ROWS.map((row) => (
                   <tr
                     key={row.id}
-                    className="block sm:table-row py-4 sm:py-0"
+                    className="block sm:table-row p-5 sm:p-0 hover:bg-[#FAFAFA] transition-colors"
                   >
-                    <td className="block sm:table-cell py-1 sm:py-4 sm:pr-4 font-semibold text-neutral-900 font-sans align-top whitespace-nowrap">
-                      {row.category}
+                    <td className="block sm:table-cell pb-2 sm:py-5 sm:px-6 font-semibold text-neutral-900 font-sans align-top whitespace-nowrap">
+                      <span className="inline-block px-3 py-1 rounded-full bg-[#EAF3EC] text-[#1E5F2F] text-xs sm:text-sm font-semibold">
+                        {row.category}
+                      </span>
                     </td>
-                    <td className="block sm:table-cell py-1 sm:py-4 sm:px-4 text-neutral-700 font-technical align-top">
+                    <td className="block sm:table-cell py-1.5 sm:py-5 sm:px-5 text-neutral-700 font-technical align-top">
                       <span className="block sm:hidden text-xs font-semibold text-neutral-500 mb-0.5">
                         Who it is for
                       </span>
                       {row.whoFor}
                     </td>
-                    <td className="block sm:table-cell py-1 sm:py-4 sm:pl-4 text-neutral-700 font-technical align-top">
+                    <td className="block sm:table-cell pt-1.5 sm:py-5 sm:px-6 text-neutral-700 font-technical align-top">
                       <span className="block sm:hidden text-xs font-semibold text-neutral-500 mb-0.5">
                         Rights
                       </span>
@@ -133,7 +136,7 @@ export const Membership: React.FC = () => {
               <h3 className="text-lg sm:text-xl font-semibold text-neutral-900 font-sans">
                 Core Member eligibility
               </h3>
-              <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-neutral-700 font-technical">
+              <ul className="list-disc pl-5 space-y-2 text-sm sm:text-base text-neutral-700 font-technical leading-relaxed">
                 {MEMBERSHIP_CONTENT.coreEligibility.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -151,7 +154,7 @@ export const Membership: React.FC = () => {
               <div className="pt-1 flex flex-wrap gap-2.5">
                 <a
                   href={`mailto:${IPSO_OFFICES.contact.email}?subject=Request%20Membership%20%26%20Fee%20Schedule%20and%20Form%20A`}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#1E5F2F] text-[#1E5F2F] hover:bg-[#EAF3EC] text-xs sm:text-sm font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#1E5F2F] text-[#1E5F2F] hover:bg-[#EAF3EC] text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <Mail className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                   <span>Request Fee Schedule & Form A</span>
@@ -174,7 +177,7 @@ export const Membership: React.FC = () => {
             {MEMBERSHIP_CONTENT.steps.map((step, idx) => (
               <li
                 key={step.title}
-                className="p-5 rounded-2xl bg-white border border-[#FBC8B4]/70 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                className="p-5 rounded-2xl bg-white border border-[#FBC8B4]/70 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col"
               >
                 <span className="w-8 h-8 rounded-full bg-[#1E5F2F] text-white font-bold text-sm inline-flex items-center justify-center mb-3 font-sans">
                   {idx + 1}
@@ -189,145 +192,175 @@ export const Membership: React.FC = () => {
             ))}
           </ol>
 
-          {/* Form Card */}
-          <div className="max-w-3xl p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
-            <h3 className="text-lg sm:text-xl font-semibold text-neutral-900 font-sans mb-5">
-              Membership enquiry
-            </h3>
+          {/* Balanced 2-Column Layout: Form Card Left + Secretariat Guidance Right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+              <h3 className="text-lg sm:text-xl font-semibold text-neutral-900 font-sans mb-5">
+                Membership enquiry
+              </h3>
 
-            {submitted ? (
-              <div className="p-6 rounded-xl bg-[#EAF3EC] border border-[#1E5F2F] text-center space-y-3">
-                <div className="w-10 h-10 rounded-full bg-[#1E5F2F] text-white flex items-center justify-center mx-auto">
-                  <Check className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
+              {submitted ? (
+                <div className="p-6 rounded-xl bg-[#EAF3EC] border border-[#1E5F2F] text-center space-y-3">
+                  <div className="w-10 h-10 rounded-full bg-[#1E5F2F] text-white flex items-center justify-center mx-auto">
+                    <Check className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
+                  </div>
+                  <p className="text-sm sm:text-base text-neutral-800 font-technical">
+                    Thank you. Your email client should open to send your enquiry to {IPSO_OFFICES.contact.email}. {IPSO_OFFICES.contact.responseTarget}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="text-xs sm:text-sm font-semibold text-[#1E5F2F] hover:underline font-technical cursor-pointer"
+                  >
+                    Submit another enquiry
+                  </button>
                 </div>
-                <p className="text-sm sm:text-base text-neutral-800 font-technical">
-                  Thank you. Your email client should open to send your enquiry to {IPSO_OFFICES.contact.email}. {IPSO_OFFICES.contact.responseTarget}
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label htmlFor="member-company" className="text-sm font-semibold text-neutral-900 font-sans block">
+                        Company
+                      </label>
+                      <input
+                        id="member-company"
+                        type="text"
+                        required
+                        autoComplete="organization"
+                        value={formData.company}
+                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                        className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label htmlFor="member-contact" className="text-sm font-semibold text-neutral-900 font-sans block">
+                        Contact name
+                      </label>
+                      <input
+                        id="member-contact"
+                        type="text"
+                        required
+                        autoComplete="name"
+                        value={formData.contactName}
+                        onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
+                        className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label htmlFor="member-role" className="text-sm font-semibold text-neutral-900 font-sans block">
+                        Role
+                      </label>
+                      <input
+                        id="member-role"
+                        type="text"
+                        required
+                        value={formData.role}
+                        onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                        className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label htmlFor="member-email" className="text-sm font-semibold text-neutral-900 font-sans block">
+                        Work email
+                      </label>
+                      <input
+                        id="member-email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label htmlFor="member-website" className="text-sm font-semibold text-neutral-900 font-sans block">
+                        Website
+                      </label>
+                      <input
+                        id="member-website"
+                        type="url"
+                        placeholder="https://"
+                        value={formData.website}
+                        onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                        className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label htmlFor="member-category" className="text-sm font-semibold text-neutral-900 font-sans block">
+                        Which best describes you?
+                      </label>
+                      <SelectField
+                        id="member-category"
+                        value={formData.category}
+                        options={['CRDMO company', 'Ecosystem organisation', 'Not sure']}
+                        onChange={(val) => setFormData({ ...formData, category: val })}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label htmlFor="member-interest" className="text-sm font-semibold text-neutral-900 font-sans block">
+                      One line on your interest
+                    </label>
+                    <textarea
+                      id="member-interest"
+                      rows={2}
+                      required
+                      value={formData.interest}
+                      onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
+                      className="w-full p-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="h-11 px-6 rounded-xl bg-[#1E5F2F] hover:bg-[#174A22] text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span>Send enquiry</span>
+                    <Send className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                  </button>
+                </form>
+              )}
+            </div>
+
+            <div className="lg:col-span-5 space-y-4">
+              <div className="p-6 rounded-2xl bg-white border border-[#FBC8B4]/70 shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-3">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#B83F0A] bg-[#FDF5F0] px-3 py-1 rounded-full font-technical">
+                  <FileCheck2 className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <span>Application Review</span>
+                </div>
+                <h3 className="text-lg font-semibold text-neutral-900 font-sans">
+                  What happens next
+                </h3>
+                <p className="text-sm text-neutral-600 font-technical leading-relaxed">
+                  The IPSO Secretariat reviews every expression of interest to confirm eligibility under Core or Associate Membership before issuing Form A and the supporting documentation checklist.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="text-xs sm:text-sm font-semibold text-[#1E5F2F] hover:underline font-technical cursor-pointer"
-                >
-                  Submit another enquiry
-                </button>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="member-company" className="text-sm font-semibold text-neutral-900 font-sans block">
-                      Company
-                    </label>
-                    <input
-                      id="member-company"
-                      type="text"
-                      required
-                      autoComplete="organization"
-                      value={formData.company}
-                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                      className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label htmlFor="member-contact" className="text-sm font-semibold text-neutral-900 font-sans block">
-                      Contact name
-                    </label>
-                    <input
-                      id="member-contact"
-                      type="text"
-                      required
-                      autoComplete="name"
-                      value={formData.contactName}
-                      onChange={(e) => setFormData({ ...formData, contactName: e.target.value })}
-                      className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
-                    />
-                  </div>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="member-role" className="text-sm font-semibold text-neutral-900 font-sans block">
-                      Role
-                    </label>
-                    <input
-                      id="member-role"
-                      type="text"
-                      required
-                      value={formData.role}
-                      onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                      className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label htmlFor="member-email" className="text-sm font-semibold text-neutral-900 font-sans block">
-                      Work email
-                    </label>
-                    <input
-                      id="member-email"
-                      type="email"
-                      required
-                      autoComplete="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
-                    />
-                  </div>
+              <div className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-2.5">
+                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-900 font-sans">
+                  <Mail className="w-4 h-4 text-[#1E5F2F]" strokeWidth={1.5} aria-hidden="true" />
+                  <span>Direct Secretariat Desk</span>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label htmlFor="member-website" className="text-sm font-semibold text-neutral-900 font-sans block">
-                      Website
-                    </label>
-                    <input
-                      id="member-website"
-                      type="url"
-                      placeholder="https://"
-                      value={formData.website}
-                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                      className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical"
-                    />
-                  </div>
-                  <div className="space-y-1.5">
-                    <label htmlFor="member-category" className="text-sm font-semibold text-neutral-900 font-sans block">
-                      Which best describes you?
-                    </label>
-                    <select
-                      id="member-category"
-                      value={formData.category}
-                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                      className="w-full h-11 px-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 bg-white focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical cursor-pointer"
-                    >
-                      <option value="CRDMO company">CRDMO company</option>
-                      <option value="Ecosystem organisation">Ecosystem organisation</option>
-                      <option value="Not sure">Not sure</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label htmlFor="member-interest" className="text-sm font-semibold text-neutral-900 font-sans block">
-                    One line on your interest
-                  </label>
-                  <textarea
-                    id="member-interest"
-                    rows={2}
-                    required
-                    value={formData.interest}
-                    onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                    className="w-full p-3.5 rounded-xl border border-black/20 text-base sm:text-sm text-neutral-900 focus:outline-none focus:ring-2 focus:ring-[#1E5F2F] font-technical resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="h-11 px-6 rounded-xl bg-[#1E5F2F] hover:bg-[#174A22] text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                <a
+                  href={`mailto:${IPSO_OFFICES.contact.email}`}
+                  className="inline-block text-sm font-medium text-[#1E5F2F] hover:underline font-technical"
                 >
-                  <span>Send enquiry</span>
-                  <Send className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                </button>
-              </form>
-            )}
+                  {IPSO_OFFICES.contact.email}
+                </a>
+                <div className="flex items-center gap-2 text-xs text-neutral-500 font-technical pt-1">
+                  <Clock className="w-3.5 h-3.5 text-neutral-400" strokeWidth={1.5} aria-hidden="true" />
+                  <span>{IPSO_OFFICES.contact.responseTarget}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -348,7 +381,7 @@ export const Membership: React.FC = () => {
             {FOUNDING_MEMBERS.map((member) => (
               <div
                 key={member.id}
-                className="p-5 rounded-2xl bg-white border border-white/15 flex flex-col gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+                className="p-5 rounded-2xl bg-white border border-white/15 hover:border-[#72B164] transition-colors flex flex-col gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
               >
                 <div className="w-11 h-11 rounded-xl bg-[#EAF3EC] text-[#1E5F2F] font-bold text-sm font-sans flex items-center justify-center mb-1.5">
                   {member.initials}
@@ -356,7 +389,7 @@ export const Membership: React.FC = () => {
                 <b className="text-sm sm:text-base font-semibold text-neutral-900 font-sans leading-snug">
                   {member.name}
                 </b>
-                <span className="text-xs text-neutral-500 font-technical">
+                <span className="text-xs text-neutral-500 font-technical mt-auto pt-1">
                   Founding member · Core
                 </span>
               </div>
@@ -378,10 +411,12 @@ export const Membership: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {COMMITTEES.map((committee) => (
+            {COMMITTEES.map((committee, idx) => (
               <div
                 key={committee.id}
-                className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03)] space-y-2"
+                className={`p-6 rounded-2xl bg-white border border-black/[0.08] border-t-2 ${
+                  idx === 1 ? 'border-t-[#F26522]/60' : 'border-t-[#1E5F2F]/60'
+                } shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col space-y-2`}
               >
                 <h3 className="text-lg font-semibold text-neutral-900 font-sans leading-snug">
                   {committee.name}

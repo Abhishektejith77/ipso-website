@@ -65,6 +65,18 @@ export interface CommitteeItem {
   summary: string;
 }
 
+export interface EventItem {
+  id: string;
+  status: 'Upcoming' | 'Past Convening';
+  category: string;
+  date: string;
+  location: string;
+  title: string;
+  summary: string;
+  featured?: boolean;
+  link?: string;
+}
+
 export const BRAND_INFO = {
   name: "IPSO",
   fullName: "Innovative Pharmaceutical Services Organisation",
@@ -459,3 +471,58 @@ export const IPSO_OFFICES = {
     responseTarget: "We aim to respond within three working days.",
   },
 };
+
+export const EVENTS_LIST: EventItem[] = [
+  {
+    id: "annual-crdmo-dialogue",
+    status: "Upcoming",
+    category: "Policy & Regulatory",
+    date: "May 2026",
+    location: "New Delhi",
+    title: "IPSO Annual CRDMO Policy & Regulatory Dialogue",
+    summary:
+      "Senior leadership convening bringing together member CEOs, the Department of Pharmaceuticals, and regulatory heads to review the CRDMO Regulatory Framework and multi-product clearance pathways.",
+    featured: true,
+  },
+  {
+    id: "regulatory-sandbox-workshop",
+    status: "Upcoming",
+    category: "Regulatory Working Group",
+    date: "June 2026",
+    location: "Hyderabad",
+    title: "CRDMO Regulatory Framework & Sandbox Workshop",
+    summary:
+      "Technical working group session chaired with regulatory leaders across founding members to consolidate evidence from the Barrier Assessment across discovery, development, and GMP manufacturing.",
+  },
+  {
+    id: "supply-chain-import-forum",
+    status: "Upcoming",
+    category: "Supply Chain Committee",
+    date: "July 2026",
+    location: "Bengaluru",
+    title: "Research Material & Precious Metal Import Facilitation Forum",
+    summary:
+      "Operational roundtable on CTH 2843 import mechanisms, animal-derived research material licensing, and resilient local supplier networks for Indian CRDMO operations.",
+  },
+  {
+    id: "talent-academia-conclave",
+    status: "Upcoming",
+    category: "HR & Talent Committee",
+    date: "August 2026",
+    location: "Hyderabad",
+    title: "Industry–Academia CRDMO Talent & Skilling Conclave",
+    summary:
+      "Collaborative forum uniting HR leaders from IPSO member companies with premier chemistry, biotechnology, and process engineering institutions on industry-ready curricula.",
+  },
+  {
+    id: "bioasia-2025-launch",
+    status: "Past Convening",
+    category: "Sector Launch",
+    date: "February 2025",
+    location: "BioAsia · Hyderabad",
+    title: "Official Launch of IPSO & BCG–IPSO Report Release",
+    summary:
+      "Eleven of India’s leading CRDMO companies launched IPSO at BioAsia 2025 alongside the BCG–IPSO white paper “Unleashing the Tiger: The Indian CRDMO Sector”.",
+    link: "/insights#news-launch",
+  },
+];

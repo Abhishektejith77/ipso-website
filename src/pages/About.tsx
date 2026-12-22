@@ -145,21 +145,23 @@ export const About: React.FC = () => {
             {allPeople.map((person) => (
               <div
                 key={person.name}
-                className={`relative ${
+                className={`relative flex flex-col ${
                   person.isSecretariat
-                    ? 'lg:pl-5 lg:border-l lg:border-black/[0.1]'
+                    ? "lg:before:content-[''] lg:before:absolute lg:before:-left-2.5 lg:before:top-0 lg:before:bottom-0 lg:before:w-px lg:before:bg-black/10"
                     : ''
                 }`}
               >
-                <span
-                  className={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mb-2.5 font-technical ${
-                    person.isSecretariat
-                      ? 'bg-[#FDF5F0] text-[#B83F0A] border border-[#FBC8B4]/70'
-                      : 'bg-[#EAF3EC] text-[#1E5F2F]'
-                  }`}
-                >
-                  {person.isSecretariat ? 'Secretariat' : 'Executive Committee'}
-                </span>
+                <div>
+                  <span
+                    className={`inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full mb-2.5 font-technical ${
+                      person.isSecretariat
+                        ? 'bg-[#FDF5F0] text-[#B83F0A] border border-[#FBC8B4]/70'
+                        : 'bg-[#EAF3EC] text-[#1E5F2F]'
+                    }`}
+                  >
+                    {person.isSecretariat ? 'Secretariat' : 'Executive Committee'}
+                  </span>
+                </div>
 
                 <div
                   className={`aspect-[4/5] rounded-xl mb-3 flex items-center justify-center overflow-hidden ${

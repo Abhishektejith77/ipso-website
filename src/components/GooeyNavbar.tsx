@@ -27,7 +27,7 @@ export const GooeyNavbar: React.FC = () => {
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const y = window.scrollY;
+          const y = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
           const p = Math.min(Math.max(y / 90, 0), 1);
           setScrollProgress(p);
           ticking = false;
@@ -37,9 +37,13 @@ export const GooeyNavbar: React.FC = () => {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('scroll', handleScroll, { passive: true, capture: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('scroll', handleScroll, { capture: true });
+    };
+  }, [location.pathname]);
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
@@ -49,16 +53,19 @@ export const GooeyNavbar: React.FC = () => {
   }, [mobileMenuOpen]);
 
   const isContactActive = location.pathname === '/contact';
+  const isHome = location.pathname === '/';
+  const isHeaderOpaque = !isHome || scrollProgress > 0.02;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
-        scrollProgress > 0.2
-          ? 'bg-white/95 backdrop-blur-md border-b border-black/[0.06] pointer-events-auto'
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-150 ${
+        isHeaderOpaque
+          ? 'bg-white border-b border-black/[0.08] pointer-events-auto'
           : 'pointer-events-none'
       }`}
+      style={{ backgroundColor: isHeaderOpaque ? '#ffffff' : 'transparent' }}
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-3 flex items-center justify-between pointer-events-auto">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] lg:h-[72px] flex items-center justify-between pointer-events-auto">
         
         {/* Left: Official IPSO Logo */}
         <div className="flex items-center shrink-0">
@@ -70,7 +77,7 @@ export const GooeyNavbar: React.FC = () => {
             <img
               src="/logos/ipso-navbar-logo.svg"
               alt="IPSO — Innovative Pharmaceutical Services Organisation"
-              className="h-7 lg:h-8 xl:h-9 w-auto object-contain hidden lg:block"
+              className="h-7 xl:h-8 w-auto object-contain hidden lg:block"
             />
             <img
               src="/logos/Main Color 0.svg"
@@ -83,14 +90,14 @@ export const GooeyNavbar: React.FC = () => {
         {/* Right: Quiet Navigation + Primary CTA */}
         <div className="flex items-center gap-2 sm:gap-3 ml-auto">
           <nav
-            className={`hidden md:flex items-center p-1 rounded-lg bg-white/95 backdrop-blur-md border transition-colors duration-200 ${
+            className={`hidden lg:flex items-center p-1 rounded-lg bg-white/95 backdrop-blur-md border transition-colors duration-200 ${
               scrollProgress > 0.2
                 ? 'border-black/15 shadow-[0_8px_24px_rgba(0,0,0,0.06)]'
                 : 'border-black/10 shadow-[0_1px_2px_rgba(0,0,0,0.04)]'
             }`}
             aria-label="Primary Navigation"
           >
-            <ul className="flex items-center gap-0.5 lg:gap-1 relative">
+            <ul className="flex items-center gap-0.5 xl:gap-1 relative">
               {PRIMARY_NAV_ITEMS.map((item) => {
                 const isActive = location.pathname === item.path;
 
@@ -98,7 +105,7 @@ export const GooeyNavbar: React.FC = () => {
                   <li key={item.path} className="relative">
                     <Link
                       to={item.path}
-                      className={`relative z-10 px-3 lg:px-3.5 py-2 text-xs lg:text-sm font-medium rounded-md transition-colors duration-150 flex items-center whitespace-nowrap ${
+                      className={`relative z-10 px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-medium rounded-md transition-colors duration-150 flex items-center whitespace-nowrap ${
                         isActive
                           ? 'text-white'
                           : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100/80'
@@ -122,7 +129,7 @@ export const GooeyNavbar: React.FC = () => {
 
           <Link
             to="/contact"
-            className={`hidden md:inline-flex items-center gap-2 px-3.5 lg:px-4 py-2 lg:py-2.5 rounded-lg text-xs lg:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] cursor-pointer ${
+            className={`hidden lg:inline-flex items-center gap-2 px-3.5 xl:px-4 py-2 xl:py-2.5 rounded-lg text-xs xl:text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] cursor-pointer ${
               isContactActive
                 ? 'bg-[#C94A0F] text-white'
                 : 'bg-[#171717] text-white hover:bg-[#C94A0F]'
@@ -135,7 +142,7 @@ export const GooeyNavbar: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/95 border border-black/10 text-neutral-800 hover:text-[#1E5F2F] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors focus-visible:ring-2 focus-visible:ring-[#1E5F2F] cursor-pointer"
+            className="lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/95 border border-black/10 text-neutral-800 hover:text-[#1E5F2F] shadow-[0_1px_2px_rgba(0,0,0,0.05)] transition-colors focus-visible:ring-2 focus-visible:ring-[#1E5F2F] cursor-pointer"
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           >
@@ -151,7 +158,7 @@ export const GooeyNavbar: React.FC = () => {
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="md:hidden fixed inset-0 z-50 pointer-events-auto">
+          <div className="lg:hidden fixed inset-0 z-50 pointer-events-auto">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
