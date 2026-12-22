@@ -3,20 +3,17 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { 
   ArrowRight, 
-  Building2, 
   ChevronRight,
-  Download,
-  BookOpen
+  Download
 } from 'lucide-react';
 import { HeroPixelCanvas } from '../components/HeroPixelCanvas';
 import { 
   HERO_CONTENT, 
+  CURRENT_INITIATIVES,
   FOUNDING_MEMBERS, 
   FOCUS_AREAS, 
   NEWS_UPDATES,
-  BCG_REPORT_URL,
-  IPSO_OFFICES,
-  MEMBERSHIP_CONTENT
+  BCG_REPORT_URL
 } from '../data/content';
 
 interface HeroStage {
@@ -104,7 +101,7 @@ export const Home: React.FC = () => {
   };
 
   return (
-    <div className="pt-16 sm:pt-20 md:pt-24 pb-16 md:pb-20">
+    <div className="pt-16 sm:pt-20 md:pt-24">
       
       {/* 1. HERO SECTION */}
       <section 
@@ -254,45 +251,111 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. FOCUS AREAS */}
-      <section id="focus-areas" className="py-16 sm:py-24 bg-[#F4F8F5] border-y border-[#1E5F2F]/15">
+      {/* 2. FOUNDING MEMBERS STRIP — Soft Sage Brand Canvas with Member Capsules */}
+      <section className="py-14 sm:py-20 bg-[#F4F8F5] border-y border-[#1E5F2F]/15">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 font-sans mb-6 sm:mb-7">
+            Founded by India’s leading CRDMO companies
+          </h2>
+
+          <ul className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-7">
+            {FOUNDING_MEMBERS.map((member) => (
+              <li
+                key={member.id}
+                className="px-4 py-2.5 rounded-full bg-white border border-[#1E5F2F]/15 text-sm font-medium text-neutral-700 hover:border-[#1E5F2F] hover:text-[#1E5F2F] transition-colors font-sans shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+              >
+                {member.name}
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            to="/membership#our-members"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E5F2F] hover:text-[#B83F0A] transition-colors cursor-pointer"
+          >
+            <span>View all members</span>
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* 3. CURRENT INITIATIVES — With Status Capsules */}
+      <section className="py-14 sm:py-20 bg-white border-b border-black/[0.08]">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
-              Focus Areas
-            </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-3">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 font-sans">
+                Current initiatives
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-600 font-technical mt-1.5">
+                What IPSO and its members are working on now.
+              </p>
+            </div>
             <Link
-              to="/focus-areas"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#1E5F2F] hover:text-[#C94A0F] transition-colors cursor-pointer"
+              to="/insights#policy"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E5F2F] hover:text-[#B83F0A] transition-colors cursor-pointer shrink-0"
             >
-              <span>All Focus Areas</span>
+              <span>Our work on policy</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FOCUS_AREAS.map((pillar, idx) => {
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {CURRENT_INITIATIVES.map((item) => (
+              <div
+                key={item.id}
+                className="p-6 rounded-2xl bg-white border border-black/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col items-start"
+              >
+                <span className="inline-block text-xs font-semibold text-[#1E5F2F] bg-[#EAF3EC] px-3 py-1 rounded-full mb-3.5 font-technical">
+                  {item.status}
+                </span>
+                <h3 className="text-lg font-semibold text-neutral-900 font-sans leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-neutral-600 font-technical leading-relaxed mt-2.5">
+                  {item.summary}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. OUR FOCUS AREAS — Warm Grey Alt Band (5 Columns) */}
+      <section id="focus-areas" className="py-14 sm:py-20 bg-[#F4F3EF] border-b border-black/[0.08]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-3">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 font-sans">
+                Our focus areas
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-600 font-technical mt-1.5">
+                Five areas of work, each led by members.
+              </p>
+            </div>
+            <Link
+              to="/focus-areas"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E5F2F] hover:text-[#B83F0A] transition-colors cursor-pointer shrink-0"
+            >
+              <span>All focus areas</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+            {FOCUS_AREAS.map((pillar) => {
               const style = getPillarStyle(pillar.id);
               return (
                 <Link
                   key={pillar.id}
                   to={`/focus-areas#${pillar.id}`}
-                  className={`p-6 rounded-xl bg-white border border-black/[0.08] border-t-2 ${style.borderClass} hover:border-black/15 hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-[colors,box-shadow] duration-150 flex flex-col justify-between group cursor-pointer`}
+                  className={`p-5 rounded-2xl bg-white border border-black/[0.08] border-t-2 ${style.borderClass} hover:border-[#1E5F2F]/50 hover:shadow-[0_4px_16px_rgba(0,0,0,0.05)] transition-[colors,box-shadow] duration-150 flex flex-col justify-between group cursor-pointer`}
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className={`text-xs font-medium font-technical tabular-nums ${style.numClass}`}>
-                        0{idx + 1}
-                      </span>
-                      <ArrowRight className={`w-4 h-4 text-neutral-400 ${style.arrowHoverClass} group-hover:translate-x-0.5 transition-[color,transform] duration-150`} strokeWidth={1.5} aria-hidden="true" />
-                    </div>
-
-                    <h3 className={`text-lg font-medium text-neutral-900 font-sans ${style.titleHoverClass} transition-colors`}>
+                  <div>
+                    <h3 className={`text-base font-semibold text-neutral-900 font-sans ${style.titleHoverClass} transition-colors leading-snug`}>
                       {pillar.title}
                     </h3>
-
-                    <p className="text-sm text-neutral-600 font-technical leading-relaxed">
+                    <p className="text-sm text-neutral-600 font-technical leading-relaxed mt-2.5">
                       {pillar.summary}
                     </p>
                   </div>
@@ -300,174 +363,135 @@ export const Home: React.FC = () => {
               );
             })}
           </div>
-
         </div>
       </section>
 
-      {/* 3. FOUNDING MEMBERS — Rich IPSO Forest Green Brand Band */}
-      <section className="py-16 sm:py-24 bg-[#164422] text-white border-b border-[#1E5F2F]">
+      {/* 5. THE FLAGSHIP REPORT — Deep IPSO Forest Green Band with Market Bar Chart */}
+      <section className="py-14 sm:py-20 bg-[#164422] text-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div className="max-w-2xl space-y-3">
-              <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white font-sans">
-                Founding Members
-              </h2>
-              <p className="text-sm sm:text-base text-[#D4E8D9] font-technical leading-relaxed">
-                {MEMBERSHIP_CONTENT.membersIntro}
-              </p>
-            </div>
-            <Link
-              to="/membership"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#FBC8B4] hover:text-white transition-colors cursor-pointer shrink-0"
-            >
-              <span>Explore Membership</span>
-              <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
-            {FOUNDING_MEMBERS.map((member) => (
-              <div
-                key={member.id}
-                className="p-4 sm:p-6 rounded-xl bg-white border border-white/15 flex flex-col items-center justify-center text-center gap-3 sm:gap-4 shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
-              >
-                <div className="w-full h-12 sm:h-16 rounded-lg bg-[#F5F5F4] border border-black/[0.05] flex items-center justify-center text-neutral-400">
-                  <Building2 className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} aria-hidden="true" />
-                </div>
-
-                <h3 className="text-xs sm:text-base font-medium text-neutral-900 font-sans leading-snug">
-                  {member.name}
-                </h3>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 4. THE FLAGSHIP REPORT (Editorial Orange spine + Green action) */}
-      <section className="py-16 sm:py-20 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative overflow-hidden rounded-2xl bg-[#161816] text-white p-8 sm:p-10 md:p-12 border border-white/10 border-l-[3px] border-l-[#F26522]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            
-            <div className="lg:col-span-8 space-y-4">
-              <div className="flex items-center gap-2 text-[#F58357] text-xs font-medium font-technical">
-                <BookOpen className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                <span>BCG × IPSO, 2025</span>
-              </div>
-
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-white font-sans">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <div>
+              <span className="inline-block text-xs font-semibold text-white bg-white/15 px-3.5 py-1 rounded-full mb-4 font-technical">
+                Flagship report · BCG and IPSO, 2025
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white font-sans mb-4 leading-tight">
                 Unleashing the Tiger: The Indian CRDMO Sector
               </h2>
+              <p className="text-sm sm:text-base text-[#D4E8D9] font-technical leading-relaxed">
+                Our report with Boston Consulting Group sets out the opportunity for India’s CRDMO sector and what it will take to realise it: investment, talent, supply-chain strength and enabling policy.
+              </p>
+              <div className="mt-6">
+                <a
+                  href={BCG_REPORT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-11 inline-flex items-center justify-center gap-2 px-5 rounded-xl text-sm font-semibold border border-[#9FCAA9] text-white hover:bg-white/10 transition-colors cursor-pointer"
+                >
+                  <Download className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                  <span>Download the report (PDF)</span>
+                </a>
+              </div>
+            </div>
 
-              <p className="text-sm sm:text-base text-neutral-300 font-technical leading-relaxed max-w-2xl">
-                IPSO publishes research and analysis to inform the sector and the policy conversation around it. Our flagship report, produced with Boston Consulting Group (BCG), sets out the opportunity and the agenda for India’s CRDMO sector.
+            <div>
+              <div className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans leading-none">
+                USD 22–25 bn
+              </div>
+              <p className="text-sm sm:text-base text-[#CFE2D4] font-technical mt-2 mb-6">
+                potential size of India’s CRDMO sector by 2035, about 15% growth a year
+              </p>
+
+              <div className="space-y-4">
+                <div>
+                  <div className="flex items-center justify-between gap-3 text-sm text-[#E3EFE6] mb-1.5 font-technical">
+                    <span>India’s CRDMO sector today</span>
+                    <strong className="text-white font-semibold whitespace-nowrap">~USD 3–3.5 bn</strong>
+                  </div>
+                  <div className="h-8 rounded-lg bg-white/10 relative overflow-hidden">
+                    <div className="absolute inset-y-0 left-0 bg-[#F08A4B] rounded-l-lg" style={{ width: '12.4%' }} />
+                    <div
+                      className="absolute inset-y-0"
+                      style={{
+                        left: '12%',
+                        width: '2%',
+                        background: 'repeating-linear-gradient(135deg, #F08A4B 0 6px, rgba(240,138,75,0.4) 6px 12px)',
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between gap-3 text-sm text-[#E3EFE6] mb-1.5 font-technical">
+                    <span>Potential by 2035</span>
+                    <strong className="text-white font-semibold whitespace-nowrap">USD 22–25 bn</strong>
+                  </div>
+                  <div className="h-8 rounded-lg bg-white/10 relative overflow-hidden">
+                    <div className="absolute inset-y-0 left-0 bg-[#F08A4B] rounded-l-lg" style={{ width: '88%' }} />
+                    <div
+                      className="absolute inset-y-0"
+                      style={{
+                        left: '88%',
+                        width: '12%',
+                        background: 'repeating-linear-gradient(135deg, #F08A4B 0 6px, rgba(240,138,75,0.4) 6px 12px)',
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs text-[#B9D2BF] font-technical mt-4">
+                Shaded ends show the range. Source: BCG–IPSO, “Unleashing the Tiger” (2025).
               </p>
             </div>
-
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col justify-end gap-3">
-              <a
-                href={BCG_REPORT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-12 sm:h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-[#1E5F2F] text-white hover:bg-[#267339] transition-colors text-center cursor-pointer"
-              >
-                <Download className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-                <span>Download PDF</span>
-              </a>
-              <Link
-                to="/about"
-                className="h-12 sm:h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-white/10 text-white hover:bg-white/15 border border-white/15 transition-colors text-center cursor-pointer"
-              >
-                <span>About IPSO</span>
-              </Link>
-            </div>
-
           </div>
         </div>
       </section>
 
-      {/* 5. LATEST UPDATES — Soft Peach Warm Brand Band */}
-      <section className="py-16 sm:py-20 bg-[#FDF5F0] border-y border-[#FBC8B4]/60">
+      {/* 6. LATEST UPDATES — Soft Warm Peach Brand Band */}
+      <section className="py-14 sm:py-20 bg-[#FDF5F0] border-t border-[#FBC8B4]/60">
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-          
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
-              Latest Updates
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-10 gap-3">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900 font-sans">
+              Latest updates
             </h2>
-
             <Link
-              to="/insights"
-              className="inline-flex items-center gap-2 text-sm font-medium text-[#B83F0A] hover:text-[#1E5F2F] transition-colors cursor-pointer"
+              to="/insights#news"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E5F2F] hover:text-[#B83F0A] transition-colors cursor-pointer"
             >
-              <span>Insights & Media</span>
+              <span>All news</span>
               <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {NEWS_UPDATES.map((item, idx) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {NEWS_UPDATES.map((item) => (
               <div
                 key={item.id}
-                className={`p-6 rounded-xl bg-white border border-black/[0.08] border-t-2 ${
-                  idx === 0 ? 'border-t-[#F26522]/60' : 'border-t-[#1E5F2F]/55'
-                } flex flex-col justify-between shadow-[0_1px_2px_rgba(0,0,0,0.03)]`}
+                className="p-6 rounded-2xl bg-white border border-[#FBC8B4]/70 shadow-[0_1px_2px_rgba(0,0,0,0.03)] flex flex-col justify-between"
               >
-                <div className="space-y-3">
-                  <h3 className="text-lg font-medium text-neutral-900 font-sans">
+                <div>
+                  <div className="text-xs font-semibold text-[#B83F0A] font-technical mb-2">
+                    {item.date}
+                  </div>
+                  <h3 className="text-lg font-semibold text-neutral-900 font-sans leading-snug">
                     {item.title}
                   </h3>
-
-                  <p className="text-sm text-neutral-600 font-technical leading-relaxed">
+                  <p className="text-sm text-neutral-600 font-technical leading-relaxed mt-2.5">
                     {item.summary}
                   </p>
                 </div>
 
-                <div className="pt-5 mt-5 border-t border-black/[0.06]">
+                <div className="pt-4 mt-4 border-t border-black/[0.06]">
                   <Link
-                    to="/insights"
-                    className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-                      idx === 0 ? 'text-[#B83F0A]' : 'text-[#1E5F2F]'
-                    } hover:text-neutral-900 transition-colors cursor-pointer`}
+                    to={`/insights#${item.id}`}
+                    className="inline-flex items-center gap-1 text-sm font-medium text-[#1E5F2F] hover:text-[#B83F0A] transition-colors cursor-pointer"
                   >
-                    <span>Insights & Media</span>
+                    <span>Read more</span>
                     <ChevronRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                   </Link>
                 </div>
               </div>
             ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* 6. CLOSING CONTACT CTA (Warm Peach surface for human outreach) */}
-      <section className="py-16 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-2xl bg-[#FFF8F5] p-6 sm:p-12 border border-[#FBC8B4]/80 border-l-[3px] border-l-[#F26522]">
-          <div className="max-w-3xl space-y-5 text-left flex flex-col items-start">
-            <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 font-sans">
-              Contact Us
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-700 leading-relaxed font-technical">
-              {IPSO_OFFICES.contact.intro}
-            </p>
-
-            <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
-              <Link
-                to="/contact"
-                className="w-full sm:w-auto h-12 sm:h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-[#171717] text-white hover:bg-[#C94A0F] transition-colors cursor-pointer"
-              >
-                <span>Contact Us</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-              </Link>
-              <Link
-                to="/membership"
-                className="w-full sm:w-auto h-12 sm:h-11 inline-flex items-center justify-center gap-2 px-5 rounded-lg text-sm font-medium bg-white text-neutral-900 hover:border-[#1E5F2F]/50 hover:text-[#1E5F2F] border border-black/15 transition-colors cursor-pointer"
-              >
-                <span>Explore Membership</span>
-              </Link>
-            </div>
           </div>
         </div>
       </section>
