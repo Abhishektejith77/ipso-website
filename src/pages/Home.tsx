@@ -269,7 +269,9 @@ export const Home: React.FC = () => {
                   <img
                     src={member.logo}
                     alt={member.name}
-                    className="h-6 sm:h-7 w-auto max-w-none object-contain"
+                    className={`w-auto max-w-none object-contain ${
+                      member.compact ? 'h-[18px] sm:h-[21px]' : 'h-6 sm:h-7'
+                    }`}
                   />
                 </Link>
               </li>

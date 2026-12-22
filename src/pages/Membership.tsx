@@ -391,7 +391,9 @@ export const Membership: React.FC = () => {
                     src={member.logo}
                     alt={member.name}
                     loading="lazy"
-                    className="h-8 sm:h-9 max-w-full w-auto object-contain"
+                    className={`max-w-full w-auto object-contain ${
+                      member.compact ? 'h-6 sm:h-[26px]' : 'h-8 sm:h-9'
+                    }`}
                   />
                 </div>
                 <b className="text-sm sm:text-base font-semibold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors font-sans leading-snug">

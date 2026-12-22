@@ -16,6 +16,7 @@ export interface FoundingMember {
   initials: string;
   logo: string;
   website: string;
+  compact?: boolean;
 }
 
 export interface InitiativeItem {
@@ -283,6 +284,7 @@ export const FOUNDING_MEMBERS: FoundingMember[] = [
     initials: "SL",
     logo: "/member-logos/sai.png",
     website: "https://www.sailife.com",
+    compact: true,
   },
   {
     id: "syngene",
