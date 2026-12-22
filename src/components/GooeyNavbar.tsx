@@ -49,26 +49,21 @@ export const GooeyNavbar: React.FC = () => {
   }, [mobileMenuOpen]);
 
   const isContactActive = location.pathname === '/contact';
-  const logoOpacity = Math.max(0, 1 - scrollProgress * 1.25);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3 flex items-center justify-between pointer-events-auto">
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        scrollProgress > 0.2
+          ? 'bg-white/95 backdrop-blur-md border-b border-black/[0.06] pointer-events-auto'
+          : 'pointer-events-none'
+      }`}
+    >
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3.5 pb-3 flex items-center justify-between pointer-events-auto">
         
         {/* Left: Official IPSO Logo */}
-        <div
-          className="transition-[transform,opacity] duration-200 ease-out flex items-center shrink-0"
-          style={{
-            opacity: logoOpacity,
-            pointerEvents: logoOpacity < 0.1 ? 'none' : 'auto',
-            transform: `scale(${0.96 + 0.04 * (1 - scrollProgress)}) translateY(${scrollProgress * -4}px)`,
-            transformOrigin: 'left center',
-          }}
-          aria-hidden={logoOpacity < 0.1}
-        >
+        <div className="flex items-center shrink-0">
           <Link
             to="/"
-            tabIndex={logoOpacity < 0.1 ? -1 : 0}
             className="flex items-center py-1 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5F2F] rounded-lg shrink-0"
             aria-label="IPSO Home"
           >
