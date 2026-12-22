@@ -225,7 +225,7 @@ export const FOUNDING_MEMBERS: FoundingMember[] = [
     id: "anthem",
     name: "Anthem Biosciences",
     initials: "AB",
-    logo: "/member-logos/anthem.webp",
+    logo: "/member-logos/anthem.png",
     website: "https://www.anthembio.com",
   },
   {
@@ -239,7 +239,7 @@ export const FOUNDING_MEMBERS: FoundingMember[] = [
     id: "aurigene",
     name: "Aurigene Pharmaceutical Services",
     initials: "AP",
-    logo: "/member-logos/aurigene.webp",
+    logo: "/member-logos/aurigene.png",
     website: "https://www.aurigeneservices.com",
   },
   {
