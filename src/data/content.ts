@@ -14,6 +14,8 @@ export interface FoundingMember {
   id: string;
   name: string;
   initials: string;
+  logo: string;
+  website: string;
 }
 
 export interface InitiativeItem {
@@ -219,17 +221,83 @@ export const SECRETARIAT: LeadershipMember[] = [
 ];
 
 export const FOUNDING_MEMBERS: FoundingMember[] = [
-  { id: "anthem", name: "Anthem Biosciences", initials: "AB" },
-  { id: "aragen", name: "Aragen Life Sciences", initials: "AL" },
-  { id: "aurigene", name: "Aurigene Pharmaceutical Services", initials: "AP" },
-  { id: "jubilant", name: "Jubilant Biosys", initials: "JB" },
-  { id: "laxai", name: "Laxai Life Sciences", initials: "LL" },
-  { id: "neuland", name: "Neuland Laboratories", initials: "NL" },
-  { id: "o2h", name: "o2h", initials: "o2h" },
-  { id: "piramal", name: "Piramal Pharma Solutions", initials: "PP" },
-  { id: "sai", name: "Sai Life Sciences", initials: "SL" },
-  { id: "syngene", name: "Syngene International", initials: "SI" },
-  { id: "tcg", name: "TCG Lifesciences", initials: "TL" },
+  {
+    id: "anthem",
+    name: "Anthem Biosciences",
+    initials: "AB",
+    logo: "/member-logos/anthem.webp",
+    website: "https://www.anthembio.com",
+  },
+  {
+    id: "aragen",
+    name: "Aragen Life Sciences",
+    initials: "AL",
+    logo: "/member-logos/aragen.svg",
+    website: "https://www.aragen.com",
+  },
+  {
+    id: "aurigene",
+    name: "Aurigene Pharmaceutical Services",
+    initials: "AP",
+    logo: "/member-logos/aurigene.webp",
+    website: "https://www.aurigeneservices.com",
+  },
+  {
+    id: "jubilant",
+    name: "Jubilant Biosys",
+    initials: "JB",
+    logo: "/member-logos/jubilant.png",
+    website: "https://www.jubilantbiosys.com",
+  },
+  {
+    id: "laxai",
+    name: "Laxai Life Sciences",
+    initials: "LL",
+    logo: "/member-logos/laxai.png",
+    website: "https://www.laxai.com",
+  },
+  {
+    id: "neuland",
+    name: "Neuland Laboratories",
+    initials: "NL",
+    logo: "/member-logos/neuland.svg",
+    website: "https://www.neulandlabs.com",
+  },
+  {
+    id: "o2h",
+    name: "o2h discovery",
+    initials: "o2h",
+    logo: "/member-logos/o2h.svg",
+    website: "https://o2hdiscovery.co",
+  },
+  {
+    id: "piramal",
+    name: "Piramal Pharma Solutions",
+    initials: "PP",
+    logo: "/member-logos/piramal.svg",
+    website: "https://www.piramalpharmasolutions.com",
+  },
+  {
+    id: "sai",
+    name: "Sai Life Sciences",
+    initials: "SL",
+    logo: "/member-logos/sai.png",
+    website: "https://www.sailife.com",
+  },
+  {
+    id: "syngene",
+    name: "Syngene International",
+    initials: "SI",
+    logo: "/member-logos/syngene.svg",
+    website: "https://www.syngeneintl.com",
+  },
+  {
+    id: "tcg",
+    name: "TCG Lifesciences",
+    initials: "TL",
+    logo: "/member-logos/tcg.png",
+    website: "https://www.tcgls.com",
+  },
 ];
 
 export const FOCUS_AREAS: FocusArea[] = [

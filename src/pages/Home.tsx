@@ -258,13 +258,20 @@ export const Home: React.FC = () => {
             Founded by India’s leading CRDMO companies
           </h2>
 
-          <ul className="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-7">
+          <ul className="flex flex-wrap justify-center gap-3 sm:gap-3.5 mb-8 max-w-5xl mx-auto">
             {FOUNDING_MEMBERS.map((member) => (
-              <li
-                key={member.id}
-                className="px-4 py-2.5 rounded-full bg-white border border-[#1E5F2F]/15 text-sm font-medium text-neutral-700 hover:border-[#1E5F2F] hover:text-[#1E5F2F] transition-colors font-sans shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
-              >
-                {member.name}
+              <li key={member.id}>
+                <Link
+                  to="/membership#our-members"
+                  title={member.name}
+                  className="h-12 sm:h-14 px-5 sm:px-6 rounded-full bg-white border border-[#1E5F2F]/15 hover:border-[#1E5F2F] hover:-translate-y-0.5 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.04)] inline-flex items-center justify-center"
+                >
+                  <img
+                    src={member.logo}
+                    alt={member.name}
+                    className="h-7 sm:h-8 max-w-[115px] sm:max-w-[130px] w-auto object-contain"
+                  />
+                </Link>
               </li>
             ))}
           </ul>
@@ -393,55 +400,110 @@ export const Home: React.FC = () => {
               </div>
             </div>
 
-            <div>
-              <div className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans leading-none">
-                USD 22–25 bn
-              </div>
-              <p className="text-sm sm:text-base text-[#CFE2D4] font-technical mt-2 mb-6">
-                potential size of India’s CRDMO sector by 2035, about 15% growth a year
-              </p>
-
-              <div className="space-y-4">
+            <div className="rounded-2xl bg-[#0F3117] border border-white/15 p-6 sm:p-7 space-y-6">
+              <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <div className="flex items-center justify-between gap-3 text-sm text-[#E3EFE6] mb-1.5 font-technical">
-                    <span>India’s CRDMO sector today</span>
-                    <strong className="text-white font-semibold whitespace-nowrap">~USD 3–3.5 bn</strong>
+                  <div className="text-3xl sm:text-5xl font-bold tracking-tight text-white font-sans leading-none">
+                    USD 22–25 bn
                   </div>
-                  <div className="h-8 rounded-lg bg-white/10 relative overflow-hidden">
-                    <div className="absolute inset-y-0 left-0 bg-[#F08A4B] rounded-l-lg" style={{ width: '12.4%' }} />
-                    <div
-                      className="absolute inset-y-0"
-                      style={{
-                        left: '12%',
-                        width: '2%',
-                        background: 'repeating-linear-gradient(135deg, #F08A4B 0 6px, rgba(240,138,75,0.4) 6px 12px)',
-                      }}
-                    />
+                  <p className="text-sm text-[#CFE2D4] font-technical mt-2">
+                    Projected Indian CRDMO sector size by 2035
+                  </p>
+                </div>
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#F26522]/20 text-[#FBC8B4] border border-[#F58357]/35 font-technical">
+                  ~15% CAGR · ~7× expansion
+                </span>
+              </div>
+
+              {/* Proportional 0–$25B Scale Comparison Chart */}
+              <div className="relative pt-1">
+                {/* Vertical scale gridlines */}
+                <div className="space-y-5 relative">
+                  <div
+                    className="grid grid-cols-5 pointer-events-none absolute inset-0"
+                    aria-hidden="true"
+                  >
+                    {[0, 1, 2, 3, 4].map((col) => (
+                      <div key={col} className="border-r border-white/[0.08] first:border-l" />
+                    ))}
+                  </div>
+
+                  {/* Bar 1: Today (2025) — ~USD 3–3.5 bn (12%–14% of $25B) */}
+                  <div className="relative z-10">
+                    <div className="flex items-baseline justify-between gap-3 text-sm mb-2 font-technical">
+                      <span className="text-[#E3EFE6] font-medium">India today (2025)</span>
+                      <span className="text-white font-semibold tabular-nums whitespace-nowrap">
+                        ~USD 3–3.5 bn
+                      </span>
+                    </div>
+                    <div className="h-9 rounded-lg bg-white/[0.07] border border-white/10 relative overflow-hidden flex items-center">
+                      <div
+                        className="h-full bg-[#9FCAA9] rounded-l-md"
+                        style={{ width: '12%' }}
+                      />
+                      <div
+                        className="h-full bg-[#9FCAA9]/40 border-l border-dashed border-[#D4E8D9] border-r-2 border-r-[#D4E8D9]"
+                        style={{ width: '2%' }}
+                      />
+                      <span className="ml-2.5 text-xs text-[#CFE2D4] font-technical">
+                        2–3% global share
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Bar 2: Potential by 2035 — USD 22–25 bn (88%–100% of $25B) */}
+                  <div className="relative z-10">
+                    <div className="flex items-baseline justify-between gap-3 text-sm mb-2 font-technical">
+                      <span className="text-white font-medium">Potential by 2035</span>
+                      <span className="text-[#FBC8B4] font-semibold tabular-nums whitespace-nowrap">
+                        USD 22–25 bn
+                      </span>
+                    </div>
+                    <div className="h-9 rounded-lg bg-white/[0.07] border border-white/10 relative overflow-hidden flex">
+                      <div
+                        className="h-full rounded-l-md"
+                        style={{
+                          width: '88%',
+                          background: 'linear-gradient(90deg, #E8641E 0%, #F58357 100%)',
+                        }}
+                      />
+                      <div
+                        className="h-full bg-[#F58357]/35 border-l-2 border-dashed border-white/80 rounded-r-md flex items-center justify-center"
+                        style={{ width: '12%' }}
+                      >
+                        <span className="text-[10px] font-semibold text-white/95 font-technical hidden sm:inline">
+                          22–25
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div>
-                  <div className="flex items-center justify-between gap-3 text-sm text-[#E3EFE6] mb-1.5 font-technical">
-                    <span>Potential by 2035</span>
-                    <strong className="text-white font-semibold whitespace-nowrap">USD 22–25 bn</strong>
-                  </div>
-                  <div className="h-8 rounded-lg bg-white/10 relative overflow-hidden">
-                    <div className="absolute inset-y-0 left-0 bg-[#F08A4B] rounded-l-lg" style={{ width: '88%' }} />
-                    <div
-                      className="absolute inset-y-0"
-                      style={{
-                        left: '88%',
-                        width: '12%',
-                        background: 'repeating-linear-gradient(135deg, #F08A4B 0 6px, rgba(240,138,75,0.4) 6px 12px)',
-                      }}
-                    />
-                  </div>
+                {/* Axis scale ticks ($0 to $25B) */}
+                <div className="flex justify-between text-[11px] text-[#9FCAA9]/80 font-technical tabular-nums mt-2.5 pt-1 border-t border-white/10">
+                  <span>$0</span>
+                  <span>$5B</span>
+                  <span>$10B</span>
+                  <span>$15B</span>
+                  <span>$20B</span>
+                  <span>$25B</span>
                 </div>
               </div>
 
-              <p className="text-xs text-[#B9D2BF] font-technical mt-4">
-                Shaded ends show the range. Source: BCG–IPSO, “Unleashing the Tiger” (2025).
-              </p>
+              {/* Legend & Source */}
+              <div className="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-[#B9D2BF] font-technical">
+                <div className="flex flex-wrap items-center gap-4">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-xs bg-[#F26522] inline-block" />
+                    <span>Base estimate ($3B / $22B)</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-xs bg-[#F58357]/35 border border-dashed border-white/80 inline-block" />
+                    <span>Upper projection range</span>
+                  </span>
+                </div>
+                <span>Source: BCG–IPSO (2025)</span>
+              </div>
             </div>
           </div>
         </div>

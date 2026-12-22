@@ -379,20 +379,28 @@ export const Membership: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {FOUNDING_MEMBERS.map((member) => (
-              <div
+              <a
                 key={member.id}
-                className="p-5 rounded-2xl bg-white border border-white/15 hover:border-[#72B164] transition-colors flex flex-col gap-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.08)]"
+                href={member.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 sm:p-5 rounded-2xl bg-white border border-white/15 hover:border-[#72B164] hover:-translate-y-0.5 transition-all flex flex-col gap-2 shadow-[0_2px_8px_rgba(0,0,0,0.08)] group cursor-pointer"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#EAF3EC] text-[#1E5F2F] font-bold text-sm font-sans flex items-center justify-center mb-1.5">
-                  {member.initials}
+                <div className="h-16 sm:h-20 w-full rounded-xl bg-white border border-black/[0.06] px-3 py-2 flex items-center justify-center mb-1">
+                  <img
+                    src={member.logo}
+                    alt={member.name}
+                    loading="lazy"
+                    className="max-h-11 sm:max-h-13 max-w-[140px] sm:max-w-[160px] w-auto h-auto object-contain"
+                  />
                 </div>
-                <b className="text-sm sm:text-base font-semibold text-neutral-900 font-sans leading-snug">
+                <b className="text-sm sm:text-base font-semibold text-neutral-900 group-hover:text-[#1E5F2F] transition-colors font-sans leading-snug">
                   {member.name}
                 </b>
-                <span className="text-xs text-neutral-500 font-technical mt-auto pt-1">
+                <span className="text-xs text-neutral-500 font-technical mt-auto pt-0.5">
                   Founding member · Core
                 </span>
-              </div>
+              </a>
             ))}
           </div>
         </div>
